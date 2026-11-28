@@ -781,3 +781,16 @@ test("Direito Administrativo e Constitucional: 27 detalhes completos, sem perder
  expect(Object.keys(goStudyDetails).filter(k=>k.startsWith("203:")).length).toBe(14);
  expect(Object.keys(goStudyDetails).filter(k=>k.startsWith("204:")).length).toBe(13);
 });
+
+
+import {parseTracker,trackerProgress,trackerComplete,trackerAccuracyTone,topicTrackerKey,suppliedPractical} from "./edital-tracker";
+test("tracker local preserva IDs, valida backup e calcula conclusão e acertos",()=>{
+ const key=topicTrackerKey(203,"20312:competencia",true);
+ const data=parseTracker({[key]:{checks:{teoria:true,resumo:true,questoes:true,revisao:true},accuracy:120,notes:"teste",priority:"Média",practical:"Competência"},bad:{notes:"não importar"}});
+ expect(Object.keys(data)).toEqual([key]);expect(data[key].accuracy).toBe(100);expect(data[key].notes).toBe("teste");
+ expect(trackerComplete(data[key],false)).toBe(true);expect(trackerComplete({checks:{teoria:true}},false)).toBe(false);expect(trackerComplete(undefined,true)).toBe(true);
+ expect(trackerProgress([{complete:true},{complete:false}])).toEqual({done:1,total:2,percent:50});
+ expect([undefined,0,69,70,84,85,100].map(trackerAccuracyTone)).toEqual(["empty","red","red","yellow","yellow","green","green"]);
+ expect(Object.keys(suppliedPractical).length).toBe(9);
+ expect(topicTrackerKey(205,"20413",true)).not.toBe(topicTrackerKey(204,"20413",true));
+});

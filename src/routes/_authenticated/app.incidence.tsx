@@ -548,6 +548,128 @@ const administrativeLawAudit: DisplaySubject = {
   })),
 };
 
+// Direito Constitucional: revisão dirigida dos grupos da consolidação original; títulos literais do Anexo IV.
+const constitutionalLawAuditRows: readonly (readonly [string, number, number, Priority, string, string])[] = [
+  [
+    "Poder Judiciário: juízes, Tribunais Estaduais e Regionais, do Supremo Tribunal Federal, do Superior Tribunal de Justiça, dos Tribunais e Juízes dos Estados.",
+    13,
+    15,
+    "Alta",
+    "P8 Q31/Q32; P11 Q26; P12 Q29/Q30; P14 Q35; P25 Q31; P36 Q33/Q35/Q36/Q37; P37 Q35; P38 Q32",
+    "Órgãos e competências, CNJ, STF e STJ, repercussão geral, súmula vinculante, reserva de plenário e organização judiciária. P37 Q35 é da prova-alvo."
+  ],
+  [
+    "Direitos e deveres fundamentais. Direitos e deveres individuais e coletivos, direito à vida, à liberdade, à igualdade, à segurança e à propriedade.",
+    7,
+    12,
+    "Alta",
+    "P6 Q25; P8 Q35; P14 Q32; P25 Q37; P36 Q32; P37 Q31; P38 Q25",
+    "Art. 5º: direitos individuais e coletivos, aplicabilidade, liberdade de reunião e associação, crimes inafiançáveis e imprescritíveis. P37 Q31 é da prova-alvo."
+  ],
+  [
+    "Normas constitucionais relativas à Administração Pública e aos servidores públicos da Administração Pública.",
+    7,
+    9,
+    "Alta",
+    "P6 Q28; P8 Q34/Q40; P11 Q31; P12 Q5/Q6; P37 Q33",
+    "Arts. 37 a 41: remuneração, teto, responsabilidade estatal, mandato eletivo, estabilidade e perda do cargo. P37 Q33 é da prova-alvo."
+  ],
+  [
+    "Direitos sociais.",
+    6,
+    6,
+    "Alta",
+    "P6 Q26; P12 Q33; P19 Q32/Q42/Q59; P37 Q32",
+    "Direitos dos trabalhadores, educação, financiamento, universidades e ensino privado. P37 Q32 é da prova-alvo."
+  ],
+  [
+    "Constituição do Estado de Goiás.",
+    3,
+    5,
+    "Alta",
+    "P36 Q26/Q27; P37 Q34",
+    "Emendas estaduais, autonomia do TJGO e limites de despesas do Legislativo municipal. P37 Q34 é da prova-alvo. Duas questões também pertencem à Legislação Complementar."
+  ],
+  [
+    "Princípios constitucionais: individuais e da administração pública.",
+    3,
+    3,
+    "Alta",
+    "P16 Q29; P37 Q46; P38 Q23",
+    "Princípios do art. 37, especialmente eficiência; duas referências também pertencem a Direito Administrativo ou Administração Pública."
+  ],
+  [
+    "Princípios e garantias dos membros do poder judiciário.",
+    3,
+    3,
+    "Alta",
+    "P6 Q29; P25 Q32; P38 Q31",
+    "Estatuto da magistratura, promoção, garantias, publicidade e fundamentação; estudar junto à organização do Judiciário."
+  ],
+  [
+    "Direitos políticos.",
+    3,
+    4,
+    "Média",
+    "P8 Q33; P11 Q25; P38 Q22",
+    "Partidos políticos, suspensão de direitos políticos e impugnação de mandato eletivo."
+  ],
+  [
+    "Nacionalidade e cidadania.",
+    3,
+    3,
+    "Média",
+    "P11 Q19; P25 Q33; P38 Q21",
+    "Nacionalidade originária e adquirida, brasileiro nato e naturalizado, cargos privativos."
+  ],
+  [
+    "Poder constituinte.",
+    2,
+    2,
+    "Média",
+    "P14 Q34; P38 Q26",
+    "Poder constituinte derivado, rigidez constitucional e cláusulas pétreas."
+  ],
+  [
+    "Garantias constitucionais individuais, sociais e políticas.",
+    1,
+    1,
+    "Média",
+    "P12 Q28",
+    "Habeas corpus; estudar também mandado de segurança, habeas data, mandado de injunção e ação popular. Questões de prazos e procedimentos de leis específicas ficaram fora da seleção estrita."
+  ],
+  [
+    "Direitos Difusos.",
+    1,
+    1,
+    "Baixa",
+    "P12 Q34",
+    "Proteção constitucional do meio ambiente e interesses transindividuais."
+  ],
+  [
+    "Constituição Federal.",
+    0,
+    0,
+    "Média",
+    "",
+    "24 questões distintas (43 ocorrências) têm aderência ampla a este item genérico: princípios fundamentais, organização do Estado, competências, eficácia das normas e outros dispositivos. Não entram no denominador estrito; zero indica ausência de contagem específica, não ausência de cobrança. Estude a Constituição de forma integrada aos demais tópicos."
+  ]
+];
+const constitutionalLawAudit: DisplaySubject = {
+  name: "Noções de Direito Constitucional",
+  total: 52,
+  audited: true,
+  note: "Auditoria de 03/12/2026: 40 cadernos considerados, 26 com ocorrências relacionadas; 121 ocorrências em 89 grupos representativos. 52 diretamente compatíveis (64 ocorrências), 13 parciais (14 ocorrências), 24 de aderência ampla à Constituição Federal (43 ocorrências). Percentuais sobre as 52 distintas diretamente compatíveis. Revisão dirigida dos enunciados extraídos da consolidação e conferência seletiva dos PDFs; não houve releitura integral das 2.460 questões, revisão manual de cada duplicata nem validação independente dos gabaritos.",
+  auditSummary: "TJGO 2021: 5 questões, 10 pontos (P37 Q31–35). Prioridade combina incidência e prova-alvo. Questões de conteúdo constitucional amplo foram separadas para não inflar os tópicos específicos. Há cinco grupos recuperados de outras disciplinas/triagem, sem dupla contagem dentro desta matéria; não somar as disciplinas como questões únicas. Todos os 13 agrupamentos oficiais estão presentes.",
+  themes: constitutionalLawAuditRows.map(([title, questions, rawOccurrences, priority, refs, focus]) => ({
+    title, questions, rawOccurrences, priority, percent: 100 * questions / 52,
+    subtopics: [{
+      title: questions ? "Foco de estudo e questões de referência" : "Aderência ampla — fora do percentual estrito",
+      description: refs ? focus + " Referências representativas: " + refs + "." : focus,
+    }],
+  })),
+};
+
 // Ordenação exclusiva desta tela: pontos do edital, depois número de questões
 // da prova e, por último, volume do levantamento. Não modifica a fonte compartilhada.
 const subjectKey = (name: string) => name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/^nocoes de /, "").replace(/\s*\(.*\)\s*$/, "").trim();
@@ -641,6 +763,7 @@ function IncidencePage() {
     if (s.name === portugueseAudit.name) return portugueseAudit;
     if (s.name === administrationAudit.name) return administrationAudit;
     if (s.name === administrativeLawAudit.name) return administrativeLawAudit;
+    if (s.name === constitutionalLawAudit.name) return constitutionalLawAudit;
     return s;
   }), tribunal);
   return (
@@ -672,7 +795,7 @@ function IncidencePage() {
               <h2 className="font-bold">TJ Goiás · {selected?.label}</h2>
               <span className="text-xs text-muted-foreground">Edital 2021 · Apoio Judiciário e Administrativo</span>
             </div>
-            <p className="text-sm text-muted-foreground">{map.source}{showPortugueseAudit && " Português, Administração Pública e Direito Administrativo: consolidações revisadas em 03/12/2026; demais disciplinas preservadas com estimativas anteriores."}</p>
+            <p className="text-sm text-muted-foreground">{map.source}{showPortugueseAudit && " Português, Administração Pública, Direito Administrativo e Direito Constitucional: consolidações revisadas em 03/12/2026; demais disciplinas preservadas com estimativas anteriores."}</p>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               <div className="rounded-lg bg-muted/50 p-3"><p className="text-xl font-bold tabular-nums">{map.exams}</p><p className="text-xs text-muted-foreground">provas analisadas</p></div>
               <div className="rounded-lg bg-muted/50 p-3"><p className="text-xl font-bold tabular-nums">{subjects.length}</p><p className="text-xs text-muted-foreground">matérias mapeadas</p></div>

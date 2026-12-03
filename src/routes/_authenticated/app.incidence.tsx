@@ -26,7 +26,7 @@ type DisplayTheme = Theme & { rawOccurrences?: number; priority?: Priority };
 type DisplaySubject = Omit<Subject, "themes"> & { themes: DisplayTheme[]; audited?: boolean; auditSummary?: string };
 const portugueseAuditRows: readonly (readonly [string, number, number, Priority, string, string])[] = [
   [
-    "Leitura e análise de textos de diferentes gêneros textuais",
+    "Leitura e análise de textos de diferentes gêneros textuais.",
     17,
     88,
     "Alta",
@@ -34,7 +34,7 @@ const portugueseAuditRows: readonly (readonly [string, number, number, Priority,
     "Compreensão global, tema central, finalidade, gênero textual, tese e interlocutor."
   ],
   [
-    "Organização da frase: coordenação e subordinação",
+    "Organização da frase: Processos de coordenação e de subordinação.",
     6,
     36,
     "Alta",
@@ -42,7 +42,7 @@ const portugueseAuditRows: readonly (readonly [string, number, number, Priority,
     "Orações coordenadas e subordinadas, relações semânticas e classificação das orações."
   ],
   [
-    "Organização do texto: coesão, coerência e fatores de textualidade",
+    "Organização do texto: Fatores de textualidade (coesão, coerência, intertextualidade, informatividade, intencionalidade, aceitabilidade, situacionalidade).",
     5,
     35,
     "Alta",
@@ -50,7 +50,7 @@ const portugueseAuditRows: readonly (readonly [string, number, number, Priority,
     "Coesão referencial, retomada por pronomes, elipse e intertextualidade. Estude também coerência e os demais fatores do edital."
   ],
   [
-    "Pontuação",
+    "Pontuação.",
     5,
     33,
     "Alta",
@@ -58,7 +58,7 @@ const portugueseAuditRows: readonly (readonly [string, number, number, Priority,
     "Emprego de aspas, vírgulas e pontuação associada à estrutura da oração."
   ],
   [
-    "Linguagem verbal e não verbal",
+    "Linguagem verbal e não-verbal.",
     4,
     34,
     "Alta",
@@ -66,7 +66,7 @@ const portugueseAuditRows: readonly (readonly [string, number, number, Priority,
     "Interpretação de charges, ilustrações, humor e linguagem mista."
   ],
   [
-    "Mecanismos de produção de sentidos nos textos",
+    "Mecanismos de produção de sentidos nos textos: polissemia, ironia, comparação, ambiguidade, citação, inferência, pressuposto.",
     4,
     34,
     "Alta",
@@ -74,7 +74,7 @@ const portugueseAuditRows: readonly (readonly [string, number, number, Priority,
     "Inferência, modalização e produção de sentidos. Revise também polissemia, ironia, comparação, ambiguidade, citação e pressuposto."
   ],
   [
-    "Sequências textuais",
+    "Sequências textuais: descritiva, narrativa, argumentativa, injuntiva, dialogal.",
     4,
     32,
     "Alta",
@@ -82,7 +82,7 @@ const portugueseAuditRows: readonly (readonly [string, number, number, Priority,
     "Sequências narrativas e dialogais; inclua descritiva, argumentativa e injuntiva no estudo."
   ],
   [
-    "Ortografia oficial, fonemas e acentuação gráfica",
+    "Ortografia oficial. Fonemas. Acentuação gráfica.",
     3,
     4,
     "Média",
@@ -90,7 +90,7 @@ const portugueseAuditRows: readonly (readonly [string, number, number, Priority,
     "Acentuação gráfica e identificação do acento grave indicativo de crase. Crase também exige conhecimento de regência."
   ],
   [
-    "Classes de palavras",
+    "Classes de palavras.",
     2,
     31,
     "Média",
@@ -98,7 +98,7 @@ const portugueseAuditRows: readonly (readonly [string, number, number, Priority,
     "Interjeições, classificação morfológica e relação entre classe e função sintática."
   ],
   [
-    "Significados contextuais das expressões linguísticas",
+    "Significados contextuais das expressões linguísticas.",
     2,
     7,
     "Média",
@@ -106,7 +106,7 @@ const portugueseAuditRows: readonly (readonly [string, number, number, Priority,
     "Sinonímia e sentido contextual de palavras e expressões."
   ],
   [
-    "Formação das palavras: composição e derivação",
+    "Formação das palavras. Composição, derivação.",
     2,
     3,
     "Média",
@@ -114,7 +114,7 @@ const portugueseAuditRows: readonly (readonly [string, number, number, Priority,
     "Processos de formação de palavras."
   ],
   [
-    "Uso dos pronomes",
+    "Uso dos pronomes.",
     1,
     2,
     "Média",
@@ -122,7 +122,7 @@ const portugueseAuditRows: readonly (readonly [string, number, number, Priority,
     "Identificação e emprego de pronomes. Também registrado como habilidade secundária em P1 Q3, P6 Q4 e P16 Q8, sem dupla contagem."
   ],
   [
-    "Tipos de argumento",
+    "Tipos de argumento.",
     1,
     5,
     "Baixa",
@@ -130,7 +130,7 @@ const portugueseAuditRows: readonly (readonly [string, number, number, Priority,
     "Argumentação por comparação."
   ],
   [
-    "Variação linguística",
+    "Variação linguística: estilística, sociocultural, geográfica, histórica.",
     1,
     5,
     "Baixa",
@@ -138,7 +138,7 @@ const portugueseAuditRows: readonly (readonly [string, number, number, Priority,
     "Variação linguística e registro informal; também habilidade secundária em P13 Q3."
   ],
   [
-    "Características dos diferentes discursos",
+    "Características dos diferentes discursos (jornalístico, político, acadêmico, publicitário, literário, científico, etc.).",
     1,
     2,
     "Baixa",
@@ -146,7 +146,7 @@ const portugueseAuditRows: readonly (readonly [string, number, number, Priority,
     "Características discursivas; as questões específicas de Comunicação Social não integram esta base comum."
   ],
   [
-    "Funcionalidade e características dos gêneros textuais oficiais",
+    "Funcionalidade e características dos gêneros textuais oficiais: ofício, memorando, e-mail, carta comercial, aviso, e-mail etc.",
     1,
     2,
     "Baixa",
@@ -154,7 +154,7 @@ const portugueseAuditRows: readonly (readonly [string, number, number, Priority,
     "Características dos gêneros oficiais. Estude ofício, memorando, e-mail, carta comercial e aviso."
   ],
   [
-    "Concordância verbal e nominal",
+    "Concordância verbal e nominal.",
     0,
     0,
     "Não observado",
@@ -162,7 +162,7 @@ const portugueseAuditRows: readonly (readonly [string, number, number, Priority,
     "Regras de concordância verbal e nominal."
   ],
   [
-    "Regência dos nomes e dos verbos",
+    "Regência dos nomes e dos verbos.",
     0,
     0,
     "Não observado",
@@ -170,7 +170,7 @@ const portugueseAuditRows: readonly (readonly [string, number, number, Priority,
     "Regência nominal e verbal, inclusive sua relação com a crase."
   ],
   [
-    "Tempos e modos verbais",
+    "Tempos e modos verbais.",
     0,
     0,
     "Não observado",
@@ -178,7 +178,7 @@ const portugueseAuditRows: readonly (readonly [string, number, number, Priority,
     "Emprego dos tempos e modos verbais."
   ],
   [
-    "Constituição e funcionalidade do sujeito",
+    "Constituição e funcionalidade do Sujeito.",
     0,
     0,
     "Não observado",
@@ -186,7 +186,7 @@ const portugueseAuditRows: readonly (readonly [string, number, number, Priority,
     "Identificação e função do sujeito."
   ],
   [
-    "Verbos que constituem predicado e verbos que não constituem predicado",
+    "Verbos que constituem predicado e verbos que não constituem predicado.",
     0,
     0,
     "Não observado",
@@ -194,7 +194,7 @@ const portugueseAuditRows: readonly (readonly [string, number, number, Priority,
     "Verbos e estrutura do predicado."
   ],
   [
-    "Progressão temática",
+    "Progressão temática.",
     0,
     0,
     "Não observado",
@@ -202,7 +202,7 @@ const portugueseAuditRows: readonly (readonly [string, number, number, Priority,
     "Continuidade temática e desenvolvimento das ideias no texto."
   ],
   [
-    "Variação entre modalidades da língua: fala e escrita, norma e uso",
+    "5.1. Variação entre modalidades da língua (fala e escrita). Norma e uso.",
     0,
     0,
     "Não observado",
@@ -230,7 +230,7 @@ const portugueseAudit: DisplaySubject = {
 // com prioridade recomendada ajustada à prova-alvo de 2021.
 const administrationAuditRows: readonly (readonly [string, number, number, Priority, string, string])[] = [
   [
-    "Gestão por processos em organizações públicas",
+    "17. Gestão por processos em organizações públicas.",
     12,
     12,
     "Média",
@@ -238,7 +238,7 @@ const administrationAuditRows: readonly (readonly [string, number, number, Prior
     "Estrutura por processos, mapeamento, modelagem, fluxogramas, documentação, KPIs, monitoramento e melhoria. Onze das doze questões vieram de um único caderno; a concentração justifica a prioridade média."
   ],
   [
-    "Ferramentas de planejamento no setor público: planos, programas, processo orçamentário, PPA, LDO e LOA",
+    "Ferramentas de planejamento no setor público: planos; programas de governo; processo orçamentário; Plano Plurianual – PPA; Lei de Diretrizes Orçamentárias – LDO; Lei Orçamentária Anual – LOA.",
     9,
     9,
     "Alta",
@@ -246,7 +246,7 @@ const administrationAuditRows: readonly (readonly [string, number, number, Prior
     "PPA, LDO, LOA, esferas orçamentárias, etapas da receita e despesa, restos a pagar e distinção entre plano, programa e projeto."
   ],
   [
-    "Transparência no setor público: Lei de Acesso à Informação e Lei da Transparência",
+    "Transparência no setor público: Lei de acesso à informação (Lei nº 12.527, de 18 de novembro de 2011) e Lei da transparência (Lei nº 12.527, de 18 de novembro de 2011).",
     9,
     35,
     "Alta",
@@ -254,7 +254,7 @@ const administrationAuditRows: readonly (readonly [string, number, number, Prior
     "LAI: gratuidade, custos de reprodução, prazos, extravio de informação, classificação e sigilo, procedimentos e recursos, autenticidade e linguagem acessível."
   ],
   [
-    "Terceiro setor: organizações sociais e OSCIP",
+    "Terceiro setor: organizações sociais e organizações da sociedade civil de interesse público.",
     4,
     4,
     "Alta",
@@ -262,7 +262,7 @@ const administrationAuditRows: readonly (readonly [string, number, number, Prior
     "Organizações sociais e OSCIP: natureza jurídica, qualificação, contrato de gestão e termo de parceria."
   ],
   [
-    "Planejamento estratégico no setor público e indicadores de desempenho",
+    "Planejamento estratégico no setor público e indicadores de desempenho.",
     4,
     4,
     "Média",
@@ -270,7 +270,7 @@ const administrationAuditRows: readonly (readonly [string, number, number, Prior
     "Planejamento orientado a resultados, valores organizacionais, Balanced Scorecard (BSC), matriz SWOT e indicadores."
   ],
   [
-    "O processo das políticas públicas",
+    "O processo das políticas públicas.",
     3,
     3,
     "Alta",
@@ -278,7 +278,7 @@ const administrationAuditRows: readonly (readonly [string, number, number, Prior
     "Ciclo de políticas públicas, formulação de alternativas, implementação e modelos top-down e bottom-up."
   ],
   [
-    "Estado, Governo e Administração Pública",
+    "Estado, Governo e Administração Pública.",
     3,
     3,
     "Alta",
@@ -286,7 +286,7 @@ const administrationAuditRows: readonly (readonly [string, number, number, Prior
     "Conceitos de Estado, governo e administração; sentido objetivo/material e organização administrativa."
   ],
   [
-    "Administração pública burocrática",
+    "Administração pública burocrática.",
     2,
     2,
     "Alta",
@@ -294,7 +294,7 @@ const administrationAuditRows: readonly (readonly [string, number, number, Prior
     "Modelo burocrático weberiano, dominação racional-legal, origem, características e controles."
   ],
   [
-    "Governança: princípios, fundamentos e governança pública",
+    "Governança: princípios da governança; fundamentos e governança pública.",
     2,
     2,
     "Alta",
@@ -302,7 +302,7 @@ const administrationAuditRows: readonly (readonly [string, number, number, Prior
     "Capacidade financeira e administrativa para executar decisões e gestão de riscos na governança. A questão 58 de 2021 foi reclassificada de governabilidade para governança."
   ],
   [
-    "Parcerias público-privadas",
+    "Parcerias público-privadas.",
     2,
     2,
     "Média",
@@ -310,7 +310,7 @@ const administrationAuditRows: readonly (readonly [string, number, number, Prior
     "Modalidades de PPP, concessão administrativa e patrocinada."
   ],
   [
-    "Paradigmas da Administração Pública e reformas administrativas",
+    "Paradigmas da Administração Pública e reformas administrativas.",
     1,
     1,
     "Alta",
@@ -318,7 +318,7 @@ const administrationAuditRows: readonly (readonly [string, number, number, Prior
     "Reforma do Estado, PDRAE, publicização e terceiro setor; estudar também a evolução dos paradigmas."
   ],
   [
-    "Nova gestão pública",
+    "Nova gestão pública.",
     1,
     1,
     "Alta",
@@ -326,7 +326,7 @@ const administrationAuditRows: readonly (readonly [string, number, number, Prior
     "Modelo gerencial, PDRAE, gestão por resultados e controle a posteriori."
   ],
   [
-    "Princípios e fundamentos da administração pública",
+    "Princípios e fundamentos da administração pública.",
     1,
     1,
     "Alta",
@@ -334,7 +334,7 @@ const administrationAuditRows: readonly (readonly [string, number, number, Prior
     "Princípio da eficiência e demais princípios administrativos."
   ],
   [
-    "Accountability",
+    "Accountability.",
     1,
     1,
     "Média",
@@ -342,7 +342,7 @@ const administrationAuditRows: readonly (readonly [string, number, number, Prior
     "Answerability, enforcement, prestação de contas e responsabilização."
   ],
   [
-    "Estado do bem-estar social",
+    "Estado do bem-estar social.",
     1,
     1,
     "Média",
@@ -350,7 +350,7 @@ const administrationAuditRows: readonly (readonly [string, number, number, Prior
     "Características do Estado de bem-estar social."
   ],
   [
-    "Governabilidade",
+    "Governabilidade.",
     0,
     0,
     "Média",
@@ -358,7 +358,7 @@ const administrationAuditRows: readonly (readonly [string, number, number, Prior
     "Condições políticas para governar; distinção em relação à governança."
   ],
   [
-    "Burocracia e disfunções burocráticas",
+    "Burocracia e disfunções burocráticas.",
     0,
     0,
     "Baixa",
@@ -366,7 +366,7 @@ const administrationAuditRows: readonly (readonly [string, number, number, Prior
     "Disfunções burocráticas, formalismo excessivo e relação com o modelo burocrático."
   ],
   [
-    "Controles na administração pública",
+    "Controles na administração pública.",
     0,
     0,
     "Baixa",
@@ -374,7 +374,7 @@ const administrationAuditRows: readonly (readonly [string, number, number, Prior
     "Controle interno, externo e social; estudar em conjunto com os modelos administrativos."
   ],
   [
-    "Inovação no setor público",
+    "Inovação no setor público.",
     0,
     0,
     "Baixa",

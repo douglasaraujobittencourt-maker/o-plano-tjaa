@@ -399,6 +399,155 @@ const administrationAudit: DisplaySubject = {
   })),
 };
 
+// Direito Administrativo: auditoria dirigida com títulos literais do Anexo IV.
+// Organizações sociais também têm incidência na auditoria de Administração Pública.
+const administrativeLawAuditRows: readonly (readonly [string, number, number, Priority, string, string])[] = [
+  [
+    "Lei nº 14.133, de 01 de abril de 2021.",
+    12,
+    13,
+    "Alta",
+    "P11 Q20; P13 Q26; P14 Q40; P23 Q41/Q42/Q44/Q57; P25 Q38; P37 Q38; P38 Q36; P6 Q30; P8 Q42",
+    "Modalidades (diálogo competitivo, entre outras), contratação direta, ETP, termo de referência, agentes, objetivos, âmbito de aplicação e regimes de execução."
+  ],
+  [
+    "Contratos administrativos: formalização e espécies.",
+    7,
+    16,
+    "Alta",
+    "P11 Q29; P16 Q30; P1 Q30; P23 Q43/Q58/Q59/Q60",
+    "Alterações unilaterais, garantias, cláusulas, recebimento, irregularidades e eficácia/publicação no PNCP. Questões de contratos foram classificadas aqui, e não novamente na Lei 14.133."
+  ],
+  [
+    "Da Administração Pública: direta e indireta.",
+    6,
+    7,
+    "Alta",
+    "P12 Q31/Q7/Q8; P14 Q36; P38 Q37; P8 Q38",
+    "Órgãos públicos, administração direta e indireta, autarquias, empresas estatais, personalidade jurídica e criação por lei."
+  ],
+  [
+    "Controle da Administração Pública.",
+    6,
+    8,
+    "Alta",
+    "P13 Q22; P14 Q38; P16 Q41; P26 Q56; P38 Q29; P8 Q37",
+    "Controle interno e externo, autotutela, controle administrativo, competências do TCU e termo de ajustamento de gestão. Excluído do cômputo direto o requisito constitucional de idade dos ministros do TCU (P38 Q28)."
+  ],
+  [
+    "Agentes públicos: agentes políticos e servidores públicos.",
+    4,
+    14,
+    "Alta",
+    "P13 Q24; P14 Q39; P1 Q29; P37 Q37",
+    "Espécies de agentes públicos (inclusive honoríficos e particulares em colaboração), independência das esferas de responsabilização e disponibilidade de servidor estável."
+  ],
+  [
+    "Atos Administrativos: elementos e atributos.",
+    4,
+    5,
+    "Alta",
+    "P13 Q25; P14 Q37; P16 Q26; P37 Q42",
+    "Elementos e atributos: motivo, tipicidade, presunção de legitimidade, competência, finalidade, forma e objeto."
+  ],
+  [
+    "Processos administrativos.",
+    4,
+    27,
+    "Alta",
+    "P11 Q16; P13 Q21; P16 Q27; P1 Q22",
+    "Processo administrativo: legitimados, impedimentos, competência para iniciar o processo e decisão coordenada. Um grupo se repetiu em 23 cadernos."
+  ],
+  [
+    "Anulação, revogação e convalidação dos atos administrativos Competência.",
+    3,
+    3,
+    "Alta",
+    "P13 Q30; P37 Q40; P38 Q34",
+    "Convalidação, vícios sanáveis de competência não exclusiva e forma, efeitos retroativos, anulação, decadência e revogação."
+  ],
+  [
+    "Princípios de Direito Administrativo.",
+    3,
+    12,
+    "Alta",
+    "P16 Q29; P1 Q28; P37 Q36",
+    "Legalidade, impessoalidade (proibição de promoção pessoal) e eficiência; estudar também moralidade e publicidade."
+  ],
+  [
+    "Recursos administrativos: critérios e prazos.",
+    3,
+    7,
+    "Alta",
+    "P37 Q41; P38 Q35; P6 Q22",
+    "Prazo, legitimidade, cabimento e tramitação dos recursos administrativos."
+  ],
+  [
+    "Organizações sociais.",
+    3,
+    3,
+    "Média",
+    "P11 Q35; P37 Q48/Q49",
+    "Qualificação de organizações sociais, natureza jurídica, requisitos estatutários e contrato de gestão (Lei 9.637/1998). Três questões também constam da auditoria de Administração Pública; não constituem três questões adicionais no total global."
+  ],
+  [
+    "Classificações e espécies dos atos administrativos.",
+    1,
+    2,
+    "Média",
+    "P13 Q23",
+    "Classificação dos atos administrativos, formação, perfeição, eficácia e espécies."
+  ],
+  [
+    "Lei n. 8.666/93.",
+    1,
+    1,
+    "Baixa",
+    "P37 Q39",
+    "Registro histórico do edital de 2021: margem de preferência. Lei revogada em 30/12/2023, conforme art. 193, II, da Lei 14.133/2021, com redação da LC 198/2023. Preservar somente para estudo histórico e situações de transição, conforme o futuro edital."
+  ],
+  [
+    "Licitação.",
+    0,
+    0,
+    "Alta",
+    "",
+    "Sem contagem autônoma: a cobrança de licitações está nas questões da Lei 14.133 e de contratos administrativos. Prioridade alta apesar de zero neste agrupamento; estudar em conjunto."
+  ],
+  [
+    "Regime Jurídico-Administrativo.",
+    0,
+    0,
+    "Média",
+    "",
+    "Prerrogativas e sujeições do regime jurídico-administrativo. P8 Q41 (poder de polícia) tem afinidade, mas não foi incluída na contagem direta, pois poderes administrativos não constam expressamente do edital."
+  ],
+  [
+    "Prescrição administrativa.",
+    0,
+    0,
+    "Baixa",
+    "",
+    "Prescrição administrativa. Sem ocorrência principal nesta classificação; não confundir com decadência na anulação de atos administrativos."
+  ]
+];
+const administrativeLawAudit: DisplaySubject = {
+  name: "Noções de Direito Administrativo",
+  total: 57,
+  audited: true,
+  note: "Auditoria de 03/12/2026: 40 cadernos considerados; 185 ocorrências relacionadas em 74 grupos (incluindo três questões também classificadas em Administração Pública); 57 diretamente compatíveis (118 ocorrências) e 17 parciais (67 ocorrências). Percentuais sobre 57 distintas. Conferência textual dos 74 representantes e revisão dirigida; não houve nova leitura manual integral das 2.460 questões, conferência manual de todas as duplicidades nem validação independente dos gabaritos.",
+  auditSummary: "TJGO 2021: 7 questões, 14 pontos. Lei 14.133/2021 e contratos somam 19 de 57 questões (33,33%). Prioridade de estudo considera também a prova-alvo e a legislação vigente: Lei 8.666/93 mantida como histórico, pois revogada em 30/12/2023. Licitação tem prioridade alta embora sem contagem autônoma; suas questões estão classificadas na legislação e nos contratos. Organizações sociais compartilham três questões com Administração Pública; não somar as disciplinas como total de questões únicas.",
+  themes: administrativeLawAuditRows.map(([title, questions, rawOccurrences, priority, refs, focus]) => ({
+    title, questions, rawOccurrences, priority, percent: 100 * questions / 57,
+    subtopics: [{
+      title: questions ? "Foco de estudo e questões de referência" : "Conteúdo previsto no edital",
+      description: questions
+        ? focus + " Referências representativas: " + refs + "."
+        : focus,
+    }],
+  })),
+};
+
 // Ordenação exclusiva desta tela: pontos do edital, depois número de questões
 // da prova e, por último, volume do levantamento. Não modifica a fonte compartilhada.
 const subjectKey = (name: string) => name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/^nocoes de /, "").replace(/\s*\(.*\)\s*$/, "").trim();
@@ -491,6 +640,7 @@ function IncidencePage() {
     if (!showPortugueseAudit) return s;
     if (s.name === portugueseAudit.name) return portugueseAudit;
     if (s.name === administrationAudit.name) return administrationAudit;
+    if (s.name === administrativeLawAudit.name) return administrativeLawAudit;
     return s;
   }), tribunal);
   return (
@@ -522,7 +672,7 @@ function IncidencePage() {
               <h2 className="font-bold">TJ Goiás · {selected?.label}</h2>
               <span className="text-xs text-muted-foreground">Edital 2021 · Apoio Judiciário e Administrativo</span>
             </div>
-            <p className="text-sm text-muted-foreground">{map.source}{showPortugueseAudit && " Português e Administração Pública: consolidações revisadas em 03/12/2026; demais disciplinas preservadas com estimativas anteriores."}</p>
+            <p className="text-sm text-muted-foreground">{map.source}{showPortugueseAudit && " Português, Administração Pública e Direito Administrativo: consolidações revisadas em 03/12/2026; demais disciplinas preservadas com estimativas anteriores."}</p>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               <div className="rounded-lg bg-muted/50 p-3"><p className="text-xl font-bold tabular-nums">{map.exams}</p><p className="text-xs text-muted-foreground">provas analisadas</p></div>
               <div className="rounded-lg bg-muted/50 p-3"><p className="text-xl font-bold tabular-nums">{subjects.length}</p><p className="text-xs text-muted-foreground">matérias mapeadas</p></div>

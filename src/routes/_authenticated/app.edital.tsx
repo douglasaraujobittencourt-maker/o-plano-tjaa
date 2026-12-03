@@ -1,58 +1,108 @@
-import {createFileRoute} from "@tanstack/react-router";
-import {useQuery,useMutation,useQueryClient} from "@tanstack/react-query";
-import {BookOpenCheck} from "lucide-react";
-import {EditalTracker,type TrackerRow} from "@/components/edital-tracker";
-import {toast} from "sonner";
-import {getSubjects,markEditalTopicsStudied} from "@/lib/planner-api";
-import {topicsForSubject,subjectDefinition} from "@/lib/tribunal-subject-source";
-import {getGoStudyDetail} from "@/lib/tjgo-study-details";
-import {isGoHighIncidence} from "@/lib/tjgo-high-incidence";
-import {BankExamSelector,useBankExam} from "@/components/bank-exam-provider";
-import {getEditalCatalog} from "@/lib/edital-catalog";
-import {filteredEditalGroups} from "@/lib/edital-view-filter";
-import {cleanGoNames,groupCleanSyllabus} from "@/lib/tjgo-clean-syllabus";
-import {getEtapasAutomaticasEdital,etapaDoAssunto} from "@/lib/edital-auto-progress";
-export const Route=createFileRoute("/_authenticated/app/edital")({head:()=>({meta:[{title:"Edital Verticalizado — TJGO e TJDFT | O Plano"}]}),component:EditalPage});
+import { createFileRoute } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { BookOpenCheck, ChevronDown } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { BankExamSelector, useBankExam } from "@/components/bank-exam-provider";
+import { getEditalCatalog } from "@/lib/edital-catalog";
+import { filteredEditalGroups } from "@/lib/edital-view-filter";
+import { cleanGoTitle } from "@/lib/tjgo-clean-syllabus";
+import { auditedGoSubjects, studyPriority } from "@/lib/tjgo-verbena-audit";
 
-function EditalPage(){
- const {bank}=useBankExam();
- const {user}=Route.useRouteContext();
- const qc=useQueryClient();
- const action=useMutation({
-  mutationFn:async({matter,ids}:{matter:number;ids:number[]})=>{
-   const subjects=await getSubjects();
-   const targets=ids.map(id=>{
-    const candidates=subjects.flatMap(s=>topicsForSubject(s,"bnb").filter(t=>t.id===id).map(t=>({subject:s,topic:t})));
-    const target=candidates.find(x=>subjectDefinition(x.subject)?.number===matter)??candidates[0];
-    if(!target)throw new Error("Assunto sem cadastro ativo no planner.");
-    return target;
-   });
-   for(const {subject,topic} of targets){
-    await markEditalTopicsStudied(subject.id,[topic.id]);
-   }
-  },onSuccess:async()=>{await qc.invalidateQueries();toast.success("Assunto concluído.");},onError:async(e)=>{await qc.invalidateQueries();toast.error(e instanceof Error?e.message:"Não foi possível atualizar o progresso.");}
- });
- const catalog=useQuery({queryKey:["edital-catalog"],queryFn:getEditalCatalog,staleTime:0,refetchInterval:5000});
- const progress=useQuery({queryKey:["edital-auto-progresso"],queryFn:getEtapasAutomaticasEdital,refetchInterval:10000,refetchOnWindowFocus:true});
- const groups=(catalog.data?filteredEditalGroups(catalog.data,bank):[])
- .filter(g=>bank!=="bb"||cleanGoNames[g.m.numero]!==undefined)
- .map(g=>{
-  const name=bank!=="caixa"?(cleanGoNames[g.m.numero]??g.m.titulo_central):g.m.titulo_central;
-  const topics=groupCleanSyllabus(g.m.numero,g.all,bank!=="caixa",true)
-   .flatMap(a=>{const detail=bank!=="caixa"&&a.official?getGoStudyDetail(g.m.numero,a.id):undefined;const row={...a,viewKey:String(a.id),detail,displayTitle:detail?.title??a.displayTitle};if(g.m.numero!==203||a.id!==20312||!a.official||bank==="caixa")return [row];const competence=getGoStudyDetail(203,"20312:competencia");return [row,{...row,viewKey:"20312:competencia",detail:competence,displayTitle:competence?.title??"Competência administrativa"}];})
-   ;
-  return {...g,m:{...g.m,titulo_central:name},topics};
- }).filter(g=>g.topics.length>0);
- const rows:TrackerRow[]=groups.flatMap(({m,topics})=>topics.map(a=>{
-  const stages=a.ids.map(id=>etapaDoAssunto(progress.data??{},id));const distinct=[...new Set(stages)];
-  return {...a,matter:m.numero,matterName:m.titulo_central,high:isGoHighIncidence(m.numero,a,bank),officialComplete:stages.every(s=>s==="Concluído"),officialStatus:progress.isError?"Indisponível":distinct.length===1?distinct[0]:distinct.map(stage=>stages.filter(s=>s===stage).length+" "+stage).join(" · ")};
- }));
- return <main className="mx-auto w-full max-w-[1600px] space-y-5 px-4 py-5 pb-24 sm:px-6 md:pb-8">
-  <header><h1 className="flex items-center gap-2 text-2xl font-bold"><BookOpenCheck className="text-primary"/> Edital Verticalizado</h1>
-  <p className="text-sm text-muted-foreground">{bank==="bb"?"TJGO 2021 · Analista Judiciário – Área de Apoio Judiciário e Administrativo":bank==="caixa"?"TJDFT 2022 · Técnico Judiciário – Área Administrativa":"TJGO 2021 · Analista Judiciário – Área de Apoio Judiciário e Administrativo | TJDFT 2022 · Técnico Judiciário – Área Administrativa"}</p></header>
-  <BankExamSelector/>
-  {catalog.isPending&&<p>Carregando edital...</p>}{catalog.isError&&<p role="alert">Erro ao carregar o catálogo.</p>}
-  {progress.isError&&<p role="alert" className="text-destructive text-sm">Não foi possível carregar o progresso. {String(progress.error)}</p>}
-  <EditalTracker key={user.id} userId={user.id} rows={rows} bank={bank} loading={catalog.isPending} progressUnavailable={progress.isPending||progress.isError} busy={action.isPending} onComplete={r=>action.mutate({matter:r.matter,ids:r.ids})}/>
- </main>;
+export const Route = createFileRoute("/_authenticated/app/edital")({
+  head: () => ({ meta: [{ title: "Edital Verticalizado — TJGO e TJDFT | O Plano" }] }),
+  component: EditalPage,
+});
+
+type StudyPriority = ReturnType<typeof studyPriority>;
+type Topic = { key: string; title: string; priority?: StudyPriority; focus?: string; observed?: boolean };
+type Discipline = { matter: number; name: string; topics: Topic[] };
+
+const priorityStyle: Record<StudyPriority, string> = {
+  Alta: "text-red-700 bg-red-500/10 dark:text-red-300",
+  Média: "text-amber-700 bg-amber-500/10 dark:text-amber-300",
+  Baixa: "text-emerald-700 bg-emerald-500/10 dark:text-emerald-300",
+};
+
+function TopicRow({ topic }: { topic: Topic }) {
+  return (
+    <details className="group/topic rounded-lg border bg-card">
+      <summary className="flex cursor-pointer list-none items-center gap-3 rounded-lg p-3 sm:p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+        <span className="min-w-0 flex-1 break-words text-sm font-medium leading-relaxed">{topic.title}</span>
+        {topic.priority ? (
+          <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${priorityStyle[topic.priority]}`}>Prioridade {topic.priority.toLowerCase()}</span>
+        ) : <span className="shrink-0 text-xs text-muted-foreground">Sem auditoria</span>}
+        <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform group-open/topic:rotate-180" aria-hidden="true" />
+      </summary>
+      <div className="space-y-2 border-t px-4 py-3 sm:px-5">
+        <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Subtópicos</h3>
+        {topic.focus ? <p className="text-sm leading-relaxed text-muted-foreground">{topic.focus}</p> : <p className="text-sm text-muted-foreground">Ainda sem subtópicos auditados.</p>}
+        {topic.observed === false && <p className="text-xs text-muted-foreground">Sem ocorrência principal na amostra.</p>}
+      </div>
+    </details>
+  );
+}
+
+function DisciplineCard({ group }: { group: Discipline }) {
+  return (
+    <Card className="min-w-0 overflow-hidden">
+      <details className="group/discipline">
+        <summary className="flex cursor-pointer list-none items-center gap-3 rounded-lg p-4 sm:p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+          <h2 className="min-w-0 flex-1 break-words text-base font-bold sm:text-lg">{group.name}</h2>
+          <ChevronDown className="size-5 shrink-0 text-muted-foreground transition-transform group-open/discipline:rotate-180" aria-hidden="true" />
+        </summary>
+        <div className="space-y-2 border-t p-3 sm:p-4">
+          {group.topics.map(topic => <TopicRow key={topic.key} topic={topic} />)}
+        </div>
+      </details>
+    </Card>
+  );
+}
+
+function EditalPage() {
+  const { bank } = useBankExam();
+  const catalog = useQuery({ queryKey: ["edital-catalog"], queryFn: getEditalCatalog, enabled: bank !== "bb" });
+  // No TJGO, os títulos e prioridades vêm diretamente das mesmas linhas do Mapa de Incidência.
+  const groups: Discipline[] = bank === "caixa" ? [] : auditedGoSubjects.map(({ matter, subject, rows }) => ({
+    matter,
+    name: subject.name,
+    topics: rows.map(([title, , , priority, , focus]) => ({
+      key: "tjgo:" + matter + ":" + title,
+      title,
+      priority: studyPriority(priority),
+      focus,
+      observed: priority === "Não observado" ? false : undefined,
+    })),
+  }));
+
+  // A visão conjunta mantém os assuntos exclusivos do TJDFT, sem atribuir-lhes
+  // prioridades da Verbena/TJGO. Nenhuma gravação em progresso ou no catálogo.
+  if (bank !== "bb" && catalog.data) {
+    for (const group of filteredEditalGroups(catalog.data, "caixa")) {
+      const matter = group.m.numero;
+      const topics = group.all
+        .filter(topic => bank === "caixa" || cleanGoTitle(matter, topic.id) === undefined)
+        .map(topic => ({ key: "tjdft:" + matter + ":" + topic.id, title: topic.topico_central }));
+      if (!topics.length) continue;
+      const existing = groups.find(item => item.matter === matter);
+      if (existing) existing.topics.push(...topics);
+      else groups.push({ matter, name: group.m.titulo_central, topics });
+    }
+  }
+
+  return (
+    <main className="mx-auto w-full max-w-5xl space-y-5 px-4 py-6 pb-24 sm:px-6 md:pb-8">
+      <header className="space-y-1">
+        <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight">
+          <BookOpenCheck className="size-6 text-primary" aria-hidden="true" /> Edital Verticalizado
+        </h1>
+        <p className="text-sm text-muted-foreground">{bank === "bb" ? "TJGO 2021 · Instituto Verbena" : bank === "caixa" ? "TJDFT 2022" : "TJGO 2021 · Instituto Verbena | TJDFT 2022"}</p>
+      </header>
+      <BankExamSelector />
+      {bank !== "bb" && catalog.isPending && <p className="text-sm text-muted-foreground">Carregando assuntos do TJDFT...</p>}
+      {bank !== "bb" && catalog.isError && <p role="alert" className="text-sm text-destructive">Não foi possível carregar o edital do TJDFT.</p>}
+      <div key={bank} className="space-y-3">
+        {groups.map(group => <DisciplineCard key={group.matter} group={group} />)}
+      </div>
+    </main>
+  );
 }

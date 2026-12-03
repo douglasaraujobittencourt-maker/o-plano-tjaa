@@ -23,7 +23,7 @@ const formatPercent = (value: number) => value.toLocaleString("pt-BR", { maximum
 // Não altera o edital verticalizado nem a fonte compartilhada das demais telas.
 type Priority = "Alta" | "Média" | "Baixa" | "Não observado";
 type DisplayTheme = Theme & { rawOccurrences?: number; priority?: Priority };
-type DisplaySubject = Omit<Subject, "themes"> & { themes: DisplayTheme[]; audited?: boolean; auditSummary?: string };
+type DisplaySubject = Omit<Subject, "themes"> & { themes: DisplayTheme[]; audited?: boolean; auditSummary?: string; compactNote?: string };
 const portugueseAuditRows: readonly (readonly [string, number, number, Priority, string, string])[] = [
   [
     "Leitura e análise de textos de diferentes gêneros textuais.",
@@ -214,6 +214,7 @@ const portugueseAudit: DisplaySubject = {
   name: "Língua Portuguesa",
   total: 59,
   audited: true,
+  compactNote: "40 cadernos (38 com Português) · 380 ocorrências brutas · 353 compatíveis · 59 questões distintas compatíveis.",
   note: "Auditoria de 03/12/2026: 40 cadernos (38 com Português), 380 ocorrências brutas, 60 questões representativas; 59 diretamente compatíveis (353 ocorrências) e 1 de afinidade (27 ocorrências). Incidência por questões distintas, sem dupla contagem. Gabaritos e cada duplicata não foram validados independentemente.",
   themes: portugueseAuditRows.map(([title, questions, rawOccurrences, priority, refs, focus]) => ({
     title, questions, rawOccurrences, priority, percent: 100 * questions / 59,
@@ -386,6 +387,7 @@ const administrationAudit: DisplaySubject = {
   name: "Noções de Administração Pública",
   total: 55,
   audited: true,
+  compactNote: "40 cadernos · 224 ocorrências brutas · 81 compatíveis · 55 questões distintas compatíveis.",
   note: "Auditoria de 03/12/2026: 40 cadernos, 224 ocorrências brutas relacionadas à matéria, 157 grupos representativos; 55 diretamente compatíveis (81 ocorrências) e 102 parcialmente compatíveis (143 ocorrências). Percentuais sobre as 55 distintas. Auditoria dirigida dos grupos identificados; não houve nova leitura manual integral das 2.460 questões nem validação independente de todos os gabaritos.",
   auditSummary: "A prova-alvo TJGO 2021 teve 18 questões (36 pontos). A prioridade de estudo considera também essa prova e a concentração de questões em cadernos especializados, não apenas o percentual bruto. Gestão por processos: 11 de 12 questões distintas vieram de um único caderno, por isso a prioridade é média. Nenhum assunto do edital foi excluído.",
   themes: administrationAuditRows.map(([title, questions, rawOccurrences, priority, refs, focus]) => ({
@@ -535,6 +537,7 @@ const administrativeLawAudit: DisplaySubject = {
   name: "Noções de Direito Administrativo",
   total: 57,
   audited: true,
+  compactNote: "40 cadernos · 185 ocorrências brutas · 118 compatíveis · 57 questões distintas compatíveis.",
   note: "Auditoria de 03/12/2026: 40 cadernos considerados; 185 ocorrências relacionadas em 74 grupos (incluindo três questões também classificadas em Administração Pública); 57 diretamente compatíveis (118 ocorrências) e 17 parciais (67 ocorrências). Percentuais sobre 57 distintas. Conferência textual dos 74 representantes e revisão dirigida; não houve nova leitura manual integral das 2.460 questões, conferência manual de todas as duplicidades nem validação independente dos gabaritos.",
   auditSummary: "TJGO 2021: 7 questões, 14 pontos. Lei 14.133/2021 e contratos somam 19 de 57 questões (33,33%). Prioridade de estudo considera também a prova-alvo e a legislação vigente: Lei 8.666/93 mantida como histórico, pois revogada em 30/12/2023. Licitação tem prioridade alta embora sem contagem autônoma; suas questões estão classificadas na legislação e nos contratos. Organizações sociais compartilham três questões com Administração Pública; não somar as disciplinas como total de questões únicas.",
   themes: administrativeLawAuditRows.map(([title, questions, rawOccurrences, priority, refs, focus]) => ({
@@ -659,6 +662,7 @@ const constitutionalLawAudit: DisplaySubject = {
   name: "Noções de Direito Constitucional",
   total: 52,
   audited: true,
+  compactNote: "40 cadernos · 121 ocorrências brutas · 64 compatíveis · 52 questões distintas compatíveis.",
   note: "Auditoria de 03/12/2026: 40 cadernos considerados, 26 com ocorrências relacionadas; 121 ocorrências em 89 grupos representativos. 52 diretamente compatíveis (64 ocorrências), 13 parciais (14 ocorrências), 24 de aderência ampla à Constituição Federal (43 ocorrências). Percentuais sobre as 52 distintas diretamente compatíveis. Revisão dirigida dos enunciados extraídos da consolidação e conferência seletiva dos PDFs; não houve releitura integral das 2.460 questões, revisão manual de cada duplicata nem validação independente dos gabaritos.",
   auditSummary: "TJGO 2021: 5 questões, 10 pontos (P37 Q31–35). Prioridade combina incidência e prova-alvo. Questões de conteúdo constitucional amplo foram separadas para não inflar os tópicos específicos. Há cinco grupos recuperados de outras disciplinas/triagem, sem dupla contagem dentro desta matéria; não somar as disciplinas como questões únicas. Todos os 13 agrupamentos oficiais estão presentes.",
   themes: constitutionalLawAuditRows.map(([title, questions, rawOccurrences, priority, refs, focus]) => ({
@@ -717,6 +721,7 @@ const complementaryLawAudit: DisplaySubject = {
   name: "Legislação Complementar",
   total: 11,
   audited: true,
+  compactNote: "40 cadernos (2 compatíveis) · 21 ocorrências brutas · 11 questões distintas compatíveis. Amostra limitada ao TJGO 2021.",
   note: "Auditoria de 03/12/2026: 40 cadernos considerados; 2 com questões diretamente compatíveis, 21 ocorrências brutas e 11 grupos distintos (10 questões do bloco próprio e 1 do bloco de Direito Constitucional). Dez questões comuns de P36/P37 foram agrupadas. Percentuais calculados sobre as 11 distintas. Triagem temática dos grupos da base consolidada e conferência dos enunciados nos cadernos 36/37; sem releitura integral de cada prova nem validação independente de gabaritos.",
   auditSummary: "TJGO 2021: 10 questões, 20 pontos. Regimento Interno: 5; Constituição de Goiás: 3; Resolução CNJ 325: 1; Código de Organização Judiciária: 1. A amostra de 11 distintas está toda concentrada no concurso de 2021 e não permite generalizar a frequência para outros concursos. A questão P37 Q34 é adicional e de Direito Constitucional; três grupos são compartilhados com aquela matéria. Lei nº 9.129/1981 revogada: estudar o código vigente (Lei nº 21.268/2022 e alterações). Prioridade alta do Código vigente é recomendação qualitativa, não consequência de frequência elevada.",
   themes: complementaryLawAuditRows.map(([title, questions, rawOccurrences, priority, refs, focus]) => ({
@@ -807,6 +812,7 @@ const goiasHistoryAudit: DisplaySubject = {
   name: "História e Geografia de Goiás",
   total: 9,
   audited: true,
+  compactNote: "40 cadernos (5 compatíveis) · 15 ocorrências brutas · 9 questões distintas compatíveis. Amostra pequena.",
   note: "Auditoria de 03/12/2026: 40 cadernos considerados, 5 com questões diretamente compatíveis (P13, P14, P16, P36 e P37); 15 ocorrências brutas, 9 questões distintas e 6 ocorrências repetidas. Percentuais sobre as 9 distintas. Triagem temática dos 1.500 grupos da base consolidada e conferência textual das questões selecionadas nos cinco cadernos originais. Não houve nova leitura manual integral das 2.460 questões nem validação independente dos gabaritos.",
   auditSummary: "TJGO 2021: 5 questões, 5 pontos (P37 Q16–20): história social 1, história política 2, história econômica 1, cultura 1. As cinco questões da prova-alvo foram repetidas em P36; P13/P14 também compartilham uma questão. Cinco temas tiveram ocorrência principal; os outros quatro continuam no edital. A amostra é pequena, com três blocos distintos de questões, portanto o ranking não é previsão estatística. A prioridade média de aspectos físicos e atualidades é qualitativa, e ausência de ocorrência principal não significa ausência de cobrança futura.",
   themes: goiasHistoryAuditRows.map(([title, questions, rawOccurrences, priority, refs, focus]) => ({
@@ -850,8 +856,7 @@ function SubjectCard({ subject, approximate, number }: { subject: DisplaySubject
           <ChevronDown className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-open/subject:rotate-180" aria-hidden="true" />
         </summary>
         <div className="space-y-4 border-t px-4 pb-4 pt-4 sm:px-5 sm:pb-5">
-          <p className="text-xs text-muted-foreground">{subject.note}</p>
-          {subject.audited && <p className="text-xs text-muted-foreground">{subject.auditSummary ?? "Os sete primeiros temas somam 45 de 59 questões distintas (76,27%). Prioridades são recomendações de estudo; assuntos sem ocorrência permanecem no mapa."}</p>}
+          <p className="text-xs text-muted-foreground">{subject.compactNote ?? subject.note}</p>
           <div className="space-y-2">
             {themes.map((theme, index) => {
               accumulated += theme.percent;
@@ -948,7 +953,7 @@ function IncidencePage() {
               <h2 className="font-bold">TJ Goiás · {selected?.label}</h2>
               <span className="text-xs text-muted-foreground">Edital 2021 · Apoio Judiciário e Administrativo</span>
             </div>
-            <p className="text-sm text-muted-foreground">{map.source}{showPortugueseAudit && " As seis disciplinas: consolidações revisadas em 03/12/2026, com percentuais calculados sobre questões distintas diretamente compatíveis por matéria."}</p>
+            <p className="text-sm text-muted-foreground">{showPortugueseAudit ? "Revisão dirigida (03/12/2026). Incidência por questões distintas; prioridades orientativas. Gabaritos sem validação independente." : map.source}</p>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               <div className="rounded-lg bg-muted/50 p-3"><p className="text-xl font-bold tabular-nums">{map.exams}</p><p className="text-xs text-muted-foreground">provas analisadas</p></div>
               <div className="rounded-lg bg-muted/50 p-3"><p className="text-xl font-bold tabular-nums">{subjects.length}</p><p className="text-xs text-muted-foreground">matérias mapeadas</p></div>

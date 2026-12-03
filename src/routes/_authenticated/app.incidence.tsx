@@ -670,6 +670,64 @@ const constitutionalLawAudit: DisplaySubject = {
   })),
 };
 
+// Legislação Complementar: revisão dirigida dos 1.500 grupos textuais da base dos 40 cadernos.
+const complementaryLawAuditRows: readonly (readonly [string, number, number, Priority, string, string])[] = [
+  [
+    "Regimento Interno do Tribunal de Justiça do Estado de Goiás.",
+    5,
+    10,
+    "Alta",
+    "P36/P37 Q21–25",
+    "Tribunal Pleno, conflitos de competência, Seção Cível, distribuição e vacância de relator, acesso ao cargo de desembargador e sustentação oral. Priorize as competências e a organização dos órgãos com o Regimento vigente; a redação de 2021 não deve ser usada como norma atual."
+  ],
+  [
+    "Constituição do Estado de Goiás.",
+    4,
+    7,
+    "Alta",
+    "P36/P37 Q26–28; P37 Q34",
+    "Competências do Tribunal de Justiça, limites de despesas do Legislativo municipal, prazos da LDO estadual e iniciativa de emendas constitucionais. Q34 pertence ao bloco de Constitucional; três grupos também aparecem na auditoria de Constitucional."
+  ],
+  [
+    "Código de Organização Judiciária de Goiás.",
+    1,
+    2,
+    "Alta",
+    "P36/P37 Q30",
+    "Criação de comarca, divisão judiciária, estrutura e competências. Para estudo pré-edital, use a Lei nº 21.268/2022 atualizada. A questão histórica incidiu sobre o código anterior (Lei nº 9.129/1981), sem dupla contagem."
+  ],
+  [
+    "Resolução 325 de 29 de junho de 2020 do Conselho Nacional de Justiça (CNJ).",
+    1,
+    2,
+    "Média",
+    "P36/P37 Q29",
+    "Estratégia Nacional do Poder Judiciário 2021–2026: conceito de diretriz estratégica e distinção entre meta, macrodesafio, programas e projetos. Conferir o próximo ciclo estratégico e o futuro edital."
+  ],
+  [
+    "Lei Estadual nº 9.129 de 22 de dezembro de 1981 (com atualizações da Lei nº 20.816/2020).",
+    0,
+    0,
+    "Baixa",
+    "",
+    "Lei revogada pela Lei nº 21.268/2022. Mantida apenas como nomenclatura histórica do edital. A questão sobre criação de comarca foi contada em Código de Organização Judiciária de Goiás. Não estudar o texto revogado como legislação vigente."
+  ]
+];
+const complementaryLawAudit: DisplaySubject = {
+  name: "Legislação Complementar",
+  total: 11,
+  audited: true,
+  note: "Auditoria de 03/12/2026: 40 cadernos considerados; 2 com questões diretamente compatíveis, 21 ocorrências brutas e 11 grupos distintos (10 questões do bloco próprio e 1 do bloco de Direito Constitucional). Dez questões comuns de P36/P37 foram agrupadas. Percentuais calculados sobre as 11 distintas. Triagem temática dos grupos da base consolidada e conferência dos enunciados nos cadernos 36/37; sem releitura integral de cada prova nem validação independente de gabaritos.",
+  auditSummary: "TJGO 2021: 10 questões, 20 pontos. Regimento Interno: 5; Constituição de Goiás: 3; Resolução CNJ 325: 1; Código de Organização Judiciária: 1. A amostra de 11 distintas está toda concentrada no concurso de 2021 e não permite generalizar a frequência para outros concursos. A questão P37 Q34 é adicional e de Direito Constitucional; três grupos são compartilhados com aquela matéria. Lei nº 9.129/1981 revogada: estudar o código vigente (Lei nº 21.268/2022 e alterações). Prioridade alta do Código vigente é recomendação qualitativa, não consequência de frequência elevada.",
+  themes: complementaryLawAuditRows.map(([title, questions, rawOccurrences, priority, refs, focus]) => ({
+    title, questions, rawOccurrences, priority, percent: 100 * questions / 11,
+    subtopics: [{
+      title: questions ? "Foco de estudo e questões de referência" : "Referência histórica do edital",
+      description: refs ? focus + " Referências representativas: " + refs + "." : focus,
+    }],
+  })),
+};
+
 // Ordenação exclusiva desta tela: pontos do edital, depois número de questões
 // da prova e, por último, volume do levantamento. Não modifica a fonte compartilhada.
 const subjectKey = (name: string) => name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/^nocoes de /, "").replace(/\s*\(.*\)\s*$/, "").trim();
@@ -764,6 +822,7 @@ function IncidencePage() {
     if (s.name === administrationAudit.name) return administrationAudit;
     if (s.name === administrativeLawAudit.name) return administrativeLawAudit;
     if (s.name === constitutionalLawAudit.name) return constitutionalLawAudit;
+    if (s.name === "Legislação Complementar (TJGO e Estado de Goiás)" || s.name === complementaryLawAudit.name) return complementaryLawAudit;
     return s;
   }), tribunal);
   return (
@@ -795,7 +854,7 @@ function IncidencePage() {
               <h2 className="font-bold">TJ Goiás · {selected?.label}</h2>
               <span className="text-xs text-muted-foreground">Edital 2021 · Apoio Judiciário e Administrativo</span>
             </div>
-            <p className="text-sm text-muted-foreground">{map.source}{showPortugueseAudit && " Português, Administração Pública, Direito Administrativo e Direito Constitucional: consolidações revisadas em 03/12/2026; demais disciplinas preservadas com estimativas anteriores."}</p>
+            <p className="text-sm text-muted-foreground">{map.source}{showPortugueseAudit && " Português, Administração Pública, Direito Administrativo, Direito Constitucional e Legislação Complementar: consolidações revisadas em 03/12/2026; demais disciplinas preservadas com estimativas anteriores."}</p>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               <div className="rounded-lg bg-muted/50 p-3"><p className="text-xl font-bold tabular-nums">{map.exams}</p><p className="text-xs text-muted-foreground">provas analisadas</p></div>
               <div className="rounded-lg bg-muted/50 p-3"><p className="text-xl font-bold tabular-nums">{subjects.length}</p><p className="text-xs text-muted-foreground">matérias mapeadas</p></div>

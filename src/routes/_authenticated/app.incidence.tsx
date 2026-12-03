@@ -728,6 +728,96 @@ const complementaryLawAudit: DisplaySubject = {
   })),
 };
 
+// História e Geografia de Goiás: títulos oficiais e revisão dirigida da base de 40 cadernos.
+const goiasHistoryAuditRows: readonly (readonly [string, number, number, Priority, string, string])[] = [
+  [
+    "Aspectos históricos e urbanísticos de Goiás e de Goiânia.",
+    3,
+    4,
+    "Alta",
+    "P13/P14 Q19; P16 Q17/Q20",
+    "Acidente radiológico com césio-137 em 1987 e consequências institucionais; arquitetura Art Déco; transferência de capitais e discurso de modernidade. São três questões distintas em três cadernos, duas delas em P16."
+  ],
+  [
+    "Aspectos da História Social de Goiás: o povoamento branco, os grupos indígenas, a escravidão e cultura negra, os movimentos sociais no campo e a cultura popular.",
+    2,
+    3,
+    "Alta",
+    "P16 Q16; P36/P37 Q16",
+    "Bandeirantismo, identidade regional, violência da conquista, escravidão e abolicionismo. A questão sobre patrimônio Kalunga também se relaciona à história social, mas foi contabilizada em Cultura Goiana."
+  ],
+  [
+    "Aspectos da história política de Goiás: a independência em Goiás, o Coronelismo na República Velha, as oligarquias, a Revolução de 1930, a administração política de 1930 até os dias atuais.",
+    2,
+    4,
+    "Alta",
+    "P36/P37 Q17/Q18",
+    "Organização político-administrativa e judiciária provincial em 1835; campanha eleitoral de 1954 e relação entre população e política oficial. Estudar também independência, coronelismo, oligarquias e Revolução de 1930."
+  ],
+  [
+    "Aspectos da história econômica de Goiás: a mineração no século XVIII, a agropecuária nos séculos XIX e XX, a estrada de ferro e a modernização da economia goiana, as transformações econômicas com a construção de Goiânia e Brasília, industrialização, infraestrutura e planejamento; modernização da agricultura e urbanização do território goiano.",
+    1,
+    2,
+    "Alta",
+    "P36/P37 Q19",
+    "Expansão sucroenergética e condições edafoclimáticas favoráveis; relações entre agropecuária e modernização econômica. Também envolve aspectos físicos, sem dupla contagem."
+  ],
+  [
+    "Aspectos da Cultura Goiana: a culinária regional, as festas religiosas, o folclore goiano, o patrimônio histórico-cultural e o turismo.",
+    1,
+    2,
+    "Alta",
+    "P36/P37 Q20",
+    "Patrimônio Kalunga, turismo, etnodesenvolvimento e fortalecimento comunitário. Completar com folclore, culinária e festas."
+  ],
+  [
+    "Aspectos físicos do território goiano: hidrografia, clima, relevo e vegetação.",
+    0,
+    0,
+    "Média",
+    "",
+    "Clima, Cerrado, hidrografia, relevo e solos; estudar em conjunto com a agricultura. P36/P37 Q19 envolve condições edafoclimáticas, mas foi computada em história econômica."
+  ],
+  [
+    "Atualidades econômicas, políticas e sociais do Estado de Goiás.",
+    0,
+    0,
+    "Média",
+    "",
+    "Acompanhar fatos econômicos, políticos e sociais do estado com fontes atualizadas. O acidente de 1987 foi classificado em história e urbanismo, não em atualidades contemporâneas."
+  ],
+  [
+    "População goiana: povoamento, movimentos migratórios, densidade e distribuição demográfica, população economicamente ativa.",
+    0,
+    0,
+    "Baixa",
+    "",
+    "Povoamento, migração, urbanização e indicadores demográficos de Goiás."
+  ],
+  [
+    "As regiões goianas e as desigualdades regionais.",
+    0,
+    0,
+    "Baixa",
+    "",
+    "Regionalização, diferenças econômicas e sociais e desigualdades territoriais de Goiás."
+  ]
+];
+const goiasHistoryAudit: DisplaySubject = {
+  name: "História e Geografia de Goiás",
+  total: 9,
+  audited: true,
+  note: "Auditoria de 03/12/2026: 40 cadernos considerados, 5 com questões diretamente compatíveis (P13, P14, P16, P36 e P37); 15 ocorrências brutas, 9 questões distintas e 6 ocorrências repetidas. Percentuais sobre as 9 distintas. Triagem temática dos 1.500 grupos da base consolidada e conferência textual das questões selecionadas nos cinco cadernos originais. Não houve nova leitura manual integral das 2.460 questões nem validação independente dos gabaritos.",
+  auditSummary: "TJGO 2021: 5 questões, 5 pontos (P37 Q16–20): história social 1, história política 2, história econômica 1, cultura 1. As cinco questões da prova-alvo foram repetidas em P36; P13/P14 também compartilham uma questão. Cinco temas tiveram ocorrência principal; os outros quatro continuam no edital. A amostra é pequena, com três blocos distintos de questões, portanto o ranking não é previsão estatística. A prioridade média de aspectos físicos e atualidades é qualitativa, e ausência de ocorrência principal não significa ausência de cobrança futura.",
+  themes: goiasHistoryAuditRows.map(([title, questions, rawOccurrences, priority, refs, focus]) => ({
+    title, questions, rawOccurrences, priority, percent: 100 * questions / 9,
+    subtopics: [{
+      title: questions ? "Foco de estudo e questões de referência" : "Conteúdo previsto no edital",
+      description: refs ? focus + " Referências representativas: " + refs + "." : focus + " Nenhuma ocorrência principal identificada nesta seleção.",
+    }],
+  })),
+};
+
 // Ordenação exclusiva desta tela: pontos do edital, depois número de questões
 // da prova e, por último, volume do levantamento. Não modifica a fonte compartilhada.
 const subjectKey = (name: string) => name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/^nocoes de /, "").replace(/\s*\(.*\)\s*$/, "").trim();
@@ -823,6 +913,7 @@ function IncidencePage() {
     if (s.name === administrativeLawAudit.name) return administrativeLawAudit;
     if (s.name === constitutionalLawAudit.name) return constitutionalLawAudit;
     if (s.name === "Legislação Complementar (TJGO e Estado de Goiás)" || s.name === complementaryLawAudit.name) return complementaryLawAudit;
+    if (s.name === goiasHistoryAudit.name) return goiasHistoryAudit;
     return s;
   }), tribunal);
   return (
@@ -854,7 +945,7 @@ function IncidencePage() {
               <h2 className="font-bold">TJ Goiás · {selected?.label}</h2>
               <span className="text-xs text-muted-foreground">Edital 2021 · Apoio Judiciário e Administrativo</span>
             </div>
-            <p className="text-sm text-muted-foreground">{map.source}{showPortugueseAudit && " Português, Administração Pública, Direito Administrativo, Direito Constitucional e Legislação Complementar: consolidações revisadas em 03/12/2026; demais disciplinas preservadas com estimativas anteriores."}</p>
+            <p className="text-sm text-muted-foreground">{map.source}{showPortugueseAudit && " As seis disciplinas: consolidações revisadas em 03/12/2026, com percentuais calculados sobre questões distintas diretamente compatíveis por matéria."}</p>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               <div className="rounded-lg bg-muted/50 p-3"><p className="text-xl font-bold tabular-nums">{map.exams}</p><p className="text-xs text-muted-foreground">provas analisadas</p></div>
               <div className="rounded-lg bg-muted/50 p-3"><p className="text-xl font-bold tabular-nums">{subjects.length}</p><p className="text-xs text-muted-foreground">matérias mapeadas</p></div>

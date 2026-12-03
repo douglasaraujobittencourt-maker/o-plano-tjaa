@@ -839,62 +839,65 @@ function SubjectCard({ subject, approximate, number }: { subject: DisplaySubject
   const themes = [...subject.themes].sort((a, b) => b.percent - a.percent);
   let accumulated = 0;
   return (
-    <Card className="min-w-0 overflow-hidden p-4 sm:p-5 space-y-4">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0 flex-1">
-          <h2 className="text-lg font-bold leading-snug">{number}. {subject.name}</h2>
-          <p className="mt-1 text-xs text-muted-foreground">{subject.note}</p>
-        </div>
-        <div className="rounded-lg border bg-muted/40 px-3 py-2 text-right">
-          <p className="text-lg font-bold tabular-nums">{prefix}{format(subject.total)}</p>
-          <p className="text-xs text-muted-foreground">{subject.audited ? "questões distintas compatíveis" : "questões na matéria"}</p>
-        </div>
-      </div>
-      {subject.audited && <p className="text-xs text-muted-foreground">{subject.auditSummary ?? "Os sete primeiros temas somam 45 de 59 questões distintas (76,27%). Prioridades são recomendações de estudo; assuntos sem ocorrência permanecem no mapa."}</p>}
-      <div className="space-y-2">
-        {themes.map((theme, index) => {
-          accumulated += theme.percent;
-          const count = theme.questions ?? (approximate ? Math.round(subject.total * theme.percent / 100) : null);
-          return (
-            <details key={theme.title} className="group rounded-lg border bg-card">
-              <summary className="flex cursor-pointer list-none items-start gap-3 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg [&::-webkit-details-marker]:hidden">
-                <span className="mt-0.5 shrink-0 text-xs font-semibold text-muted-foreground tabular-nums">{String(index + 1).padStart(2, "0")}</span>
-                <div className="min-w-0 flex-1 space-y-2">
-                  <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
-                    <span className="text-sm font-semibold break-words">{theme.title}</span>
-                    <span className="shrink-0 text-sm font-bold tabular-nums">{prefix}{formatPercent(theme.percent)}%</span>
-                  </div>
-                  <div className="h-2 overflow-hidden rounded-full bg-muted" role="img" aria-label={`Incidência ${prefix}${formatPercent(theme.percent)}%`}>
-                    <div className="h-full rounded-full bg-primary" style={{ width: `${theme.percent}%` }} />
-                  </div>
-                  <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 text-xs text-muted-foreground tabular-nums">
-                    {count !== null && <span>{`${theme.questions == null ? "≈ " : prefix}${format(count)} ${subject.audited ? "distintas" : "questões"}`}{theme.rawOccurrences != null ? ` · ${format(theme.rawOccurrences)} ocorrências brutas` : ""}</span>}
-                    <span>Acumulado: {prefix}{formatPercent(accumulated)}%</span>
-                    {theme.priority && <span className="basis-full font-medium">{theme.priority === "Não observado" ? "Sem ocorrência principal na seleção" : `Prioridade ${theme.priority.toLowerCase()}`}</span>}
-                  </div>
-                </div>
-                <ChevronDown className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
-              </summary>
-              <div className="space-y-3 border-t px-4 py-3 sm:px-6">
-                <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Subtópicos</p>
-                {theme.subtopics.map((sub, subIndex) => (
-                  <details key={sub.title} className="group/sub rounded-md border border-border/70 bg-muted/20">
-                    <summary className="flex cursor-pointer list-none items-start gap-2 rounded-md p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
-                      <span className="shrink-0 text-xs font-semibold text-muted-foreground tabular-nums">{index+1}.{subIndex+1}</span>
-                      <span className="min-w-0 flex-1 break-words text-sm font-semibold">{sub.title}</span>
-                      <ChevronDown className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open/sub:rotate-180" aria-hidden="true" />
-                    </summary>
-                    <div className="border-t border-border/60 px-3 pb-3 pt-2">
-                      <p className="text-sm leading-relaxed text-muted-foreground">{sub.description}</p>
-                      {(sub.questions != null || sub.percent != null) && <p className="mt-1 text-xs text-muted-foreground">{sub.questions != null ? `${prefix}${sub.questions} questões` : ""}{sub.questions != null && sub.percent != null ? " · " : ""}{sub.percent != null ? `${prefix}${sub.percent}%` : ""}</p>}
+    <Card className="min-w-0 overflow-hidden">
+      <details className="group/subject">
+        <summary className="flex cursor-pointer list-none items-center gap-3 rounded-lg p-4 sm:p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+          <span className="min-w-0 flex-1 break-words text-lg font-bold leading-snug">{number}. {subject.name}</span>
+          <span className="shrink-0 rounded-lg border bg-muted/40 px-3 py-2 text-right">
+            <span className="block text-lg font-bold tabular-nums">{prefix}{format(subject.total)}</span>
+            <span className="block text-xs text-muted-foreground">{subject.audited ? "questões distintas compatíveis" : "questões na matéria"}</span>
+          </span>
+          <ChevronDown className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-open/subject:rotate-180" aria-hidden="true" />
+        </summary>
+        <div className="space-y-4 border-t px-4 pb-4 pt-4 sm:px-5 sm:pb-5">
+          <p className="text-xs text-muted-foreground">{subject.note}</p>
+          {subject.audited && <p className="text-xs text-muted-foreground">{subject.auditSummary ?? "Os sete primeiros temas somam 45 de 59 questões distintas (76,27%). Prioridades são recomendações de estudo; assuntos sem ocorrência permanecem no mapa."}</p>}
+          <div className="space-y-2">
+            {themes.map((theme, index) => {
+              accumulated += theme.percent;
+              const count = theme.questions ?? (approximate ? Math.round(subject.total * theme.percent / 100) : null);
+              return (
+                <details key={theme.title} className="group rounded-lg border bg-card">
+                  <summary className="flex cursor-pointer list-none items-start gap-3 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg [&::-webkit-details-marker]:hidden">
+                    <span className="mt-0.5 shrink-0 text-xs font-semibold text-muted-foreground tabular-nums">{String(index + 1).padStart(2, "0")}</span>
+                    <div className="min-w-0 flex-1 space-y-2">
+                      <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
+                        <span className="text-sm font-semibold break-words">{theme.title}</span>
+                        <span className="shrink-0 text-sm font-bold tabular-nums">{prefix}{formatPercent(theme.percent)}%</span>
+                      </div>
+                      <div className="h-2 overflow-hidden rounded-full bg-muted" role="img" aria-label={`Incidência ${prefix}${formatPercent(theme.percent)}%`}>
+                        <div className="h-full rounded-full bg-primary" style={{ width: `${theme.percent}%` }} />
+                      </div>
+                      <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 text-xs text-muted-foreground tabular-nums">
+                        {count !== null && <span>{`${theme.questions == null ? "≈ " : prefix}${format(count)} ${subject.audited ? "distintas" : "questões"}`}{theme.rawOccurrences != null ? ` · ${format(theme.rawOccurrences)} ocorrências brutas` : ""}</span>}
+                        <span>Acumulado: {prefix}{formatPercent(accumulated)}%</span>
+                        {theme.priority && <span className="basis-full font-medium">{theme.priority === "Não observado" ? "Sem ocorrência principal na seleção" : `Prioridade ${theme.priority.toLowerCase()}`}</span>}
+                      </div>
                     </div>
-                  </details>
-                ))}
-              </div>
-            </details>
-          );
-        })}
-      </div>
+                    <ChevronDown className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+                  </summary>
+                  <div className="space-y-3 border-t px-4 py-3 sm:px-6">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Subtópicos</p>
+                    {theme.subtopics.map((sub, subIndex) => (
+                      <details key={sub.title} className="group/sub rounded-md border border-border/70 bg-muted/20">
+                        <summary className="flex cursor-pointer list-none items-start gap-2 rounded-md p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+                          <span className="shrink-0 text-xs font-semibold text-muted-foreground tabular-nums">{index+1}.{subIndex+1}</span>
+                          <span className="min-w-0 flex-1 break-words text-sm font-semibold">{sub.title}</span>
+                          <ChevronDown className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open/sub:rotate-180" aria-hidden="true" />
+                        </summary>
+                        <div className="border-t border-border/60 px-3 pb-3 pt-2">
+                          <p className="text-sm leading-relaxed text-muted-foreground">{sub.description}</p>
+                          {(sub.questions != null || sub.percent != null) && <p className="mt-1 text-xs text-muted-foreground">{sub.questions != null ? `${prefix}${sub.questions} questões` : ""}{sub.questions != null && sub.percent != null ? " · " : ""}{sub.percent != null ? `${prefix}${sub.percent}%` : ""}</p>}
+                        </div>
+                      </details>
+                    ))}
+                  </div>
+                </details>
+              );
+            })}
+          </div>
+        </div>
+      </details>
     </Card>
   );
 }

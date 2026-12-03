@@ -20,7 +20,7 @@ const ETAPAS: EtapaEdital[] = [
  * Não usa os checkboxes antigos de edital_progresso_usuario.
  * O vínculo por ID impede confundir assuntos com nomes semelhantes.
  */
-export async function getEtapasAutomaticasEdital(): Promise<EtapasEdital> {
+async function readEditalProgress(): Promise<{ etapas: EtapasEdital; completed: Record<number, true> }> {
   const { data: auth, error: authError } = await supabase.auth.getUser();
   if (authError || !auth.user) throw new Error("Sessão expirada. Entre novamente.");
 
@@ -54,11 +54,13 @@ export async function getEtapasAutomaticasEdital(): Promise<EtapasEdital> {
     if (s.task === "Conclusão manual") idsConcluidos.add(s.edital_assunto_id);
   }
 
+  const idsConcluidosConteudo = new Set(idsConcluidos);
   const feitas = new Map<number, Set<number>>();
   for (const r of revisoes) {
     if (r.edital_assunto_id == null) continue;
     // Uma revisão agendada também prova que a teoria foi registrada anteriormente.
     idsTeoria.add(r.edital_assunto_id);
+    if (r.layer >= 1 && r.layer <= 4) idsConcluidosConteudo.add(r.edital_assunto_id);
     if (!r.done || r.layer < 1 || r.layer > 4) continue;
     const layers = feitas.get(r.edital_assunto_id) ?? new Set<number>();
     layers.add(r.layer);
@@ -75,7 +77,19 @@ export async function getEtapasAutomaticasEdital(): Promise<EtapasEdital> {
   }
 
   // Tópicos comuns compartilham o mesmo ID no catálogo de tribunais.
-  return result;
+  const completed: Record<number, true> = {};
+  for (const id of idsConcluidosConteudo) completed[id] = true;
+  return { etapas: result, completed };
+}
+
+export async function getEtapasAutomaticasEdital(): Promise<EtapasEdital> {
+  return (await readEditalProgress()).etapas;
+}
+
+// Finalizar o conteúdo no Bora Estudar agenda revisões; concluir o conteúdo
+// não exige esperar os 60 dias. Revisões pendentes seguem independentes.
+export async function getEditalCompletedTopics(): Promise<Record<number, true>> {
+  return (await readEditalProgress()).completed;
 }
 
 export const etapaDoAssunto = (etapas: EtapasEdital, id: number): EtapaEdital =>

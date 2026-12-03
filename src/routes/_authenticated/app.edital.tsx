@@ -1,12 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { BookOpenCheck, ChevronDown } from "lucide-react";
+import { BookOpenCheck, CheckCircle2, ChevronDown } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { BankExamSelector, useBankExam } from "@/components/bank-exam-provider";
 import { getEditalCatalog } from "@/lib/edital-catalog";
 import { filteredEditalGroups } from "@/lib/edital-view-filter";
 import { cleanGoTitle } from "@/lib/tjgo-clean-syllabus";
 import { auditedGoSubjects, studyPriority } from "@/lib/tjgo-verbena-audit";
+import { auditedTopicIds, auditedTopicCompleted } from "@/lib/tjgo-audit-progress-links";
+import { getEditalCompletedTopics } from "@/lib/edital-auto-progress";
 
 export const Route = createFileRoute("/_authenticated/app/edital")({
   head: () => ({ meta: [{ title: "Edital Verticalizado — TJGO e TJDFT | O Plano" }] }),
@@ -14,7 +16,7 @@ export const Route = createFileRoute("/_authenticated/app/edital")({
 });
 
 type StudyPriority = ReturnType<typeof studyPriority>;
-type Topic = { key: string; title: string; priority?: StudyPriority; focus?: string; observed?: boolean };
+type Topic = { key: string; title: string; priority?: StudyPriority; focus?: string; observed?: boolean; completed: boolean };
 type Discipline = { matter: number; name: string; topics: Topic[] };
 
 const priorityStyle: Record<StudyPriority, string> = {
@@ -27,7 +29,10 @@ function TopicRow({ topic }: { topic: Topic }) {
   return (
     <details className="group/topic rounded-lg border bg-card">
       <summary className="flex cursor-pointer list-none items-center gap-3 rounded-lg p-3 sm:p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
-        <span className="min-w-0 flex-1 break-words text-sm font-medium leading-relaxed">{topic.title}</span>
+        <span className="min-w-0 flex-1 break-words text-sm font-medium leading-relaxed">
+          {topic.title}
+          {topic.completed && <span className="mt-1 flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400"><CheckCircle2 className="size-4 shrink-0" aria-hidden="true" /> Concluído</span>}
+        </span>
         {topic.priority ? (
           <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${priorityStyle[topic.priority]}`}>Prioridade {topic.priority.toLowerCase()}</span>
         ) : <span className="shrink-0 text-xs text-muted-foreground">Sem auditoria</span>}
@@ -60,6 +65,9 @@ function DisciplineCard({ group }: { group: Discipline }) {
 
 function EditalPage() {
   const { bank } = useBankExam();
+  const { user } = Route.useRouteContext();
+  const progress = useQuery({ queryKey: ["edital-auto-progresso", "conteudo", user.id], queryFn: getEditalCompletedTopics, refetchOnMount: "always", refetchOnWindowFocus: true, refetchInterval: 10000 });
+  const completed = progress.data ?? {};
   const catalog = useQuery({ queryKey: ["edital-catalog"], queryFn: getEditalCatalog, enabled: bank !== "bb" });
   // No TJGO, os títulos e prioridades vêm diretamente das mesmas linhas do Mapa de Incidência.
   const groups: Discipline[] = bank === "caixa" ? [] : auditedGoSubjects.map(({ matter, subject, rows }) => ({
@@ -70,6 +78,7 @@ function EditalPage() {
       title,
       priority: studyPriority(priority),
       focus,
+      completed: auditedTopicCompleted(auditedTopicIds(matter, title), completed),
       observed: priority === "Não observado" ? false : undefined,
     })),
   }));
@@ -81,7 +90,7 @@ function EditalPage() {
       const matter = group.m.numero;
       const topics = group.all
         .filter(topic => bank === "caixa" || cleanGoTitle(matter, topic.id) === undefined)
-        .map(topic => ({ key: "tjdft:" + matter + ":" + topic.id, title: topic.topico_central }));
+        .map(topic => ({ key: "tjdft:" + matter + ":" + topic.id, title: topic.topico_central, completed: auditedTopicCompleted([topic.id], completed) }));
       if (!topics.length) continue;
       const existing = groups.find(item => item.matter === matter);
       if (existing) existing.topics.push(...topics);
@@ -98,6 +107,7 @@ function EditalPage() {
         <p className="text-sm text-muted-foreground">{bank === "bb" ? "TJGO 2021 · Instituto Verbena" : bank === "caixa" ? "TJDFT 2022" : "TJGO 2021 · Instituto Verbena | TJDFT 2022"}</p>
       </header>
       <BankExamSelector />
+      {progress.isError && <p role="alert" className="text-xs text-destructive">Não foi possível sincronizar as conclusões do Bora Estudar.</p>}
       {bank !== "bb" && catalog.isPending && <p className="text-sm text-muted-foreground">Carregando assuntos do TJDFT...</p>}
       {bank !== "bb" && catalog.isError && <p role="alert" className="text-sm text-destructive">Não foi possível carregar o edital do TJDFT.</p>}
       <div key={bank} className="space-y-3">

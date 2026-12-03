@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ChartBar, ChevronDown, BookOpen } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { incidenceMaps, type Tribunal, type Banca, type Subject } from "@/lib/incidence-data";
+import { incidenceMaps, type Tribunal, type Banca, type Subject, type Theme } from "@/lib/incidence-data";
 import { tribunalGroups } from "@/lib/tribunal-catalog";
 
 export const Route = createFileRoute("/_authenticated/app/incidence")({
@@ -17,12 +17,220 @@ const banks: Record<Tribunal, { id: Banca; label: string }[]> = {
   tjdft: [],
 };
 const format = (value: number) => value.toLocaleString("pt-BR");
+const formatPercent = (value: number) => value.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
+
+// A auditoria é exclusiva do Mapa de Incidência (TJGO / Verbena).
+// Não altera o edital verticalizado nem a fonte compartilhada das demais telas.
+type Priority = "Alta" | "Média" | "Baixa" | "Não observado";
+type DisplayTheme = Theme & { rawOccurrences?: number; priority?: Priority };
+type DisplaySubject = Omit<Subject, "themes"> & { themes: DisplayTheme[]; audited?: boolean };
+const portugueseAuditRows: readonly (readonly [string, number, number, Priority, string, string])[] = [
+  [
+    "Leitura e análise de textos de diferentes gêneros textuais",
+    17,
+    88,
+    "Alta",
+    "P1 Q1/Q5; P6 Q1/Q2; P13 Q1/Q2/Q6/Q7; P16 Q1/Q6; P36 Q1/Q2/Q4/Q5/Q9/Q11/Q12",
+    "Compreensão global, tema central, finalidade, gênero textual, tese e interlocutor."
+  ],
+  [
+    "Organização da frase: coordenação e subordinação",
+    6,
+    36,
+    "Alta",
+    "P1 Q7; P6 Q7; P11 Q3; P13 Q8; P16 Q3/Q10",
+    "Orações coordenadas e subordinadas, relações semânticas e classificação das orações."
+  ],
+  [
+    "Organização do texto: coesão, coerência e fatores de textualidade",
+    5,
+    35,
+    "Alta",
+    "P1 Q3; P6 Q4; P11 Q5; P16 Q4/Q8",
+    "Coesão referencial, retomada por pronomes, elipse e intertextualidade. Estude também coerência e os demais fatores do edital."
+  ],
+  [
+    "Pontuação",
+    5,
+    33,
+    "Alta",
+    "P1 Q8; P13 Q3/Q5; P16 Q9; P36 Q8",
+    "Emprego de aspas, vírgulas e pontuação associada à estrutura da oração."
+  ],
+  [
+    "Linguagem verbal e não verbal",
+    4,
+    34,
+    "Alta",
+    "P1 Q9; P6 Q9; P11 Q4; P36 Q15",
+    "Interpretação de charges, ilustrações, humor e linguagem mista."
+  ],
+  [
+    "Mecanismos de produção de sentidos nos textos",
+    4,
+    34,
+    "Alta",
+    "P1 Q6; P6 Q5; P11 Q1; P36 Q14",
+    "Inferência, modalização e produção de sentidos. Revise também polissemia, ironia, comparação, ambiguidade, citação e pressuposto."
+  ],
+  [
+    "Sequências textuais",
+    4,
+    32,
+    "Alta",
+    "P1 Q2; P13 Q4; P16 Q2; P36 Q7",
+    "Sequências narrativas e dialogais; inclua descritiva, argumentativa e injuntiva no estudo."
+  ],
+  [
+    "Ortografia oficial, fonemas e acentuação gráfica",
+    3,
+    4,
+    "Média",
+    "P13 Q9; P16 Q5/Q7",
+    "Acentuação gráfica e identificação do acento grave indicativo de crase. Crase também exige conhecimento de regência."
+  ],
+  [
+    "Classes de palavras",
+    2,
+    31,
+    "Média",
+    "P1 Q10; P6 Q6",
+    "Interjeições, classificação morfológica e relação entre classe e função sintática."
+  ],
+  [
+    "Significados contextuais das expressões linguísticas",
+    2,
+    7,
+    "Média",
+    "P6 Q8; P36 Q3",
+    "Sinonímia e sentido contextual de palavras e expressões."
+  ],
+  [
+    "Formação das palavras: composição e derivação",
+    2,
+    3,
+    "Média",
+    "P11 Q2; P36 Q6",
+    "Processos de formação de palavras."
+  ],
+  [
+    "Uso dos pronomes",
+    1,
+    2,
+    "Média",
+    "P13 Q10",
+    "Identificação e emprego de pronomes. Também registrado como habilidade secundária em P1 Q3, P6 Q4 e P16 Q8, sem dupla contagem."
+  ],
+  [
+    "Tipos de argumento",
+    1,
+    5,
+    "Baixa",
+    "P6 Q3",
+    "Argumentação por comparação."
+  ],
+  [
+    "Variação linguística",
+    1,
+    5,
+    "Baixa",
+    "P6 Q10",
+    "Variação linguística e registro informal; também habilidade secundária em P13 Q3."
+  ],
+  [
+    "Características dos diferentes discursos",
+    1,
+    2,
+    "Baixa",
+    "P36 Q10",
+    "Características discursivas; as questões específicas de Comunicação Social não integram esta base comum."
+  ],
+  [
+    "Funcionalidade e características dos gêneros textuais oficiais",
+    1,
+    2,
+    "Baixa",
+    "P36 Q13",
+    "Características dos gêneros oficiais. Estude ofício, memorando, e-mail, carta comercial e aviso."
+  ],
+  [
+    "Concordância verbal e nominal",
+    0,
+    0,
+    "Não observado",
+    "",
+    "Regras de concordância verbal e nominal."
+  ],
+  [
+    "Regência dos nomes e dos verbos",
+    0,
+    0,
+    "Não observado",
+    "",
+    "Regência nominal e verbal, inclusive sua relação com a crase."
+  ],
+  [
+    "Tempos e modos verbais",
+    0,
+    0,
+    "Não observado",
+    "",
+    "Emprego dos tempos e modos verbais."
+  ],
+  [
+    "Constituição e funcionalidade do sujeito",
+    0,
+    0,
+    "Não observado",
+    "",
+    "Identificação e função do sujeito."
+  ],
+  [
+    "Verbos que constituem predicado e verbos que não constituem predicado",
+    0,
+    0,
+    "Não observado",
+    "",
+    "Verbos e estrutura do predicado."
+  ],
+  [
+    "Progressão temática",
+    0,
+    0,
+    "Não observado",
+    "",
+    "Continuidade temática e desenvolvimento das ideias no texto."
+  ],
+  [
+    "Variação entre modalidades da língua: fala e escrita, norma e uso",
+    0,
+    0,
+    "Não observado",
+    "",
+    "Modalidades oral e escrita, norma e uso."
+  ]
+];
+const portugueseAudit: DisplaySubject = {
+  name: "Língua Portuguesa",
+  total: 59,
+  audited: true,
+  note: "Auditoria de 03/12/2026: 40 cadernos (38 com Português), 380 ocorrências brutas, 60 questões representativas; 59 diretamente compatíveis (353 ocorrências) e 1 de afinidade (27 ocorrências). Incidência por questões distintas, sem dupla contagem. Gabaritos e cada duplicata não foram validados independentemente.",
+  themes: portugueseAuditRows.map(([title, questions, rawOccurrences, priority, refs, focus]) => ({
+    title, questions, rawOccurrences, priority, percent: 100 * questions / 59,
+    subtopics: [{
+      title: questions ? "Foco de estudo e questões de referência" : "Conteúdo previsto no edital",
+      description: questions
+        ? focus + " Referências representativas: " + refs + "."
+        : focus + " Nenhuma ocorrência principal identificada nesta seleção; isso não exclui a possibilidade de cobrança.",
+    }],
+  })),
+};
 
 // Ordenação exclusiva desta tela: pontos do edital, depois número de questões
 // da prova e, por último, volume do levantamento. Não modifica a fonte compartilhada.
 const subjectKey = (name: string) => name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/^nocoes de /, "").replace(/\s*\(.*\)\s*$/, "").trim();
-function rankSubjects(subjects: readonly Subject[], tribunal: Tribunal): Subject[] {
-  const weight = (subject: Subject) => tribunal === "tjgo"
+function rankSubjects(subjects: readonly DisplaySubject[], tribunal: Tribunal): DisplaySubject[] {
+  const weight = (subject: DisplaySubject) => tribunal === "tjgo"
     ? tribunalGroups.find(group => subjectKey(group.name) === subjectKey(subject.name))
     : undefined;
   return [...subjects].sort((a, b) => {
@@ -33,7 +241,7 @@ function rankSubjects(subjects: readonly Subject[], tribunal: Tribunal): Subject
   });
 }
 
-function SubjectCard({ subject, approximate, number }: { subject: Subject; approximate: boolean; number: number }) {
+function SubjectCard({ subject, approximate, number }: { subject: DisplaySubject; approximate: boolean; number: number }) {
   const prefix = approximate ? "≈ " : "";
   // Empates conservam a ordem do levantamento; os subtópicos não mudam de tema.
   const themes = [...subject.themes].sort((a, b) => b.percent - a.percent);
@@ -47,9 +255,10 @@ function SubjectCard({ subject, approximate, number }: { subject: Subject; appro
         </div>
         <div className="rounded-lg border bg-muted/40 px-3 py-2 text-right">
           <p className="text-lg font-bold tabular-nums">{prefix}{format(subject.total)}</p>
-          <p className="text-xs text-muted-foreground">questões na matéria</p>
+          <p className="text-xs text-muted-foreground">{subject.audited ? "questões distintas compatíveis" : "questões na matéria"}</p>
         </div>
       </div>
+      {subject.audited && <p className="text-xs text-muted-foreground">Os sete primeiros temas somam 45 de 59 questões distintas (76,27%). Prioridades são recomendações de estudo; assuntos sem ocorrência permanecem no mapa.</p>}
       <div className="space-y-2">
         {themes.map((theme, index) => {
           accumulated += theme.percent;
@@ -61,14 +270,15 @@ function SubjectCard({ subject, approximate, number }: { subject: Subject; appro
                 <div className="min-w-0 flex-1 space-y-2">
                   <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
                     <span className="text-sm font-semibold break-words">{theme.title}</span>
-                    <span className="shrink-0 text-sm font-bold tabular-nums">{prefix}{theme.percent}%</span>
+                    <span className="shrink-0 text-sm font-bold tabular-nums">{prefix}{formatPercent(theme.percent)}%</span>
                   </div>
-                  <div className="h-2 overflow-hidden rounded-full bg-muted" role="img" aria-label={`Incidência ${prefix}${theme.percent}%`}>
+                  <div className="h-2 overflow-hidden rounded-full bg-muted" role="img" aria-label={`Incidência ${prefix}${formatPercent(theme.percent)}%`}>
                     <div className="h-full rounded-full bg-primary" style={{ width: `${theme.percent}%` }} />
                   </div>
                   <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 text-xs text-muted-foreground tabular-nums">
-                    {count !== null && <span>{`${theme.questions == null ? "≈ " : prefix}${format(count)} questões`}</span>}
-                    <span>Acumulado: {prefix}{accumulated}%</span>
+                    {count !== null && <span>{`${theme.questions == null ? "≈ " : prefix}${format(count)} ${subject.audited ? "distintas" : "questões"}`}{theme.rawOccurrences != null ? ` · ${format(theme.rawOccurrences)} ocorrências brutas` : ""}</span>}
+                    <span>Acumulado: {prefix}{formatPercent(accumulated)}%</span>
+                    {theme.priority && <span className="basis-full font-medium">{theme.priority === "Não observado" ? "Sem ocorrência principal na seleção" : `Prioridade ${theme.priority.toLowerCase()}`}</span>}
                   </div>
                 </div>
                 <ChevronDown className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
@@ -103,12 +313,13 @@ function IncidencePage() {
   const available = banks[tribunal];
   const selected = available.find(item => item.id === bank) ?? available[0];
   const map = selected ? incidenceMaps[tribunal]?.[selected.id] : undefined;
-  const subjects = rankSubjects(map?.subjects ?? [], tribunal);
+  const showPortugueseAudit = tribunal === "tjgo" && selected?.id === "verbena";
+  const subjects = rankSubjects((map?.subjects ?? []).map(s => showPortugueseAudit && s.name === portugueseAudit.name ? portugueseAudit : s), tribunal);
   return (
     <section className="mx-auto max-w-5xl space-y-5 px-4 py-6 sm:px-6">
       <header className="md:pr-16">
         <h1 className="text-2xl font-bold tracking-tight">Mapa de Incidência</h1>
-        <p className="mt-1 text-sm text-muted-foreground">Matérias por pontuação no edital do TJGO (desempate por questões da prova e volume do levantamento); temas por incidência decrescente. Valores aproximados, conforme a fonte indicada abaixo.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Matérias por pontuação no edital do TJGO (desempate por questões da prova e volume do levantamento); temas por incidência decrescente. Valores conforme a fonte indicada em cada levantamento.</p>
       </header>
       <Card className="space-y-4 p-4">
         <div role="group" aria-label="Selecionar tribunal" className="space-y-2">
@@ -133,14 +344,14 @@ function IncidencePage() {
               <h2 className="font-bold">TJ Goiás · {selected?.label}</h2>
               <span className="text-xs text-muted-foreground">Edital 2021 · Apoio Judiciário e Administrativo</span>
             </div>
-            <p className="text-sm text-muted-foreground">{map.source}</p>
+            <p className="text-sm text-muted-foreground">{map.source}{showPortugueseAudit && " Português: consolidação revisada em 03/12/2026; demais disciplinas preservadas com estimativas anteriores."}</p>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               <div className="rounded-lg bg-muted/50 p-3"><p className="text-xl font-bold tabular-nums">{map.exams}</p><p className="text-xs text-muted-foreground">provas analisadas</p></div>
               <div className="rounded-lg bg-muted/50 p-3"><p className="text-xl font-bold tabular-nums">{subjects.length}</p><p className="text-xs text-muted-foreground">matérias mapeadas</p></div>
-              <div className="col-span-2 rounded-lg bg-muted/50 p-3 sm:col-span-1"><p className="text-xl font-bold tabular-nums">{map.approximate ? "≈ " : ""}{format(subjects.reduce((sum,s) => sum+s.total,0))}</p><p className="text-xs text-muted-foreground">soma dos totais por matéria</p></div>
+              <div className="col-span-2 rounded-lg bg-muted/50 p-3 sm:col-span-1"><p className="text-xl font-bold tabular-nums">{map.approximate ? "≈ " : ""}{format(subjects.reduce((sum,s) => sum+s.total,0))}</p><p className="text-xs text-muted-foreground">{showPortugueseAudit ? "soma de bases distintas (não comparável)" : "soma dos totais por matéria"}</p></div>
             </div>
           </Card>
-          {subjects.map((subject,index) => <SubjectCard key={subject.name} subject={subject} approximate={map.approximate} number={index+1} />)}
+          {subjects.map((subject,index) => <SubjectCard key={subject.name} subject={subject} approximate={map.approximate && !subject.audited} number={index+1} />)}
         </div>
       ) : (
         <Card className="flex flex-col items-center gap-3 p-8 text-center" aria-live="polite">

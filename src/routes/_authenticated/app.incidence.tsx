@@ -23,7 +23,7 @@ const formatPercent = (value: number) => value.toLocaleString("pt-BR", { maximum
 // Não altera o edital verticalizado nem a fonte compartilhada das demais telas.
 type Priority = "Alta" | "Média" | "Baixa" | "Não observado";
 type DisplayTheme = Theme & { rawOccurrences?: number; priority?: Priority };
-type DisplaySubject = Omit<Subject, "themes"> & { themes: DisplayTheme[]; audited?: boolean };
+type DisplaySubject = Omit<Subject, "themes"> & { themes: DisplayTheme[]; audited?: boolean; auditSummary?: string };
 const portugueseAuditRows: readonly (readonly [string, number, number, Priority, string, string])[] = [
   [
     "Leitura e análise de textos de diferentes gêneros textuais",
@@ -226,6 +226,179 @@ const portugueseAudit: DisplaySubject = {
   })),
 };
 
+// Consolidação de Administração Pública: mesma metodologia de Português,
+// com prioridade recomendada ajustada à prova-alvo de 2021.
+const administrationAuditRows: readonly (readonly [string, number, number, Priority, string, string])[] = [
+  [
+    "Gestão por processos em organizações públicas",
+    12,
+    12,
+    "Média",
+    "P1 Q33–36/Q38–44; P30 Q56",
+    "Estrutura por processos, mapeamento, modelagem, fluxogramas, documentação, KPIs, monitoramento e melhoria. Onze das doze questões vieram de um único caderno; a concentração justifica a prioridade média."
+  ],
+  [
+    "Ferramentas de planejamento no setor público: planos, programas, processo orçamentário, PPA, LDO e LOA",
+    9,
+    9,
+    "Alta",
+    "P11 Q33; P12 Q1; P16 Q53/Q54; P24 Q54; P25 Q60; P26 Q55; P37 Q59; P40 Q41",
+    "PPA, LDO, LOA, esferas orçamentárias, etapas da receita e despesa, restos a pagar e distinção entre plano, programa e projeto."
+  ],
+  [
+    "Transparência no setor público: Lei de Acesso à Informação e Lei da Transparência",
+    9,
+    35,
+    "Alta",
+    "P11 Q17; P13 Q28; P1 Q23; P28 Q57/Q58; P36 Q39; P37 Q56/Q57; P6 Q23",
+    "LAI: gratuidade, custos de reprodução, prazos, extravio de informação, classificação e sigilo, procedimentos e recursos, autenticidade e linguagem acessível."
+  ],
+  [
+    "Terceiro setor: organizações sociais e OSCIP",
+    4,
+    4,
+    "Alta",
+    "P11 Q35; P37 Q48/Q49/Q52",
+    "Organizações sociais e OSCIP: natureza jurídica, qualificação, contrato de gestão e termo de parceria."
+  ],
+  [
+    "Planejamento estratégico no setor público e indicadores de desempenho",
+    4,
+    4,
+    "Média",
+    "P1 Q37; P30 Q34/Q35/Q58",
+    "Planejamento orientado a resultados, valores organizacionais, Balanced Scorecard (BSC), matriz SWOT e indicadores."
+  ],
+  [
+    "O processo das políticas públicas",
+    3,
+    3,
+    "Alta",
+    "P25 Q58; P37 Q51/Q54",
+    "Ciclo de políticas públicas, formulação de alternativas, implementação e modelos top-down e bottom-up."
+  ],
+  [
+    "Estado, Governo e Administração Pública",
+    3,
+    3,
+    "Alta",
+    "P37 Q44/Q45/Q47",
+    "Conceitos de Estado, governo e administração; sentido objetivo/material e organização administrativa."
+  ],
+  [
+    "Administração pública burocrática",
+    2,
+    2,
+    "Alta",
+    "P37 Q53/Q60",
+    "Modelo burocrático weberiano, dominação racional-legal, origem, características e controles."
+  ],
+  [
+    "Governança: princípios, fundamentos e governança pública",
+    2,
+    2,
+    "Alta",
+    "P37 Q58; P11 Q34",
+    "Capacidade financeira e administrativa para executar decisões e gestão de riscos na governança. A questão 58 de 2021 foi reclassificada de governabilidade para governança."
+  ],
+  [
+    "Parcerias público-privadas",
+    2,
+    2,
+    "Média",
+    "P11 Q32; P25 Q41",
+    "Modalidades de PPP, concessão administrativa e patrocinada."
+  ],
+  [
+    "Paradigmas da Administração Pública e reformas administrativas",
+    1,
+    1,
+    "Alta",
+    "P37 Q50",
+    "Reforma do Estado, PDRAE, publicização e terceiro setor; estudar também a evolução dos paradigmas."
+  ],
+  [
+    "Nova gestão pública",
+    1,
+    1,
+    "Alta",
+    "P37 Q55",
+    "Modelo gerencial, PDRAE, gestão por resultados e controle a posteriori."
+  ],
+  [
+    "Princípios e fundamentos da administração pública",
+    1,
+    1,
+    "Alta",
+    "P37 Q46",
+    "Princípio da eficiência e demais princípios administrativos."
+  ],
+  [
+    "Accountability",
+    1,
+    1,
+    "Média",
+    "P25 Q59",
+    "Answerability, enforcement, prestação de contas e responsabilização."
+  ],
+  [
+    "Estado do bem-estar social",
+    1,
+    1,
+    "Média",
+    "P37 Q43",
+    "Características do Estado de bem-estar social."
+  ],
+  [
+    "Governabilidade",
+    0,
+    0,
+    "Média",
+    "",
+    "Condições políticas para governar; distinção em relação à governança."
+  ],
+  [
+    "Burocracia e disfunções burocráticas",
+    0,
+    0,
+    "Baixa",
+    "",
+    "Disfunções burocráticas, formalismo excessivo e relação com o modelo burocrático."
+  ],
+  [
+    "Controles na administração pública",
+    0,
+    0,
+    "Baixa",
+    "",
+    "Controle interno, externo e social; estudar em conjunto com os modelos administrativos."
+  ],
+  [
+    "Inovação no setor público",
+    0,
+    0,
+    "Baixa",
+    "",
+    "Inovação de serviços, processos e gestão pública."
+  ]
+];
+const administrationAudit: DisplaySubject = {
+  name: "Noções de Administração Pública",
+  total: 55,
+  audited: true,
+  note: "Auditoria de 03/12/2026: 40 cadernos, 224 ocorrências brutas relacionadas à matéria, 157 grupos representativos; 55 diretamente compatíveis (81 ocorrências) e 102 parcialmente compatíveis (143 ocorrências). Percentuais sobre as 55 distintas. Auditoria dirigida dos grupos identificados; não houve nova leitura manual integral das 2.460 questões nem validação independente de todos os gabaritos.",
+  auditSummary: "A prova-alvo TJGO 2021 teve 18 questões (36 pontos). A prioridade de estudo considera também essa prova e a concentração de questões em cadernos especializados, não apenas o percentual bruto. Gestão por processos: 11 de 12 questões distintas vieram de um único caderno, por isso a prioridade é média. Nenhum assunto do edital foi excluído.",
+  themes: administrationAuditRows.map(([title, questions, rawOccurrences, priority, refs, focus]) => ({
+    title, questions, rawOccurrences, priority, percent: 100 * questions / 55,
+    subtopics: [{
+      title: questions ? "Foco de estudo e questões de referência" : "Conteúdo previsto no edital",
+      description: questions
+        ? focus + " Referências representativas: " + refs + "."
+        : focus + " Nenhuma ocorrência principal identificada nesta seleção; isso não exclui a possibilidade de cobrança.",
+    }],
+  })),
+};
+
 // Ordenação exclusiva desta tela: pontos do edital, depois número de questões
 // da prova e, por último, volume do levantamento. Não modifica a fonte compartilhada.
 const subjectKey = (name: string) => name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/^nocoes de /, "").replace(/\s*\(.*\)\s*$/, "").trim();
@@ -258,7 +431,7 @@ function SubjectCard({ subject, approximate, number }: { subject: DisplaySubject
           <p className="text-xs text-muted-foreground">{subject.audited ? "questões distintas compatíveis" : "questões na matéria"}</p>
         </div>
       </div>
-      {subject.audited && <p className="text-xs text-muted-foreground">Os sete primeiros temas somam 45 de 59 questões distintas (76,27%). Prioridades são recomendações de estudo; assuntos sem ocorrência permanecem no mapa.</p>}
+      {subject.audited && <p className="text-xs text-muted-foreground">{subject.auditSummary ?? "Os sete primeiros temas somam 45 de 59 questões distintas (76,27%). Prioridades são recomendações de estudo; assuntos sem ocorrência permanecem no mapa."}</p>}
       <div className="space-y-2">
         {themes.map((theme, index) => {
           accumulated += theme.percent;
@@ -314,7 +487,12 @@ function IncidencePage() {
   const selected = available.find(item => item.id === bank) ?? available[0];
   const map = selected ? incidenceMaps[tribunal]?.[selected.id] : undefined;
   const showPortugueseAudit = tribunal === "tjgo" && selected?.id === "verbena";
-  const subjects = rankSubjects((map?.subjects ?? []).map(s => showPortugueseAudit && s.name === portugueseAudit.name ? portugueseAudit : s), tribunal);
+  const subjects = rankSubjects((map?.subjects ?? []).map(s => {
+    if (!showPortugueseAudit) return s;
+    if (s.name === portugueseAudit.name) return portugueseAudit;
+    if (s.name === administrationAudit.name) return administrationAudit;
+    return s;
+  }), tribunal);
   return (
     <section className="mx-auto max-w-5xl space-y-5 px-4 py-6 sm:px-6">
       <header className="md:pr-16">
@@ -344,7 +522,7 @@ function IncidencePage() {
               <h2 className="font-bold">TJ Goiás · {selected?.label}</h2>
               <span className="text-xs text-muted-foreground">Edital 2021 · Apoio Judiciário e Administrativo</span>
             </div>
-            <p className="text-sm text-muted-foreground">{map.source}{showPortugueseAudit && " Português: consolidação revisada em 03/12/2026; demais disciplinas preservadas com estimativas anteriores."}</p>
+            <p className="text-sm text-muted-foreground">{map.source}{showPortugueseAudit && " Português e Administração Pública: consolidações revisadas em 03/12/2026; demais disciplinas preservadas com estimativas anteriores."}</p>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               <div className="rounded-lg bg-muted/50 p-3"><p className="text-xl font-bold tabular-nums">{map.exams}</p><p className="text-xs text-muted-foreground">provas analisadas</p></div>
               <div className="rounded-lg bg-muted/50 p-3"><p className="text-xl font-bold tabular-nums">{subjects.length}</p><p className="text-xs text-muted-foreground">matérias mapeadas</p></div>

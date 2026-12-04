@@ -1158,102 +1158,104 @@ export const administrativeLawAudit: DisplaySubject = {
 };
 
 // Direito Constitucional: revisão dirigida dos grupos da consolidação original; títulos literais do Anexo IV.
+// Reauditoria de Direito Constitucional: verbena_direito_constitucional_reauditoria_mapa.csv.
+// Preserva títulos e IDs de conclusão; anulações contam apenas na incidência histórica.
 export const constitutionalLawAuditRows: readonly (readonly [string, number, number, Priority, string, string])[] = [
   [
     "Poder Judiciário: juízes, Tribunais Estaduais e Regionais, do Supremo Tribunal Federal, do Superior Tribunal de Justiça, dos Tribunais e Juízes dos Estados.",
-    13,
-    15,
+    14,
+    14,
     "Alta",
-    "P8 Q31/Q32; P11 Q26; P12 Q29/Q30; P14 Q35; P25 Q31; P36 Q33/Q35/Q36/Q37; P37 Q35; P38 Q32",
-    "Órgãos e competências, CNJ, STF e STJ, repercussão geral, súmula vinculante, reserva de plenário e organização judiciária. P37 Q35 é da prova-alvo."
+    "8:31 | 8:32 | 11:26 | 12:29 | 12:30 | 12:80 | 14:35 | 25:31 | 25:32 | 36:36 | 36:37 | 37:35 | 38:31 | 38:32",
+    "Órgãos do Poder Judiciário; Conselho Nacional de Justiça; Competência para ADI em face da Constituição do Estado do Acre perante TJAC; STF: repercussão geral; STJ: composição e nomeação; Competência originária do STF: seus ministros e PGR; Competências do STF; Iniciativa legislativa dos tribunais: organização e divisão judiciárias; Publicidade e fundamentação das decisões judiciais (art. 93, IX); Competências dos tribunais estaduais; Súmula vinculante; Organização e garantias do Judiciário; Órgão especial: composição e competências (art. 93, XI)."
+  ],
+  [
+    "Normas constitucionais relativas à Administração Pública e aos servidores públicos da Administração Pública.",
+    8,
+    8,
+    "Alta",
+    "6:28 | 8:34 | 8:40 | 11:31 | 12:5 | 12:6 | 37:33 | 37:37",
+    "Estabilidade e perda do cargo; Remuneração e subsídio de servidores; Responsabilidade estatal (art. 37, § 6º); Teto remuneratório; Servidor no exercício de mandato eletivo; Direitos constitucionais dos servidores; Disponibilidade de servidor estável com cargo extinto."
   ],
   [
     "Direitos e deveres fundamentais. Direitos e deveres individuais e coletivos, direito à vida, à liberdade, à igualdade, à segurança e à propriedade.",
     7,
-    12,
+    10,
     "Alta",
-    "P6 Q25; P8 Q35; P14 Q32; P25 Q37; P36 Q32; P37 Q31; P38 Q25",
-    "Art. 5º: direitos individuais e coletivos, aplicabilidade, liberdade de reunião e associação, crimes inafiançáveis e imprescritíveis. P37 Q31 é da prova-alvo."
-  ],
-  [
-    "Normas constitucionais relativas à Administração Pública e aos servidores públicos da Administração Pública.",
-    7,
-    9,
-    "Alta",
-    "P6 Q28; P8 Q34/Q40; P11 Q31; P12 Q5/Q6; P37 Q33",
-    "Arts. 37 a 41: remuneração, teto, responsabilidade estatal, mandato eletivo, estabilidade e perda do cargo. P37 Q33 é da prova-alvo."
+    "6:25 | 8:35 | 14:32 | 25:37 | 36:32 | 37:31 | 38:25",
+    "Art. 5º: crimes inafiançáveis e imprescritíveis; Art. 5º: direitos e garantias individuais; Aplicabilidade dos direitos fundamentais; Direito de reunião; Direito de associação. Anuladas: 14:32, 37:31. Apenas incidência histórica; não usar como questões válidas de treino."
   ],
   [
     "Direitos sociais.",
     6,
     6,
     "Alta",
-    "P6 Q26; P12 Q33; P19 Q32/Q42/Q59; P37 Q32",
-    "Direitos dos trabalhadores, educação, financiamento, universidades e ensino privado. P37 Q32 é da prova-alvo."
-  ],
-  [
-    "Constituição do Estado de Goiás.",
-    3,
-    5,
-    "Alta",
-    "P36 Q26/Q27; P37 Q34",
-    "Emendas estaduais, autonomia do TJGO e limites de despesas do Legislativo municipal. P37 Q34 é da prova-alvo. Duas questões também pertencem à Legislação Complementar."
+    "6:26 | 12:33 | 19:32 | 19:42 | 19:59 | 37:32",
+    "Direitos dos trabalhadores; Direito à educação; Oferta de ensino pela iniciativa privada (CF/88 art. 209); Direito à educação: financiamento; Direito à educação: universidades; Direitos sociais e proteção internacional."
   ],
   [
     "Princípios constitucionais: individuais e da administração pública.",
-    3,
-    3,
+    5,
+    14,
     "Alta",
-    "P16 Q29; P37 Q46; P38 Q23",
-    "Princípios do art. 37, especialmente eficiência; duas referências também pertencem a Direito Administrativo ou Administração Pública."
+    "1:28 | 16:29 | 37:36 | 37:46 | 38:23",
+    "Legalidade administrativa (art. 37); Princípio da eficiência; Publicidade institucional: vedação à promoção pessoal; Princípios constitucionais da administração pública."
   ],
   [
-    "Princípios e garantias dos membros do poder judiciário.",
-    3,
-    3,
+    "Constituição do Estado de Goiás.",
+    4,
+    7,
     "Alta",
-    "P6 Q29; P25 Q32; P38 Q31",
-    "Estatuto da magistratura, promoção, garantias, publicidade e fundamentação; estudar junto à organização do Judiciário."
+    "36:26 | 36:27 | 36:28 | 37:34",
+    "Autonomia e competências do TJGO; Limites de despesas do Legislativo municipal; Prazos de envio e devolução da LDO na Constituição de Goiás; Emenda à Constituição estadual."
   ],
   [
     "Direitos políticos.",
     3,
-    4,
+    3,
     "Média",
-    "P8 Q33; P11 Q25; P38 Q22",
-    "Partidos políticos, suspensão de direitos políticos e impugnação de mandato eletivo."
+    "8:33 | 11:25 | 38:22",
+    "Partidos políticos; Suspensão dos direitos políticos; Impugnação do mandato eletivo."
   ],
   [
     "Nacionalidade e cidadania.",
     3,
     3,
     "Média",
-    "P11 Q19; P25 Q33; P38 Q21",
-    "Nacionalidade originária e adquirida, brasileiro nato e naturalizado, cargos privativos."
+    "11:19 | 25:33 | 38:21",
+    "Nacionalidade originária; Cargos privativos de brasileiro nato; Nacionalidade e cargos públicos."
   ],
   [
     "Poder constituinte.",
-    2,
-    2,
-    "Média",
-    "P14 Q34; P38 Q26",
-    "Poder constituinte derivado, rigidez constitucional e cláusulas pétreas."
-  ],
-  [
-    "Garantias constitucionais individuais, sociais e políticas.",
-    1,
-    1,
-    "Média",
-    "P12 Q28",
-    "Habeas corpus; estudar também mandado de segurança, habeas data, mandado de injunção e ação popular. Questões de prazos e procedimentos de leis específicas ficaram fora da seleção estrita."
+    3,
+    3,
+    "Alta",
+    "14:34 | 36:35 | 38:26",
+    "Poder constituinte derivado e rigidez constitucional; Mutação constitucional e distinção entre poder constituinte originário e derivado; Cláusulas pétreas. Anuladas: 36:35. Apenas incidência histórica; não usar como questões válidas de treino."
   ],
   [
     "Direitos Difusos.",
     1,
     1,
     "Baixa",
-    "P12 Q34",
-    "Proteção constitucional do meio ambiente e interesses transindividuais."
+    "12:34",
+    "Meio ambiente e proteção constitucional."
+  ],
+  [
+    "Garantias constitucionais individuais, sociais e políticas.",
+    1,
+    1,
+    "Média",
+    "12:28",
+    "Habeas corpus: cabimento. Complementar com mandado de segurança, mandado de injunção, habeas data e ação popular."
+  ],
+  [
+    "Princípios e garantias dos membros do poder judiciário.",
+    1,
+    1,
+    "Média",
+    "6:29",
+    "Promoção de magistrados. Complementar com vitaliciedade, inamovibilidade e irredutibilidade de subsídios."
   ],
   [
     "Constituição Federal.",
@@ -1261,23 +1263,273 @@ export const constitutionalLawAuditRows: readonly (readonly [string, number, num
     0,
     "Média",
     "",
-    "24 questões distintas (43 ocorrências) têm aderência ampla a este item genérico: princípios fundamentais, organização do Estado, competências, eficácia das normas e outros dispositivos. Não entram no denominador estrito; zero indica ausência de contagem específica, não ausência de cobrança. Estude a Constituição de forma integrada aos demais tópicos."
+    "31 questões distintas de aderência ampla, fora do percentual estrito: Objetivos fundamentais da República Federativa do Brasil (Art. 3º, I da CF/88); Reintegração de Território Federal ao estado de origem por Lei Complementar; Repartição de competências legislativas concorrentes entre União, Estados e DF (Art. 24 da CF/88); Classificação doutrinária da Constituição Federal de 1988 quanto à alterabilidade (Rígida); Competência municipal para horário de comércio (Súmula Vinculante nº 38 do STF); Limitações constitucionais ao poder de tributar e cobrança de pedágio; Aplicação de recursos no ensino como princípio sensível para intervenção federal; PPA no art. 165 da CF; Exploração direta de atividade econômica pelo Estado (art. 173); Princípios das relações internacionais de defesa da paz e não intervenção (Art. 4º); Regime constitucional das empresas públicas (art. 173); Vedação constitucional de usucapião sobre bens imóveis públicos (Art. 183, § 3º); Conversão de união estável em casamento e proteção constitucional à família (Art. 226); Competência privativa do Senado em crimes de responsabilidade; Princípios fundamentais da CF/88 (Valores sociais do trabalho); Repartição de competências concorrentes (Direito Tributário - Art. 24); Requisitos constitucionais para incorporação/subdivisão de Estados (Art. 18, § 3º); Diferenças constitucionais entre lei complementar e lei ordinária; Autonomia constitucional do Ministério Público; Prazo de parecer prévio do TCU sobre contas presidenciais; Conceito de patrimônio cultural brasileiro na CF/88 (Art. 216 - bens materiais e imateriais); Instrumentos constitucionais de proteção do patrimônio cultural (art. 216, §1º); Competência comum para proteção do patrimônio cultural (art. 23); Classificação das normas constitucionais quanto à eficácia (plena, contida, limitada); Normas constitucionais sobre Estado de Defesa, Estado de Sítio e Forças Armadas; Competência privativa da União (art. 22 da CF/88 - desapropriação); Prazo para apreciação do veto presidencial pelo Congresso Nacional (30 dias); Requisitos etários dos ministros do TCU; Finalidades do controle interno (art. 74); Requisitos para escolha de Ministros de Estado (maiores de 21 anos); Conceito e atribuições constitucionais do Ministério Público (art. 127 da CF/88). Estudar a Constituição de forma integrada."
   ]
 ];
+
+const constitutionalLawReviewMeta = [
+  {
+    "title": "Poder Judiciário: juízes, Tribunais Estaduais e Regionais, do Supremo Tribunal Federal, do Superior Tribunal de Justiça, dos Tribunais e Juízes dos Estados.",
+    "applications": 5,
+    "books": 8,
+    "target": 1,
+    "rationale": "Cobrança na prova-alvo; considerar também dispersão e gabarito.",
+    "observed": "Órgãos do Poder Judiciário | Conselho Nacional de Justiça | Competência para ADI em face da Constituição do Estado do Acre perante TJAC | STF: repercussão geral | STJ: composição e nomeação | Competência originária do STF: seus ministros e PGR | Competências do STF | Iniciativa legislativa dos tribunais: organização e divisão judiciárias | Publicidade e fundamentação das decisões judiciais (art. 93, IX) | Competências dos tribunais estaduais | Súmula vinculante | Organização e garantias do Judiciário | Órgão especial: composição e competências (art. 93, XI)",
+    "broad": 0,
+    "broadTopics": "",
+    "partial": 6,
+    "gabaritos": 14,
+    "valid": 14,
+    "annulled": 0,
+    "annulledRefs": [],
+    "validPercent": 26.41509433962264,
+    "overlapAP": 1,
+    "overlapDA": 1
+  },
+  {
+    "title": "Normas constitucionais relativas à Administração Pública e aos servidores públicos da Administração Pública.",
+    "applications": 4,
+    "books": 5,
+    "target": 1,
+    "rationale": "Cobrança na prova-alvo; considerar também dispersão e gabarito.",
+    "observed": "Estabilidade e perda do cargo | Remuneração e subsídio de servidores | Responsabilidade estatal (art. 37, § 6º) | Teto remuneratório | Servidor no exercício de mandato eletivo | Direitos constitucionais dos servidores | Disponibilidade de servidor estável com cargo extinto",
+    "broad": 0,
+    "broadTopics": "",
+    "partial": 0,
+    "gabaritos": 8,
+    "valid": 8,
+    "annulled": 0,
+    "annulledRefs": [],
+    "validPercent": 15.09433962264151,
+    "overlapAP": 0,
+    "overlapDA": 7
+  },
+  {
+    "title": "Direitos e deveres fundamentais. Direitos e deveres individuais e coletivos, direito à vida, à liberdade, à igualdade, à segurança e à propriedade.",
+    "applications": 3,
+    "books": 9,
+    "target": 1,
+    "rationale": "Cobrança na prova-alvo; considerar também dispersão e gabarito.",
+    "observed": "Art. 5º: crimes inafiançáveis e imprescritíveis | Art. 5º: direitos e garantias individuais | Aplicabilidade dos direitos fundamentais | Direito de reunião | Direito de associação",
+    "broad": 0,
+    "broadTopics": "",
+    "partial": 0,
+    "gabaritos": 7,
+    "valid": 5,
+    "annulled": 2,
+    "annulledRefs": [
+      "14:32",
+      "37:31"
+    ],
+    "validPercent": 9.433962264150944,
+    "overlapAP": 0,
+    "overlapDA": 0
+  },
+  {
+    "title": "Direitos sociais.",
+    "applications": 3,
+    "books": 4,
+    "target": 1,
+    "rationale": "Cobrança na prova-alvo; considerar também dispersão e gabarito.",
+    "observed": "Direitos dos trabalhadores | Direito à educação | Oferta de ensino pela iniciativa privada (CF/88 art. 209) | Direito à educação: financiamento | Direito à educação: universidades | Direitos sociais e proteção internacional",
+    "broad": 0,
+    "broadTopics": "",
+    "partial": 6,
+    "gabaritos": 6,
+    "valid": 6,
+    "annulled": 0,
+    "annulledRefs": [],
+    "validPercent": 11.320754716981131,
+    "overlapAP": 0,
+    "overlapDA": 0
+  },
+  {
+    "title": "Princípios constitucionais: individuais e da administração pública.",
+    "applications": 3,
+    "books": 13,
+    "target": 0,
+    "rationale": "Incidência e dispersão entre pelo menos três aplicações.",
+    "observed": "Legalidade administrativa (art. 37) | Princípio da eficiência | Publicidade institucional: vedação à promoção pessoal | Princípios constitucionais da administração pública",
+    "broad": 0,
+    "broadTopics": "",
+    "partial": 0,
+    "gabaritos": 5,
+    "valid": 5,
+    "annulled": 0,
+    "annulledRefs": [],
+    "validPercent": 9.433962264150944,
+    "overlapAP": 5,
+    "overlapDA": 5
+  },
+  {
+    "title": "Constituição do Estado de Goiás.",
+    "applications": 1,
+    "books": 2,
+    "target": 1,
+    "rationale": "Cobrança na prova-alvo; considerar também dispersão e gabarito.",
+    "observed": "Autonomia e competências do TJGO | Limites de despesas do Legislativo municipal | Prazos de envio e devolução da LDO na Constituição de Goiás | Emenda à Constituição estadual",
+    "broad": 0,
+    "broadTopics": "",
+    "partial": 2,
+    "gabaritos": 4,
+    "valid": 4,
+    "annulled": 0,
+    "annulledRefs": [],
+    "validPercent": 7.547169811320755,
+    "overlapAP": 1,
+    "overlapDA": 0
+  },
+  {
+    "title": "Direitos políticos.",
+    "applications": 2,
+    "books": 3,
+    "target": 0,
+    "rationale": "Incidência ou relevância qualitativa; dispersão limitada.",
+    "observed": "Partidos políticos | Suspensão dos direitos políticos | Impugnação do mandato eletivo",
+    "broad": 0,
+    "broadTopics": "",
+    "partial": 1,
+    "gabaritos": 3,
+    "valid": 3,
+    "annulled": 0,
+    "annulledRefs": [],
+    "validPercent": 5.660377358490566,
+    "overlapAP": 0,
+    "overlapDA": 0
+  },
+  {
+    "title": "Nacionalidade e cidadania.",
+    "applications": 2,
+    "books": 3,
+    "target": 0,
+    "rationale": "Incidência ou relevância qualitativa; dispersão limitada.",
+    "observed": "Nacionalidade originária | Cargos privativos de brasileiro nato | Nacionalidade e cargos públicos",
+    "broad": 0,
+    "broadTopics": "",
+    "partial": 0,
+    "gabaritos": 3,
+    "valid": 3,
+    "annulled": 0,
+    "annulledRefs": [],
+    "validPercent": 5.660377358490566,
+    "overlapAP": 0,
+    "overlapDA": 0
+  },
+  {
+    "title": "Poder constituinte.",
+    "applications": 3,
+    "books": 3,
+    "target": 0,
+    "rationale": "Incidência e dispersão entre pelo menos três aplicações.",
+    "observed": "Poder constituinte derivado e rigidez constitucional | Mutação constitucional e distinção entre poder constituinte originário e derivado | Cláusulas pétreas",
+    "broad": 0,
+    "broadTopics": "",
+    "partial": 0,
+    "gabaritos": 3,
+    "valid": 2,
+    "annulled": 1,
+    "annulledRefs": [
+      "36:35"
+    ],
+    "validPercent": 3.7735849056603774,
+    "overlapAP": 0,
+    "overlapDA": 0
+  },
+  {
+    "title": "Direitos Difusos.",
+    "applications": 1,
+    "books": 1,
+    "target": 0,
+    "rationale": "Baixa incidência na seleção; conteúdo permanece no edital.",
+    "observed": "Meio ambiente e proteção constitucional",
+    "broad": 0,
+    "broadTopics": "",
+    "partial": 2,
+    "gabaritos": 1,
+    "valid": 1,
+    "annulled": 0,
+    "annulledRefs": [],
+    "validPercent": 1.8867924528301887,
+    "overlapAP": 0,
+    "overlapDA": 0
+  },
+  {
+    "title": "Garantias constitucionais individuais, sociais e políticas.",
+    "applications": 1,
+    "books": 1,
+    "target": 0,
+    "rationale": "Incidência ou relevância qualitativa; dispersão limitada.",
+    "observed": "Habeas corpus: cabimento",
+    "broad": 0,
+    "broadTopics": "",
+    "partial": 5,
+    "gabaritos": 1,
+    "valid": 1,
+    "annulled": 0,
+    "annulledRefs": [],
+    "validPercent": 1.8867924528301887,
+    "overlapAP": 0,
+    "overlapDA": 0
+  },
+  {
+    "title": "Princípios e garantias dos membros do poder judiciário.",
+    "applications": 1,
+    "books": 1,
+    "target": 0,
+    "rationale": "Relevância qualitativa da magistratura e conexão com o Judiciário.",
+    "observed": "Promoção de magistrados",
+    "broad": 0,
+    "broadTopics": "",
+    "partial": 1,
+    "gabaritos": 1,
+    "valid": 1,
+    "annulled": 0,
+    "annulledRefs": [],
+    "validPercent": 1.8867924528301887,
+    "overlapAP": 0,
+    "overlapDA": 0
+  },
+  {
+    "title": "Constituição Federal.",
+    "applications": 0,
+    "books": 0,
+    "target": 0,
+    "rationale": "Aderência ampla separada; prioridade qualitativa, sem contagem autônoma.",
+    "observed": "",
+    "broad": 31,
+    "broadTopics": "Objetivos fundamentais da República Federativa do Brasil (Art. 3º, I da CF/88) | Reintegração de Território Federal ao estado de origem por Lei Complementar | Repartição de competências legislativas concorrentes entre União, Estados e DF (Art. 24 da CF/88) | Classificação doutrinária da Constituição Federal de 1988 quanto à alterabilidade (Rígida) | Competência municipal para horário de comércio (Súmula Vinculante nº 38 do STF) | Limitações constitucionais ao poder de tributar e cobrança de pedágio | Aplicação de recursos no ensino como princípio sensível para intervenção federal | PPA no art. 165 da CF | Exploração direta de atividade econômica pelo Estado (art. 173) | Princípios das relações internacionais de defesa da paz e não intervenção (Art. 4º) | Regime constitucional das empresas públicas (art. 173) | Vedação constitucional de usucapião sobre bens imóveis públicos (Art. 183, § 3º) | Conversão de união estável em casamento e proteção constitucional à família (Art. 226) | Competência privativa do Senado em crimes de responsabilidade | Princípios fundamentais da CF/88 (Valores sociais do trabalho) | Repartição de competências concorrentes (Direito Tributário - Art. 24) | Requisitos constitucionais para incorporação/subdivisão de Estados (Art. 18, § 3º) | Diferenças constitucionais entre lei complementar e lei ordinária | Autonomia constitucional do Ministério Público | Prazo de parecer prévio do TCU sobre contas presidenciais | Conceito de patrimônio cultural brasileiro na CF/88 (Art. 216 - bens materiais e imateriais) | Instrumentos constitucionais de proteção do patrimônio cultural (art. 216, §1º) | Competência comum para proteção do patrimônio cultural (art. 23) | Classificação das normas constitucionais quanto à eficácia (plena, contida, limitada) | Normas constitucionais sobre Estado de Defesa, Estado de Sítio e Forças Armadas | Competência privativa da União (art. 22 da CF/88 - desapropriação) | Prazo para apreciação do veto presidencial pelo Congresso Nacional (30 dias) | Requisitos etários dos ministros do TCU | Finalidades do controle interno (art. 74) | Requisitos para escolha de Ministros de Estado (maiores de 21 anos) | Conceito e atribuições constitucionais do Ministério Público (art. 127 da CF/88)",
+    "partial": 0,
+    "gabaritos": 0,
+    "valid": 0,
+    "annulled": 0,
+    "annulledRefs": [],
+    "validPercent": 0,
+    "overlapAP": 0,
+    "overlapDA": 0
+  }
+];
+
 export const constitutionalLawAudit: DisplaySubject = {
   name: "Noções de Direito Constitucional",
-  total: 52,
+  total: 56,
   audited: true,
-  compactNote: "40 cadernos · 121 ocorrências brutas · 64 compatíveis · 52 questões distintas compatíveis.",
-  note: "Auditoria de 03/12/2026: 40 cadernos considerados, 26 com ocorrências relacionadas; 121 ocorrências em 89 grupos representativos. 52 diretamente compatíveis (64 ocorrências), 13 parciais (14 ocorrências), 24 de aderência ampla à Constituição Federal (43 ocorrências). Percentuais sobre as 52 distintas diretamente compatíveis. Revisão dirigida dos enunciados extraídos da consolidação e conferência seletiva dos PDFs; não houve releitura integral das 2.460 questões, revisão manual de cada duplicata nem validação independente dos gabaritos.",
-  auditSummary: "TJGO 2021: 5 questões, 10 pontos (P37 Q31–35). Prioridade combina incidência e prova-alvo. Questões de conteúdo constitucional amplo foram separadas para não inflar os tópicos específicos. Há cinco grupos recuperados de outras disciplinas/triagem, sem dupla contagem dentro desta matéria; não somar as disciplinas como questões únicas. Todos os 13 agrupamentos oficiais estão presentes.",
-  themes: constitutionalLawAuditRows.map(([title, questions, rawOccurrences, priority, refs, focus]) => ({
-    title, questions, rawOccurrences, priority, percent: 100 * questions / 52,
-    subtopics: [{
-      title: questions ? "Foco de estudo e questões de referência" : "Aderência ampla — fora do percentual estrito",
-      description: refs ? focus + " Referências representativas: " + refs + "." : focus,
-    }],
-  })),
+  compactNote: "40 arquivos · 39 cadernos distintos · 71 ocorrências diretas · 56 distintas (53 válidas e 3 anuladas) · 88 páginas pertinentes.",
+  note: "Reauditoria: triagem textual de 2.460 questões, 158 ocorrências pertinentes, 88 páginas selecionadas (66 imagens representantes examinadas em folhas agrupadas e 22 reproduções idênticas verificadas digitalmente). Gabaritos definitivos consultados para 56 grupos diretamente compatíveis: 53 válidos e três anulados. Há 24 distintas parcialmente compatíveis e 31 de aderência ampla, ambas fora do denominador estrito. Alguns gabaritos foram conferidos por extração textual; os de todos os cadernos repetidos não foram validados independentemente. Páginas fora do recorte não passaram por nova inspeção visual integral.",
+  auditSummary: "TJGO 2021: 5 questões (10 pontos), uma anulada. Poder Judiciário lidera todos os 45 testes de retirada de caderno ou aplicação. Poder constituinte passa de média para alta; princípios e garantias dos membros do poder judiciário passa de alta para média. Anuladas P14 Q32, P36 Q35 e P37 Q31 integram somente a incidência histórica. As 31 questões de aderência constitucional ampla não são somadas às 56 diretamente compatíveis. Prioridades orientativas; representatividade moderada. Questões compartilhadas com outras disciplinas não equivalem a questões adicionais no total global.",
+  themes: constitutionalLawAuditRows.map(([title, questions, rawOccurrences, priority, refs, focus]) => {
+    const detail = constitutionalLawReviewMeta.find(item => item.title === title)!;
+    return {
+      title, questions, rawOccurrences, priority, percent: 100 * questions / 56,
+      subtopics: [
+        ...(detail.observed ? [{ title: "Subtópicos identificados", description: detail.observed }] : []),
+        { title: "Foco de estudo", description: focus },
+        ...(detail.broad ? [{ title: "Aderência ampla — fora do percentual estrito", description: detail.broad + " questões distintas. " + detail.broadTopics }] : []),
+        { title: "Questões de referência", description: questions ? "Presente em " + detail.applications + " de 6 aplicações e " + detail.books + " cadernos. Referências (prova:questão): " + refs + ". Gabaritos representantes consultados: " + detail.gabaritos + "." : "Sem contagem autônoma no recorte estrito; conteúdo permanece no edital." },
+        { title: "Critério de prioridade", description: detail.rationale + " Questões do bloco próprio no TJGO 2021: " + detail.target + ". Parcialmente compatíveis: " + detail.partial + ". Também compatíveis com Administração Pública: " + detail.overlapAP + "; com Direito Administrativo: " + detail.overlapDA + " (podem se sobrepor)." },
+        ...(detail.annulled ? [{ title: "Questões anuladas — incidência histórica", description: detail.annulledRefs.join(", ") + ". Não usar como questões válidas de treino. Sem anuladas: " + detail.valid + " questões de 53 (" + detail.validPercent.toFixed(2).replace(".", ",") + "%)." }] : []),
+      ],
+    };
+  }),
 };
 
 // Legislação Complementar: revisão dirigida dos 1.500 grupos textuais da base dos 40 cadernos.

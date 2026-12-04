@@ -66,3 +66,29 @@ test("Verbena Direito Administrativo: reauditoria, anulações e vínculos", () 
   assert.equal(administrativeLawMeta.find(m=>m.title.startsWith("Lei nº 14.133")).annulled,2);
   assert.ok(administrativeLawRows.find(r=>r[0].startsWith("Lei nº 14.133"))[5].includes("P8 Q42 e P37 Q38"));
 });
+
+const constitutionalLawRows = JSON.parse(source.split("export const constitutionalLawAuditRows: readonly (readonly [string, number, number, Priority, string, string])[] = ")[1].split(";\n\nconst constitutionalLawReviewMeta")[0]);
+const constitutionalLawMeta = JSON.parse(source.split("const constitutionalLawReviewMeta = ")[1].split(";\n\nexport const constitutionalLawAudit:")[0]);
+test("Verbena Direito Constitucional: reauditoria, aderência ampla, anulações e vínculos", () => {
+  assert.equal(constitutionalLawRows.length,13);
+  assert.equal(new Set(constitutionalLawRows.map(r=>r[0])).size,13);
+  assert.equal(constitutionalLawRows.reduce((s,r)=>s+r[1],0),56);
+  assert.equal(constitutionalLawRows.reduce((s,r)=>s+r[2],0),71);
+  assert.equal(new Set(constitutionalLawRows.flatMap(r=>r[4]?r[4].split(" | "):[])).size,56);
+  for(const [title,count,raw,priority,refs,focus] of constitutionalLawRows) {
+    assert.ok(links.includes(JSON.stringify(title)));
+    assert.equal(refs?refs.split(" | ").length:0,count);
+    assert.ok(raw>=count && focus.length>0);
+    assert.ok(["Alta","Média","Baixa"].includes(priority));
+    const m=constitutionalLawMeta.find(x=>x.title===title);
+    assert.equal(m.valid+m.annulled,count);
+    assert.equal(m.gabaritos,count);
+  }
+  assert.deepEqual(["Alta","Média","Baixa"].map(p=>constitutionalLawRows.filter(r=>r[3]===p).length),[7,5,1]);
+  assert.equal(constitutionalLawRows.filter(r=>r[3]==="Alta").reduce((s,r)=>s+r[1],0),47);
+  for(const [key,total] of [["valid",53],["annulled",3],["target",5],["broad",31],["partial",24]]) assert.equal(constitutionalLawMeta.reduce((s,m)=>s+m[key],0),total);
+  assert.deepEqual(constitutionalLawMeta.flatMap(m=>m.annulledRefs).sort(),["14:32","36:35","37:31"]);
+  assert.equal(constitutionalLawRows.find(r=>r[0]==="Poder constituinte.")[3],"Alta");
+  assert.equal(constitutionalLawRows.find(r=>r[0]==="Princípios e garantias dos membros do poder judiciário.")[3],"Média");
+  assert.equal(constitutionalLawRows.find(r=>r[0]==="Constituição Federal.")[1],0);
+});

@@ -76,3 +76,31 @@ test("FGV Direito Administrativo: integridade da revisão visual e cobertura do 
   assert.equal(administrativeLaw.filter(r=>r[3]==="Alta").reduce((s,r)=>s+r[1],0),102);
   assert.ok(source.includes("{ matter: 203, subject: fgvAdministrativeLawAudit }"));
 });
+
+const constitutionalLaw = JSON.parse(source.split("export const fgvConstitutionalLawRows: readonly ConstitutionalLawRow[] = ")[1].split(";\n\nconst constitutionalLawTotal")[0]);
+
+test("FGV Direito Constitucional: integridade, cobertura e aderência ampla separada", () => {
+  const canon = verbena.slice(verbena.indexOf("export const constitutionalLawAuditRows"), verbena.indexOf("export const constitutionalLawAudit:"));
+  assert.equal(constitutionalLaw.length, 13);
+  assert.equal(new Set(constitutionalLaw.map(r => r[0])).size, 13);
+  for (const [column, total] of [[1,124],[2,129],[8,42],[11,53],[13,16],[14,28]]) {
+    assert.equal(constitutionalLaw.reduce((s,r)=>s+r[column],0),total);
+  }
+  assert.equal(new Set(constitutionalLaw.flatMap(r=>r[6] ? r[6].split(" | ") : [])).size,124);
+  for (const [title, count, raw, priority, , focus, refs, contests, , studyFocus, rationale, broad, broadFocus] of constitutionalLaw) {
+    assert.ok(canon.includes(JSON.stringify(title)));
+    assert.ok(links.includes(JSON.stringify(title)));
+    assert.ok(raw >= count && studyFocus.length > 0 && rationale.length > 0);
+    assert.equal(refs ? refs.split(" | ").length : 0, count);
+    assert.equal(Boolean(focus), count > 0);
+    assert.equal(Boolean(broadFocus), broad > 0);
+    const pct = 100 * count / 124;
+    const base = pct >= 4 && contests >= 3 ? "Alta" : pct >= 1.5 && contests >= 2 ? "Média" : "Baixa";
+    assert.equal(priority, rationale.startsWith("Ajuste qualitativo:") ? "Média" : base);
+  }
+  assert.deepEqual(["Alta", "Média", "Baixa"].map(p=>constitutionalLaw.filter(r=>r[3]===p).length), [7,4,2]);
+  assert.equal(constitutionalLaw.filter(r=>r[3]==="Alta").reduce((s,r)=>s+r[1],0),117);
+  assert.equal(constitutionalLaw.find(r=>r[0]==="Constituição Federal.")[1],0);
+  assert.equal(constitutionalLaw.find(r=>r[0]==="Constituição Federal.")[11],53);
+  assert.ok(source.includes("{ matter: 204, subject: fgvConstitutionalLawAudit }"));
+});

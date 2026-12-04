@@ -824,7 +824,7 @@ function Dashboard() {
                     <tr key={row.id} className="hover:bg-muted/30 transition">
                       <td className="py-2.5 px-3 font-semibold">
                         <div className="flex items-center gap-2">
-                          <span className="w-2.5 h-2.5 rounded-full shrink-0 aspect-square" style={{ background: corBolinhaVisaoGeral(row.name, row.color) }} />
+                          <ProgressTribunalDots subject={row} bank={bank} />
                           <span>{row.name} <span className="text-xs text-muted-foreground font-mono">({row.sigla})</span></span>
                         </div>
                       </td>

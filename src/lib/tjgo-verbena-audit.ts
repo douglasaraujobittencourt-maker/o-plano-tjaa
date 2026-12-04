@@ -1533,38 +1533,40 @@ export const constitutionalLawAudit: DisplaySubject = {
 };
 
 // Legislação Complementar: revisão dirigida dos 1.500 grupos textuais da base dos 40 cadernos.
+// Reauditoria de Legislação Complementar: verbena_legislacao_complementar_reauditoria_mapa.csv.
+// Preserva títulos e IDs de conclusão. Frequências históricas de uma única aplicação; não generalizar.
 export const complementaryLawAuditRows: readonly (readonly [string, number, number, Priority, string, string])[] = [
   [
     "Regimento Interno do Tribunal de Justiça do Estado de Goiás.",
     5,
     10,
     "Alta",
-    "P36/P37 Q21–25",
-    "Tribunal Pleno, conflitos de competência, Seção Cível, distribuição e vacância de relator, acesso ao cargo de desembargador e sustentação oral. Priorize as competências e a organização dos órgãos com o Regimento vigente; a redação de 2021 não deve ser usada como norma atual."
+    "36:21 | 36:22 | 36:23 | 36:24 | 36:25",
+    "Competências dos órgãos, distribuição, vacância do relator, acesso à magistratura de segundo grau e sustentação oral; utilizar Regimento vigente. Subtópicos: Competências do Tribunal Pleno; Competências da Seção Cível; Distribuição processual e vacância do relator; Acesso ao cargo de desembargador; Hipóteses de sustentação oral. Questões 24 e 25 dos cadernos P36/P37 anuladas no gabarito definitivo por desatualização normativa. Apenas incidência histórica; não utilizar como questões válidas de treino."
   ],
   [
     "Constituição do Estado de Goiás.",
     4,
     7,
     "Alta",
-    "P36/P37 Q26–28; P37 Q34",
-    "Competências do Tribunal de Justiça, limites de despesas do Legislativo municipal, prazos da LDO estadual e iniciativa de emendas constitucionais. Q34 pertence ao bloco de Constitucional; três grupos também aparecem na auditoria de Constitucional."
+    "36:26 | 36:27 | 36:28 | 37:34",
+    "Competências do TJGO, despesas legislativas municipais, prazos da LDO e iniciativa de emendas. Subtópicos: Autonomia e competências do TJGO; Limites de despesas do Legislativo municipal; Prazos da LDO estadual; Emenda à Constituição estadual."
   ],
   [
     "Código de Organização Judiciária de Goiás.",
     1,
     2,
     "Alta",
-    "P36/P37 Q30",
-    "Criação de comarca, divisão judiciária, estrutura e competências. Para estudo pré-edital, use a Lei nº 21.268/2022 atualizada. A questão histórica incidiu sobre o código anterior (Lei nº 9.129/1981), sem dupla contagem."
+    "36:30",
+    "Criação de comarca, divisão judiciária, estrutura e competências; estudar Lei 21.268/2022 atualizada. Subtópicos: Criação de comarca."
   ],
   [
     "Resolução 325 de 29 de junho de 2020 do Conselho Nacional de Justiça (CNJ).",
     1,
     2,
     "Média",
-    "P36/P37 Q29",
-    "Estratégia Nacional do Poder Judiciário 2021–2026: conceito de diretriz estratégica e distinção entre meta, macrodesafio, programas e projetos. Conferir o próximo ciclo estratégico e o futuro edital."
+    "36:29",
+    "Diretrizes, metas, macrodesafios e estratégia nacional; Resolução 692/2026 substitui a 325 em 01/01/2027. Subtópicos: Estratégia Nacional do Judiciário: diretrizes."
   ],
   [
     "Lei Estadual nº 9.129 de 22 de dezembro de 1981 (com atualizações da Lei nº 20.816/2020).",
@@ -1572,23 +1574,101 @@ export const complementaryLawAuditRows: readonly (readonly [string, number, numb
     0,
     "Baixa",
     "",
-    "Lei revogada pela Lei nº 21.268/2022. Mantida apenas como nomenclatura histórica do edital. A questão sobre criação de comarca foi contada em Código de Organização Judiciária de Goiás. Não estudar o texto revogado como legislação vigente."
+    "Registro histórico: revogada pela Lei 21.268/2022. Não estudar como norma vigente."
   ]
 ];
+
+const complementaryLawReviewMeta = [
+  {
+    "title": "Regimento Interno do Tribunal de Justiça do Estado de Goiás.",
+    "applications": 1,
+    "books": 2,
+    "target": 5,
+    "rationale": "Cinco questões no bloco próprio; duas anuladas por desatualização normativa.",
+    "observed": "Competências do Tribunal Pleno | Competências da Seção Cível | Distribuição processual e vacância do relator | Acesso ao cargo de desembargador | Hipóteses de sustentação oral",
+    "gabaritos": 5,
+    "valid": 3,
+    "annulled": 2,
+    "annulledRefs": [
+      "36:24",
+      "36:25"
+    ],
+    "validPercent": 33.333333333333336
+  },
+  {
+    "title": "Constituição do Estado de Goiás.",
+    "applications": 1,
+    "books": 2,
+    "target": 3,
+    "rationale": "Três questões no bloco próprio e uma no bloco constitucional; todas de uma aplicação.",
+    "observed": "Autonomia e competências do TJGO | Limites de despesas do Legislativo municipal | Prazos da LDO estadual | Emenda à Constituição estadual",
+    "gabaritos": 4,
+    "valid": 4,
+    "annulled": 0,
+    "annulledRefs": [],
+    "validPercent": 44.44444444444444
+  },
+  {
+    "title": "Código de Organização Judiciária de Goiás.",
+    "applications": 1,
+    "books": 2,
+    "target": 1,
+    "rationale": "Prioridade qualitativa devido à relevância do código vigente; uma questão histórica sobre o código anterior.",
+    "observed": "Criação de comarca",
+    "gabaritos": 1,
+    "valid": 1,
+    "annulled": 0,
+    "annulledRefs": [],
+    "validPercent": 11.11111111111111
+  },
+  {
+    "title": "Resolução 325 de 29 de junho de 2020 do Conselho Nacional de Justiça (CNJ).",
+    "applications": 1,
+    "books": 2,
+    "target": 1,
+    "rationale": "Prioridade histórica orientativa; conferir o novo edital e a nova resolução.",
+    "observed": "Estratégia Nacional do Judiciário: diretrizes",
+    "gabaritos": 1,
+    "valid": 1,
+    "annulled": 0,
+    "annulledRefs": [],
+    "validPercent": 11.11111111111111
+  },
+  {
+    "title": "Lei Estadual nº 9.129 de 22 de dezembro de 1981 (com atualizações da Lei nº 20.816/2020).",
+    "applications": 0,
+    "books": 0,
+    "target": 0,
+    "rationale": "Questão sobre criação de comarca computada no Código de Organização Judiciária, sem dupla contagem.",
+    "observed": "",
+    "gabaritos": 0,
+    "valid": 0,
+    "annulled": 0,
+    "annulledRefs": [],
+    "validPercent": 0
+  }
+];
+
 export const complementaryLawAudit: DisplaySubject = {
   name: "Legislação Complementar",
   total: 11,
   audited: true,
-  compactNote: "40 cadernos (2 compatíveis) · 21 ocorrências brutas · 11 questões distintas compatíveis. Amostra limitada ao TJGO 2021.",
-  note: "Auditoria de 03/12/2026: 40 cadernos considerados; 2 com questões diretamente compatíveis, 21 ocorrências brutas e 11 grupos distintos (10 questões do bloco próprio e 1 do bloco de Direito Constitucional). Dez questões comuns de P36/P37 foram agrupadas. Percentuais calculados sobre as 11 distintas. Triagem temática dos grupos da base consolidada e conferência dos enunciados nos cadernos 36/37; sem releitura integral de cada prova nem validação independente de gabaritos.",
-  auditSummary: "TJGO 2021: 10 questões, 20 pontos. Regimento Interno: 5; Constituição de Goiás: 3; Resolução CNJ 325: 1; Código de Organização Judiciária: 1. A amostra de 11 distintas está toda concentrada no concurso de 2021 e não permite generalizar a frequência para outros concursos. A questão P37 Q34 é adicional e de Direito Constitucional; três grupos são compartilhados com aquela matéria. Lei nº 9.129/1981 revogada: estudar o código vigente (Lei nº 21.268/2022 e alterações). Prioridade alta do Código vigente é recomendação qualitativa, não consequência de frequência elevada.",
-  themes: complementaryLawAuditRows.map(([title, questions, rawOccurrences, priority, refs, focus]) => ({
-    title, questions, rawOccurrences, priority, percent: 100 * questions / 11,
-    subtopics: [{
-      title: questions ? "Foco de estudo e questões de referência" : "Referência histórica do edital",
-      description: refs ? focus + " Referências representativas: " + refs + "." : focus,
-    }],
-  })),
+  compactNote: "40 arquivos · 39 cadernos distintos (2 compatíveis) · 21 ocorrências diretas · 11 distintas (9 não anuladas e 2 anuladas). Amostra de uma única aplicação: TJGO 2021.",
+  note: "Reauditoria: triagem textual de 2.460 questões e 678 páginas; 78 ocorrências selecionadas; 11 páginas pertinentes, com dez imagens representantes examinadas em folhas agrupadas e uma reprodução idêntica verificada digitalmente. Gabaritos definitivos consultados para os 11 grupos diretos nos cadernos P36/P37. Duas questões anuladas por desatualização normativa; nove não anuladas historicamente, o que não garante validade normativa atual. As demais páginas passaram por triagem textual.",
+  auditSummary: "TJGO 2021: 10 questões (20 pontos) no bloco próprio, mais P37 Q34 de Direito Constitucional. Regimento Interno: 5 (duas anuladas, Q24 e Q25 dos cadernos P36/P37); Constituição de Goiás: 4; Código de Organização Judiciária: 1; Resolução CNJ 325: 1. As duas anuladas contam somente na incidência histórica. 45 testes de retirada: excluir toda a aplicação de 19/12/2021 zera a amostra. Representatividade limitada; prioridades qualitativas e orientativas, não previsões de frequência. Lei 9.129/1981 revogada pela Lei 21.268/2022. Resolução 692/2026 substitui a 325 em 01/01/2027. Conferir textos vigentes e novo edital. Questões compartilhadas com Constitucional não são adicionais no total global.",
+  themes: complementaryLawAuditRows.map(([title, questions, rawOccurrences, priority, refs, focus]) => {
+    const detail = complementaryLawReviewMeta.find(item => item.title === title)!;
+    return {
+      title, questions, rawOccurrences, priority, percent: 100 * questions / 11,
+      subtopics: [
+        ...(detail.observed ? [{ title: "Subtópicos identificados", description: detail.observed }] : []),
+        { title: "Foco de estudo", description: focus },
+        { title: "Questões de referência", description: questions ? "Presente em uma aplicação e " + detail.books + " cadernos. Referências (prova:questão): " + refs + ". Gabaritos representantes consultados: " + detail.gabaritos + "." : "Sem contagem autônoma; registro histórico do edital." },
+        { title: "Critério de prioridade", description: detail.rationale + " Questões do bloco próprio do TJGO 2021: " + detail.target + ". Excluindo anuladas: " + detail.valid + " de 9 (" + detail.validPercent.toFixed(2).replace(".", ",") + "%). Validade histórica não implica vigência atual." },
+        ...(detail.annulled ? [{ title: "Questões anuladas — incidência histórica", description: "Q24 e Q25 nos cadernos P36/P37 (representantes " + detail.annulledRefs.join(", ") + "). Disposições superadas: EC 45/2004 e Emenda Regimental 10/2017. Não usar como questões válidas de treino." }] : []),
+      ],
+    };
+  }),
 };
 
 // História e Geografia de Goiás: títulos oficiais e revisão dirigida da base de 40 cadernos.

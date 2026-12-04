@@ -92,3 +92,27 @@ test("Verbena Direito Constitucional: reauditoria, aderência ampla, anulações
   assert.equal(constitutionalLawRows.find(r=>r[0]==="Princípios e garantias dos membros do poder judiciário.")[3],"Média");
   assert.equal(constitutionalLawRows.find(r=>r[0]==="Constituição Federal.")[1],0);
 });
+
+const complementaryLawRows = JSON.parse(source.split("export const complementaryLawAuditRows: readonly (readonly [string, number, number, Priority, string, string])[] = ")[1].split(";\n\nconst complementaryLawReviewMeta")[0]);
+const complementaryLawMeta = JSON.parse(source.split("const complementaryLawReviewMeta = ")[1].split(";\n\nexport const complementaryLawAudit:")[0]);
+test("Verbena Legislação Complementar: reauditoria, anulações e vínculos", () => {
+  assert.equal(complementaryLawRows.length,5);
+  assert.equal(new Set(complementaryLawRows.map(r=>r[0])).size,5);
+  assert.equal(complementaryLawRows.reduce((s,r)=>s+r[1],0),11);
+  assert.equal(complementaryLawRows.reduce((s,r)=>s+r[2],0),21);
+  assert.equal(new Set(complementaryLawRows.flatMap(r=>r[4]?r[4].split(" | "):[])).size,11);
+  for(const [title,count,raw,priority,refs,focus] of complementaryLawRows) {
+    assert.ok(links.includes(JSON.stringify(title)));
+    assert.equal(refs?refs.split(" | ").length:0,count);
+    assert.ok(raw>=count && focus.length>0);
+    const m=complementaryLawMeta.find(x=>x.title===title);
+    assert.equal(m.valid+m.annulled,count);
+    assert.equal(m.gabaritos,count);
+    assert.equal(m.applications,count?1:0);
+  }
+  assert.deepEqual(["Alta","Média","Baixa"].map(p=>complementaryLawRows.filter(r=>r[3]===p).length),[3,1,1]);
+  for(const [key,total] of [["valid",9],["annulled",2],["target",10]]) assert.equal(complementaryLawMeta.reduce((s,m)=>s+m[key],0),total);
+  assert.deepEqual(complementaryLawMeta.flatMap(m=>m.annulledRefs).sort(),["36:24","36:25"]);
+  assert.ok(complementaryLawRows.find(r=>r[0].startsWith("Resolução 325"))[5].includes("692/2026"));
+  assert.ok(complementaryLawRows.find(r=>r[0].startsWith("Lei Estadual"))[5].includes("revogada"));
+});

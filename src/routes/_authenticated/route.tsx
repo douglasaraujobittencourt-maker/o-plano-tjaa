@@ -200,13 +200,6 @@ function AppShell() {
             <div className="mb-3 px-4">
               <ThemeToggle />
             </div>
-            <Link
-              to="/app/settings"
-              onClick={() => setDrawerOpen(false)}
-              className="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors"
-            >
-              <Settings2 className="w-4 h-4" /> Configurações
-            </Link>
             <button
               onClick={() => { setDrawerOpen(false); signOut(); }}
               className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-sidebar-foreground/80 hover:bg-destructive/15 hover:text-destructive transition-colors"

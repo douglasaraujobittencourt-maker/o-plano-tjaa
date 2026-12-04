@@ -24,3 +24,29 @@ test("Reauditoria FGV: totais, referências, títulos e prioridades", () => {
     assert.equal(priority, pct >= 4 && contests >= 5 ? "Alta" : pct >= 1.5 && contests >= 3 ? "Média" : "Baixa");
   }
 });
+
+const administration = JSON.parse(source.split("export const fgvAdministrationRows: readonly AdministrationRow[] = ")[1].split(";\n\nconst administrationTotal")[0]);
+
+test("FGV Administração Pública: integridade da revisão visual e cobertura do edital", () => {
+  const canon = verbena.slice(verbena.indexOf("export const administrationAuditRows"), verbena.indexOf("export const administrationAudit:"));
+  assert.equal(administration.length, 19);
+  assert.equal(new Set(administration.map(r => r[0])).size, 19);
+  assert.equal(administration.reduce((s,r)=>s+r[1],0), 134);
+  assert.equal(administration.reduce((s,r)=>s+r[2],0), 136);
+  assert.equal(administration.reduce((s,r)=>s+r[8],0), 129);
+  assert.equal(administration.reduce((s,r)=>s+r[11],0), 38);
+  assert.equal(new Set(administration.flatMap(r=>r[6] ? r[6].split(" | ") : [])).size, 134);
+  for (const [title, count, raw, priority, , focus, refs, contests, , studyFocus, rationale] of administration) {
+    assert.ok(canon.includes(JSON.stringify(title)));
+    assert.ok(links.includes(JSON.stringify(title)));
+    assert.ok(raw >= count && studyFocus.length > 0 && rationale.length > 0);
+    assert.equal(refs ? refs.split(" | ").length : 0, count);
+    assert.equal(Boolean(focus), count > 0);
+    const pct = 100 * count / 134;
+    const base = pct >= 4 && contests >= 3 ? "Alta" : pct >= 1.5 && contests >= 2 ? "Média" : "Baixa";
+    assert.equal(priority, rationale.startsWith("Ajuste qualitativo:") ? "Média" : base);
+  }
+  assert.deepEqual(["Alta", "Média", "Baixa"].map(p=>administration.filter(r=>r[3]===p).length), [8,9,2]);
+  assert.equal(administration.filter(r=>r[3]==="Alta").reduce((s,r)=>s+r[1],0),121);
+  assert.ok(source.includes("{ matter: 201, subject: fgvAdministrationAudit }"));
+});

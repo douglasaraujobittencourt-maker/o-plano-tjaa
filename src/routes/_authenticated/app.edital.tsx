@@ -43,7 +43,9 @@ function TopicRow({ topic }: { topic: Topic }) {
       </summary>
       <div className="space-y-2 border-t px-4 py-3 sm:px-5">
         <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Subtópicos</h3>
-        {topic.focusList?.length ? <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed text-muted-foreground">{topic.focusList.map((line, idx) => <li key={idx}>{line}</li>)}</ul> : topic.focus ? <p className="text-sm leading-relaxed text-muted-foreground">{topic.focus}</p> : <p className="text-sm text-muted-foreground">Ainda sem subtópicos auditados nesta banca.</p>}
+        {topic.focusList?.length ? <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed text-muted-foreground">{topic.focusList.map((line, idx) => <li key={idx}>{line}</li>)}</ul> : null}
+        {topic.focus && <p className="text-sm leading-relaxed text-muted-foreground">{topic.focusList?.length ? "Foco de estudo: " : ""}{topic.focus}</p>}
+        {!topic.focusList?.length && !topic.focus && <p className="text-sm text-muted-foreground">Ainda sem subtópicos auditados nesta banca.</p>}
         {topic.observed === false && <p className="text-xs text-muted-foreground">Sem ocorrência principal na amostra.</p>}
       </div>
     </details>
@@ -85,10 +87,10 @@ function EditalPage() {
         key: "tjgo:" + matter + ":" + title,
         title: fgvTheme?.title ?? title,
         priority: selectedPriority ? studyPriority(selectedPriority) : undefined,
-        focus: auditBank === "verbena" ? focus : undefined,
+        focus: auditBank === "verbena" ? focus : fgvTheme?.subtopics.find(sub => sub.title === "Foco de estudo")?.description,
         focusList: fgvTheme?.subtopics.find(sub => sub.title === "Subtópicos identificados")?.description.split(" | "),
         completed: auditedTopicCompleted(auditedTopicIds(matter, title), completed),
-        observed: selectedPriority === "Não observado" ? false : undefined,
+        observed: selectedPriority === "Não observado" || fgvTheme?.questions === 0 ? false : undefined,
       };
     }),
   }));

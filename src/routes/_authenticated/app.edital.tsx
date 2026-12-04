@@ -2,6 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { BookOpenCheck, CheckCircle2, ChevronDown } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { useTjgoAuditBank } from "@/lib/tjgo-audit-bank";
+import { fgvGoSubjects } from "@/lib/tjgo-fgv-audit";
 import { BankExamSelector, useBankExam } from "@/components/bank-exam-provider";
 import { getEditalCatalog } from "@/lib/edital-catalog";
 import { filteredEditalGroups } from "@/lib/edital-view-filter";
@@ -16,7 +19,7 @@ export const Route = createFileRoute("/_authenticated/app/edital")({
 });
 
 type StudyPriority = ReturnType<typeof studyPriority>;
-type Topic = { key: string; title: string; priority?: StudyPriority; focus?: string; observed?: boolean; completed: boolean };
+type Topic = { key: string; title: string; priority?: StudyPriority; focus?: string; focusList?: string[]; observed?: boolean; completed: boolean };
 type Discipline = { matter: number; name: string; topics: Topic[] };
 
 const priorityStyle: Record<StudyPriority, string> = {
@@ -40,7 +43,7 @@ function TopicRow({ topic }: { topic: Topic }) {
       </summary>
       <div className="space-y-2 border-t px-4 py-3 sm:px-5">
         <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Subtópicos</h3>
-        {topic.focus ? <p className="text-sm leading-relaxed text-muted-foreground">{topic.focus}</p> : <p className="text-sm text-muted-foreground">Ainda sem subtópicos auditados.</p>}
+        {topic.focusList?.length ? <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed text-muted-foreground">{topic.focusList.map((line, idx) => <li key={idx}>{line}</li>)}</ul> : topic.focus ? <p className="text-sm leading-relaxed text-muted-foreground">{topic.focus}</p> : <p className="text-sm text-muted-foreground">Ainda sem subtópicos auditados nesta banca.</p>}
         {topic.observed === false && <p className="text-xs text-muted-foreground">Sem ocorrência principal na amostra.</p>}
       </div>
     </details>
@@ -65,6 +68,8 @@ function DisciplineCard({ group }: { group: Discipline }) {
 
 function EditalPage() {
   const { bank } = useBankExam();
+  const [auditBank, setAuditBank] = useTjgoAuditBank();
+  const auditLabel = auditBank === "fgv" ? "FGV" : "Instituto Verbena";
   const { user } = Route.useRouteContext();
   const progress = useQuery({ queryKey: ["edital-auto-progresso", "conteudo", user.id], queryFn: getEditalCompletedTopics, refetchOnMount: "always", refetchOnWindowFocus: true, refetchInterval: 10000 });
   const completed = progress.data ?? {};
@@ -73,14 +78,19 @@ function EditalPage() {
   const groups: Discipline[] = bank === "caixa" ? [] : auditedGoSubjects.map(({ matter, subject, rows }) => ({
     matter,
     name: subject.name,
-    topics: rows.map(([title, , , priority, , focus]) => ({
-      key: "tjgo:" + matter + ":" + title,
-      title,
-      priority: studyPriority(priority),
-      focus,
-      completed: auditedTopicCompleted(auditedTopicIds(matter, title), completed),
-      observed: priority === "Não observado" ? false : undefined,
-    })),
+    topics: rows.map(([title, , , priority, , focus]) => {
+      const fgvTheme = auditBank === "fgv" ? fgvGoSubjects.find(item => item.matter === matter)?.subject.themes.find(theme => theme.title === title) : undefined;
+      const selectedPriority = auditBank === "fgv" ? fgvTheme?.priority : priority;
+      return {
+        key: "tjgo:" + matter + ":" + title,
+        title,
+        priority: selectedPriority ? studyPriority(selectedPriority) : undefined,
+        focus: auditBank === "verbena" ? focus : undefined,
+        focusList: fgvTheme?.subtopics.find(sub => sub.title === "Subtópicos identificados")?.description.split(" | "),
+        completed: auditedTopicCompleted(auditedTopicIds(matter, title), completed),
+        observed: selectedPriority === "Não observado" ? false : undefined,
+      };
+    }),
   }));
 
   // A visão conjunta mantém os assuntos exclusivos do TJDFT, sem atribuir-lhes
@@ -104,9 +114,17 @@ function EditalPage() {
         <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight">
           <BookOpenCheck className="size-6 text-primary" aria-hidden="true" /> Edital Verticalizado
         </h1>
-        <p className="text-sm text-muted-foreground">{bank === "bb" ? "TJGO 2021 · Instituto Verbena" : bank === "caixa" ? "TJDFT 2022" : "TJGO 2021 · Instituto Verbena | TJDFT 2022"}</p>
+        <p className="text-sm text-muted-foreground">{bank === "bb" ? `TJGO 2021 · ${auditLabel}` : bank === "caixa" ? "TJDFT 2022" : `TJGO 2021 · ${auditLabel} | TJDFT 2022`}</p>
       </header>
       <BankExamSelector />
+      {bank !== "caixa" && <div className="space-y-2">
+        <div role="group" aria-label="Banca de referência do TJGO" className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold text-muted-foreground">Banca TJGO</span>
+          <Button type="button" size="sm" variant={auditBank === "verbena" ? "default" : "outline"} aria-pressed={auditBank === "verbena"} onClick={() => setAuditBank("verbena")}>Instituto Verbena</Button>
+          <Button type="button" size="sm" variant={auditBank === "fgv" ? "default" : "outline"} aria-pressed={auditBank === "fgv"} onClick={() => setAuditBank("fgv")}>FGV</Button>
+        </div>
+        {auditBank === "fgv" && <p className="text-xs text-muted-foreground">{fgvGoSubjects.length} de {auditedGoSubjects.length} matérias auditadas na FGV. Os demais conteúdos continuam no edital, sem classificação desta banca.</p>}
+      </div>}
       {progress.isError && <p role="alert" className="text-xs text-destructive">Não foi possível sincronizar as conclusões do Bora Estudar.</p>}
       {bank !== "bb" && catalog.isPending && <p className="text-sm text-muted-foreground">Carregando assuntos do TJDFT...</p>}
       {bank !== "bb" && catalog.isError && <p role="alert" className="text-sm text-destructive">Não foi possível carregar o edital do TJDFT.</p>}

@@ -5,6 +5,8 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { incidenceMaps, type Tribunal, type Banca } from "@/lib/incidence-data";
 import { tribunalGroups } from "@/lib/tribunal-catalog";
+import { fgvGoMap, fgvGoSubjects } from "@/lib/tjgo-fgv-audit";
+import { useTjgoAuditBank } from "@/lib/tjgo-audit-bank";
 
 export const Route = createFileRoute("/_authenticated/app/incidence")({
   head: () => ({ meta: [{ title: "Mapa de Incidência — O Plano" }] }),
@@ -35,6 +37,8 @@ function rankSubjects(subjects: readonly DisplaySubject[], tribunal: Tribunal): 
       || b.total - a.total;
   });
 }
+
+const showFocusList = (title: string) => title === "Subtópicos identificados";
 
 function SubjectCard({ subject, approximate, number }: { subject: DisplaySubject; approximate: boolean; number: number }) {
   const prefix = approximate ? "≈ " : "";
@@ -88,7 +92,7 @@ function SubjectCard({ subject, approximate, number }: { subject: DisplaySubject
                           <ChevronDown className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open/sub:rotate-180" aria-hidden="true" />
                         </summary>
                         <div className="border-t border-border/60 px-3 pb-3 pt-2">
-                          <p className="text-sm leading-relaxed text-muted-foreground">{sub.description}</p>
+                          {showFocusList(sub.title) ? <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed text-muted-foreground">{sub.description.split(" | ").map((line, idx) => <li key={idx}>{line}</li>)}</ul> : <p className="text-sm leading-relaxed text-muted-foreground">{sub.description}</p>}
                           {(sub.questions != null || sub.percent != null) && <p className="mt-1 text-xs text-muted-foreground">{sub.questions != null ? `${prefix}${sub.questions} questões` : ""}{sub.questions != null && sub.percent != null ? " · " : ""}{sub.percent != null ? `${prefix}${sub.percent}%` : ""}</p>}
                         </div>
                       </details>
@@ -106,12 +110,13 @@ function SubjectCard({ subject, approximate, number }: { subject: DisplaySubject
 
 function IncidencePage() {
   const [tribunal, setTribunal] = useState<Tribunal>("tjgo");
-  const [bank, setBank] = useState<Banca>("verbena");
+  const [bank, setBank] = useTjgoAuditBank();
   const available = banks[tribunal];
   const selected = available.find(item => item.id === bank) ?? available[0];
-  const map = selected ? incidenceMaps[tribunal]?.[selected.id] : undefined;
+  const showFgvAudit = tribunal === "tjgo" && selected?.id === "fgv";
+  const map = showFgvAudit ? fgvGoMap : selected ? incidenceMaps[tribunal]?.[selected.id] : undefined;
   const showPortugueseAudit = tribunal === "tjgo" && selected?.id === "verbena";
-  const subjects = rankSubjects((map?.subjects ?? []).map(s => {
+  const subjects = rankSubjects(showFgvAudit ? fgvGoSubjects.map(({ subject }) => subject) : (map?.subjects ?? []).map(s => {
     if (!showPortugueseAudit) return s;
     if (s.name === portugueseAudit.name) return portugueseAudit;
     if (s.name === administrationAudit.name) return administrationAudit;
@@ -154,7 +159,7 @@ function IncidencePage() {
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               <div className="rounded-lg bg-muted/50 p-3"><p className="text-xl font-bold tabular-nums">{map.exams}</p><p className="text-xs text-muted-foreground">provas analisadas</p></div>
               <div className="rounded-lg bg-muted/50 p-3"><p className="text-xl font-bold tabular-nums">{subjects.length}</p><p className="text-xs text-muted-foreground">matérias mapeadas</p></div>
-              <div className="col-span-2 rounded-lg bg-muted/50 p-3 sm:col-span-1"><p className="text-xl font-bold tabular-nums">{map.approximate ? "≈ " : ""}{format(subjects.reduce((sum,s) => sum+s.total,0))}</p><p className="text-xs text-muted-foreground">{showPortugueseAudit ? "soma de bases distintas (não comparável)" : "soma dos totais por matéria"}</p></div>
+              <div className="col-span-2 rounded-lg bg-muted/50 p-3 sm:col-span-1"><p className="text-xl font-bold tabular-nums">{map.approximate ? "≈ " : ""}{format(subjects.reduce((sum,s) => sum+s.total,0))}</p><p className="text-xs text-muted-foreground">{showFgvAudit ? "questões distintas compatíveis" : showPortugueseAudit ? "soma de bases distintas (não comparável)" : "soma dos totais por matéria"}</p></div>
             </div>
           </Card>
           {subjects.map((subject,index) => <SubjectCard key={subject.name} subject={subject} approximate={map.approximate && !subject.audited} number={index+1} />)}

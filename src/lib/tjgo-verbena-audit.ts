@@ -775,118 +775,112 @@ export const administrationAudit: DisplaySubject = {
 
 // Direito Administrativo: auditoria dirigida com títulos literais do Anexo IV.
 // Organizações sociais também têm incidência na auditoria de Administração Pública.
+// Reauditoria de Direito Administrativo: verbena_direito_administrativo_reauditoria_mapa.csv.
+// Preserva os títulos oficiais e IDs de conclusão. Anuladas contam apenas na incidência histórica.
 export const administrativeLawAuditRows: readonly (readonly [string, number, number, Priority, string, string])[] = [
   [
     "Lei nº 14.133, de 01 de abril de 2021.",
-    12,
-    13,
+    11,
+    11,
     "Alta",
-    "P11 Q20; P13 Q26; P14 Q40; P23 Q41/Q42/Q44/Q57; P25 Q38; P37 Q38; P38 Q36; P6 Q30; P8 Q42",
-    "Modalidades (diálogo competitivo, entre outras), contratação direta, ETP, termo de referência, agentes, objetivos, âmbito de aplicação e regimes de execução."
-  ],
-  [
-    "Contratos administrativos: formalização e espécies.",
-    7,
-    16,
-    "Alta",
-    "P11 Q29; P16 Q30; P1 Q30; P23 Q43/Q58/Q59/Q60",
-    "Alterações unilaterais, garantias, cláusulas, recebimento, irregularidades e eficácia/publicação no PNCP. Questões de contratos foram classificadas aqui, e não novamente na Lei 14.133."
-  ],
-  [
-    "Da Administração Pública: direta e indireta.",
-    6,
-    7,
-    "Alta",
-    "P12 Q31/Q7/Q8; P14 Q36; P38 Q37; P8 Q38",
-    "Órgãos públicos, administração direta e indireta, autarquias, empresas estatais, personalidade jurídica e criação por lei."
-  ],
-  [
-    "Controle da Administração Pública.",
-    6,
-    8,
-    "Alta",
-    "P13 Q22; P14 Q38; P16 Q41; P26 Q56; P38 Q29; P8 Q37",
-    "Controle interno e externo, autotutela, controle administrativo, competências do TCU e termo de ajustamento de gestão. Excluído do cômputo direto o requisito constitucional de idade dos ministros do TCU (P38 Q28)."
+    "6:30 | 8:42 | 11:20 | 13:26 | 14:40 | 23:41 | 23:44 | 23:57 | 25:38 | 37:38 | 38:36",
+    "Modalidades, planejamento, projeto básico, ETP, inexigibilidade, objetivos, agentes. Subtópicos: Lei 14.133/2021: regime de contratação de obras e serviços; Lei 14.133/2021: modalidades de licitação; Lei 14.133/2021: alta administração; Lei 14.133/2021: diálogo competitivo; Projeto básico: definição legal; Inexigibilidade por fornecedor exclusivo; Lei 14.133/2021: estudo técnico preliminar; Lei 14.133/2021: âmbito de aplicação; Lei 14.133/2021: agentes e funções essenciais; Lei 14.133/2021: objetivos do processo licitatório. Questões anuladas no gabarito definitivo: P8 Q42 e P37 Q38. Contam apenas na incidência histórica; não utilizar como questões válidas de treino."
   ],
   [
     "Agentes públicos: agentes políticos e servidores públicos.",
-    4,
+    10,
+    20,
+    "Alta",
+    "1:29 | 6:28 | 8:34 | 12:5 | 12:6 | 13:24 | 14:39 | 37:33 | 37:37 | 11:31",
+    "Espécies de agentes, estabilidade, disponibilidade, exercício de mandato, remuneração e teto. Subtópicos: Classificação de agentes públicos: agentes honoríficos; Estabilidade, disponibilidade e aproveitamento (CF art. 41); Formação e aperfeiçoamento funcional para promoção; Servidor no exercício de mandato eletivo; Hipóteses constitucionais de perda do cargo de servidor estável; Responsabilização de agentes públicos: esferas independentes; Remuneração por subsídio dos membros de Poder; Direitos e regime de agentes públicos; Teto remuneratório estadual do Executivo: subsídio do governador."
+  ],
+  [
+    "Contratos administrativos: formalização e espécies.",
+    9,
+    18,
+    "Alta",
+    "1:30 | 11:29 | 11:32 | 16:30 | 23:43 | 23:58 | 23:59 | 23:60 | 25:41",
+    "Alteração, garantias, recebimento, cláusulas, eficácia, PPPs. Subtópicos: Regime jurídico de contratos de imóveis públicos; Alterações unilaterais dos contratos; PPP: concessão administrativa; Garantias contratuais: seguro-garantia; Recebimento do objeto contratado; Irregularidades na execução contratual; Cláusulas contratuais necessárias; Publicidade e eficácia do contrato no PNCP; PPP: concessão patrocinada."
+  ],
+  [
+    "Controle da Administração Pública.",
+    8,
+    9,
+    "Alta",
+    "8:32 | 8:37 | 13:22 | 14:38 | 16:41 | 26:44 | 26:56 | 38:29",
+    "Autotutela, CNJ, controle interno, externo e judicial, TCU, tomada de contas. Subtópicos: Controle administrativo, financeiro e disciplinar pelo CNJ; Autotutela administrativa; Termo de ajustamento de gestão e controle interno; Controle administrativo; Controle externo: órgão competente; Tomada de contas por falta de prestação de contas do suprimento de fundos; Controle externo e competência do TCU; Sistema de controle interno."
+  ],
+  [
+    "Da Administração Pública: direta e indireta.",
+    7,
+    7,
+    "Alta",
+    "8:38 | 12:7 | 12:8 | 12:31 | 14:36 | 37:47 | 38:37",
+    "Órgãos, autarquias, empresas estatais, administração direta e indireta. Subtópicos: Estrutura da administração direta e indireta; Autarquias: conceito e características; Empresas estatais: regime jurídico; Empresa pública: criação; Administração direta: órgãos sem personalidade jurídica própria; Órgãos públicos e personalidade jurídica."
+  ],
+  [
+    "Princípios de Direito Administrativo.",
+    5,
     14,
     "Alta",
-    "P13 Q24; P14 Q39; P1 Q29; P37 Q37",
-    "Espécies de agentes públicos (inclusive honoríficos e particulares em colaboração), independência das esferas de responsabilização e disponibilidade de servidor estável."
+    "1:28 | 16:29 | 37:36 | 37:46 | 38:23",
+    "Legalidade, impessoalidade, moralidade, publicidade e eficiência. Subtópicos: Princípio da legalidade; Princípio da eficiência; Princípio da impessoalidade; Eficiência: presteza e rendimento funcional; Princípios expressos da Administração Pública (art. 37)."
   ],
   [
     "Atos Administrativos: elementos e atributos.",
     4,
     5,
     "Alta",
-    "P13 Q25; P14 Q37; P16 Q26; P37 Q42",
-    "Elementos e atributos: motivo, tipicidade, presunção de legitimidade, competência, finalidade, forma e objeto."
+    "13:25 | 14:37 | 16:26 | 37:42",
+    "Motivo, tipicidade, presunção de legitimidade; competência, finalidade, forma e objeto. Subtópicos: Elementos do ato administrativo: motivo; Elemento do ato administrativo: motivo e vinculação à motivação; Atributos do ato administrativo: tipicidade; Atributos do ato administrativo: presunção de legitimidade."
   ],
   [
     "Processos administrativos.",
     4,
     27,
     "Alta",
-    "P11 Q16; P13 Q21; P16 Q27; P1 Q22",
-    "Processo administrativo: legitimados, impedimentos, competência para iniciar o processo e decisão coordenada. Um grupo se repetiu em 23 cadernos."
+    "1:22 | 11:16 | 13:21 | 16:27",
+    "Legitimidade, competência, impedimentos, decisão coordenada. Subtópicos: Lei 9.784/1999: legitimados no processo administrativo; Lei 9.784/1999: decisão coordenada; Lei 9.784/1999: instâncias administrativas; Lei 9.784/1999: impedimentos."
   ],
   [
     "Anulação, revogação e convalidação dos atos administrativos Competência.",
     3,
     3,
     "Alta",
-    "P13 Q30; P37 Q40; P38 Q34",
-    "Convalidação, vícios sanáveis de competência não exclusiva e forma, efeitos retroativos, anulação, decadência e revogação."
-  ],
-  [
-    "Princípios de Direito Administrativo.",
-    3,
-    12,
-    "Alta",
-    "P16 Q29; P1 Q28; P37 Q36",
-    "Legalidade, impessoalidade (proibição de promoção pessoal) e eficiência; estudar também moralidade e publicidade."
+    "13:30 | 37:40 | 38:34",
+    "Convalidação, competência, decadência, anulação e revogação. Subtópicos: Convalidação de atos administrativos; Anulação de atos administrativos: decadência."
   ],
   [
     "Recursos administrativos: critérios e prazos.",
     3,
-    7,
+    6,
     "Alta",
-    "P37 Q41; P38 Q35; P6 Q22",
-    "Prazo, legitimidade, cabimento e tramitação dos recursos administrativos."
+    "6:22 | 37:41 | 38:35",
+    "Efeito suspensivo, prazos e legitimidade. Subtópicos: Recurso administrativo: ausência de efeito suspensivo como regra; Prazo e cabimento de recurso administrativo; Lei 9.784/1999: legitimidade recursal."
   ],
   [
     "Organizações sociais.",
     3,
     3,
     "Média",
-    "P11 Q35; P37 Q48/Q49",
-    "Qualificação de organizações sociais, natureza jurídica, requisitos estatutários e contrato de gestão (Lei 9.637/1998). Três questões também constam da auditoria de Administração Pública; não constituem três questões adicionais no total global."
+    "11:35 | 37:48 | 37:49",
+    "Qualificação das OS, requisitos estatutários e contrato de gestão. Subtópicos: Qualificação e requisitos estatutários de OS; Organizações sociais: natureza jurídica privada e qualificação; Organizações sociais: contrato de gestão."
   ],
   [
     "Classificações e espécies dos atos administrativos.",
     1,
     2,
     "Média",
-    "P13 Q23",
-    "Classificação dos atos administrativos, formação, perfeição, eficácia e espécies."
+    "13:23",
+    "Atos perfeitos, imperfeitos, pendentes e consumados; espécies. Subtópicos: Classificação do ato imperfeito: ciclo de formação incompleto."
   ],
   [
     "Lei n. 8.666/93.",
     1,
     1,
     "Baixa",
-    "P37 Q39",
-    "Registro histórico do edital de 2021: margem de preferência. Lei revogada em 30/12/2023, conforme art. 193, II, da Lei 14.133/2021, com redação da LC 198/2023. Preservar somente para estudo histórico e situações de transição, conforme o futuro edital."
-  ],
-  [
-    "Licitação.",
-    0,
-    0,
-    "Alta",
-    "",
-    "Sem contagem autônoma: a cobrança de licitações está nas questões da Lei 14.133 e de contratos administrativos. Prioridade alta apesar de zero neste agrupamento; estudar em conjunto."
+    "37:39",
+    "Margem de preferência; legislação histórica. Subtópicos: Lei 8.666/1993: margem de preferência. Lei revogada; manter como registro histórico e revisar conforme o novo edital."
   ],
   [
     "Regime Jurídico-Administrativo.",
@@ -894,7 +888,15 @@ export const administrativeLawAuditRows: readonly (readonly [string, number, num
     0,
     "Média",
     "",
-    "Prerrogativas e sujeições do regime jurídico-administrativo. P8 Q41 (poder de polícia) tem afinidade, mas não foi incluída na contagem direta, pois poderes administrativos não constam expressamente do edital."
+    "Supremacia e indisponibilidade do interesse público; prerrogativas e sujeições."
+  ],
+  [
+    "Licitação.",
+    0,
+    0,
+    "Alta",
+    "",
+    "Modalidades, fases, contratação direta, Lei 14.133/2021."
   ],
   [
     "Prescrição administrativa.",
@@ -902,25 +904,257 @@ export const administrativeLawAuditRows: readonly (readonly [string, number, num
     0,
     "Baixa",
     "",
-    "Prescrição administrativa. Sem ocorrência principal nesta classificação; não confundir com decadência na anulação de atos administrativos."
+    "Prescrição administrativa; distinguir decadência."
   ]
 ];
+
+const administrativeLawReviewMeta = [
+  {
+    "title": "Lei nº 14.133, de 01 de abril de 2021.",
+    "applications": 4,
+    "books": 9,
+    "target": 1,
+    "rationale": "Maior incidência histórica em conjunto com contratos; considerar anulações.",
+    "focus": "Modalidades, planejamento, projeto básico, ETP, inexigibilidade, objetivos, agentes.",
+    "observed": "Lei 14.133/2021: regime de contratação de obras e serviços | Lei 14.133/2021: modalidades de licitação | Lei 14.133/2021: alta administração | Lei 14.133/2021: diálogo competitivo | Projeto básico: definição legal | Inexigibilidade por fornecedor exclusivo | Lei 14.133/2021: estudo técnico preliminar | Lei 14.133/2021: âmbito de aplicação | Lei 14.133/2021: agentes e funções essenciais | Lei 14.133/2021: objetivos do processo licitatório",
+    "gabaritos": 11,
+    "valid": 9,
+    "annulled": 2,
+    "validPercent": 13.432835820895525,
+    "overlap": 1
+  },
+  {
+    "title": "Agentes públicos: agentes políticos e servidores públicos.",
+    "applications": 5,
+    "books": 17,
+    "target": 1,
+    "rationale": "Frequência e dispersão; matéria transversal constitucional.",
+    "focus": "Espécies de agentes, estabilidade, disponibilidade, exercício de mandato, remuneração e teto.",
+    "observed": "Classificação de agentes públicos: agentes honoríficos | Estabilidade, disponibilidade e aproveitamento (CF art. 41) | Formação e aperfeiçoamento funcional para promoção | Servidor no exercício de mandato eletivo | Hipóteses constitucionais de perda do cargo de servidor estável | Responsabilização de agentes públicos: esferas independentes | Remuneração por subsídio dos membros de Poder | Direitos e regime de agentes públicos | Teto remuneratório estadual do Executivo: subsídio do governador",
+    "gabaritos": 10,
+    "valid": 10,
+    "annulled": 0,
+    "validPercent": 14.92537313432836,
+    "overlap": 0
+  },
+  {
+    "title": "Contratos administrativos: formalização e espécies.",
+    "applications": 3,
+    "books": 14,
+    "target": 0,
+    "rationale": "Frequência, incluindo PPP; concentração em Engenharia Civil requer cautela.",
+    "focus": "Alteração, garantias, recebimento, cláusulas, eficácia, PPPs.",
+    "observed": "Regime jurídico de contratos de imóveis públicos | Alterações unilaterais dos contratos | PPP: concessão administrativa | Garantias contratuais: seguro-garantia | Recebimento do objeto contratado | Irregularidades na execução contratual | Cláusulas contratuais necessárias | Publicidade e eficácia do contrato no PNCP | PPP: concessão patrocinada",
+    "gabaritos": 9,
+    "valid": 9,
+    "annulled": 0,
+    "validPercent": 13.432835820895525,
+    "overlap": 2
+  },
+  {
+    "title": "Controle da Administração Pública.",
+    "applications": 3,
+    "books": 6,
+    "target": 0,
+    "rationale": "Frequência e dispersão; conteúdo transversal.",
+    "focus": "Autotutela, CNJ, controle interno, externo e judicial, TCU, tomada de contas.",
+    "observed": "Controle administrativo, financeiro e disciplinar pelo CNJ | Autotutela administrativa | Termo de ajustamento de gestão e controle interno | Controle administrativo | Controle externo: órgão competente | Tomada de contas por falta de prestação de contas do suprimento de fundos | Controle externo e competência do TCU | Sistema de controle interno",
+    "gabaritos": 8,
+    "valid": 8,
+    "annulled": 0,
+    "validPercent": 11.940298507462687,
+    "overlap": 8
+  },
+  {
+    "title": "Da Administração Pública: direta e indireta.",
+    "applications": 4,
+    "books": 5,
+    "target": 0,
+    "rationale": "Frequência e dispersão.",
+    "focus": "Órgãos, autarquias, empresas estatais, administração direta e indireta.",
+    "observed": "Estrutura da administração direta e indireta | Autarquias: conceito e características | Empresas estatais: regime jurídico | Empresa pública: criação | Administração direta: órgãos sem personalidade jurídica própria | Órgãos públicos e personalidade jurídica",
+    "gabaritos": 7,
+    "valid": 7,
+    "annulled": 0,
+    "validPercent": 10.447761194029852,
+    "overlap": 5
+  },
+  {
+    "title": "Princípios de Direito Administrativo.",
+    "applications": 3,
+    "books": 13,
+    "target": 1,
+    "rationale": "Recorrência e prova-alvo.",
+    "focus": "Legalidade, impessoalidade, moralidade, publicidade e eficiência.",
+    "observed": "Princípio da legalidade | Princípio da eficiência | Princípio da impessoalidade | Eficiência: presteza e rendimento funcional | Princípios expressos da Administração Pública (art. 37)",
+    "gabaritos": 5,
+    "valid": 5,
+    "annulled": 0,
+    "validPercent": 7.462686567164179,
+    "overlap": 5
+  },
+  {
+    "title": "Atos Administrativos: elementos e atributos.",
+    "applications": 3,
+    "books": 4,
+    "target": 1,
+    "rationale": "Cobrança na prova-alvo e outras aplicações.",
+    "focus": "Motivo, tipicidade, presunção de legitimidade; competência, finalidade, forma e objeto.",
+    "observed": "Elementos do ato administrativo: motivo | Elemento do ato administrativo: motivo e vinculação à motivação | Atributos do ato administrativo: tipicidade | Atributos do ato administrativo: presunção de legitimidade",
+    "gabaritos": 4,
+    "valid": 4,
+    "annulled": 0,
+    "validPercent": 5.970149253731344,
+    "overlap": 0
+  },
+  {
+    "title": "Processos administrativos.",
+    "applications": 4,
+    "books": 27,
+    "target": 0,
+    "rationale": "Recorrência em aplicações diversas; muitas repetições do mesmo grupo.",
+    "focus": "Legitimidade, competência, impedimentos, decisão coordenada.",
+    "observed": "Lei 9.784/1999: legitimados no processo administrativo | Lei 9.784/1999: decisão coordenada | Lei 9.784/1999: instâncias administrativas | Lei 9.784/1999: impedimentos",
+    "gabaritos": 4,
+    "valid": 4,
+    "annulled": 0,
+    "validPercent": 5.970149253731344,
+    "overlap": 0
+  },
+  {
+    "title": "Anulação, revogação e convalidação dos atos administrativos Competência.",
+    "applications": 3,
+    "books": 3,
+    "target": 1,
+    "rationale": "Cobrança na prova-alvo, convalidação e decadência.",
+    "focus": "Convalidação, competência, decadência, anulação e revogação.",
+    "observed": "Convalidação de atos administrativos | Anulação de atos administrativos: decadência",
+    "gabaritos": 3,
+    "valid": 3,
+    "annulled": 0,
+    "validPercent": 4.477611940298507,
+    "overlap": 0
+  },
+  {
+    "title": "Recursos administrativos: critérios e prazos.",
+    "applications": 2,
+    "books": 6,
+    "target": 1,
+    "rationale": "Cobrança na prova-alvo e em outras aplicações.",
+    "focus": "Efeito suspensivo, prazos e legitimidade.",
+    "observed": "Recurso administrativo: ausência de efeito suspensivo como regra | Prazo e cabimento de recurso administrativo | Lei 9.784/1999: legitimidade recursal",
+    "gabaritos": 3,
+    "valid": 3,
+    "annulled": 0,
+    "validPercent": 4.477611940298507,
+    "overlap": 0
+  },
+  {
+    "title": "Organizações sociais.",
+    "applications": 2,
+    "books": 2,
+    "target": 0,
+    "rationale": "Cobrança no bloco de Administração Pública de 2021; amostra pequena.",
+    "focus": "Qualificação das OS, requisitos estatutários e contrato de gestão.",
+    "observed": "Qualificação e requisitos estatutários de OS | Organizações sociais: natureza jurídica privada e qualificação | Organizações sociais: contrato de gestão",
+    "gabaritos": 3,
+    "valid": 3,
+    "annulled": 0,
+    "validPercent": 4.477611940298507,
+    "overlap": 3
+  },
+  {
+    "title": "Classificações e espécies dos atos administrativos.",
+    "applications": 1,
+    "books": 2,
+    "target": 0,
+    "rationale": "Incidência reduzida.",
+    "focus": "Atos perfeitos, imperfeitos, pendentes e consumados; espécies.",
+    "observed": "Classificação do ato imperfeito: ciclo de formação incompleto",
+    "gabaritos": 1,
+    "valid": 1,
+    "annulled": 0,
+    "validPercent": 1.492537313432836,
+    "overlap": 0
+  },
+  {
+    "title": "Lei n. 8.666/93.",
+    "applications": 1,
+    "books": 1,
+    "target": 1,
+    "rationale": "Registro histórico; lei revogada, revisar conforme novo edital.",
+    "focus": "Margem de preferência; legislação histórica.",
+    "observed": "Lei 8.666/1993: margem de preferência",
+    "gabaritos": 1,
+    "valid": 1,
+    "annulled": 0,
+    "validPercent": 1.492537313432836,
+    "overlap": 0
+  },
+  {
+    "title": "Regime Jurídico-Administrativo.",
+    "applications": 0,
+    "books": 0,
+    "target": 0,
+    "rationale": "Fundamental para outros temas; sem ocorrência principal.",
+    "focus": "Supremacia e indisponibilidade do interesse público; prerrogativas e sujeições.",
+    "observed": "",
+    "gabaritos": 0,
+    "valid": 0,
+    "annulled": 0,
+    "validPercent": 0,
+    "overlap": 0
+  },
+  {
+    "title": "Licitação.",
+    "applications": 0,
+    "books": 0,
+    "target": 0,
+    "rationale": "Cobrança classificada na Lei 14.133 e contratos; prioridade integrada, não frequência autônoma.",
+    "focus": "Modalidades, fases, contratação direta, Lei 14.133/2021.",
+    "observed": "",
+    "gabaritos": 0,
+    "valid": 0,
+    "annulled": 0,
+    "validPercent": 0,
+    "overlap": 0
+  },
+  {
+    "title": "Prescrição administrativa.",
+    "applications": 0,
+    "books": 0,
+    "target": 0,
+    "rationale": "Sem ocorrência direta.",
+    "focus": "Prescrição administrativa; distinguir decadência.",
+    "observed": "",
+    "gabaritos": 0,
+    "valid": 0,
+    "annulled": 0,
+    "validPercent": 0,
+    "overlap": 0
+  }
+];
+
 export const administrativeLawAudit: DisplaySubject = {
   name: "Noções de Direito Administrativo",
-  total: 57,
+  total: 69,
   audited: true,
-  compactNote: "40 cadernos · 185 ocorrências brutas · 118 compatíveis · 57 questões distintas compatíveis.",
-  note: "Auditoria de 03/12/2026: 40 cadernos considerados; 185 ocorrências relacionadas em 74 grupos (incluindo três questões também classificadas em Administração Pública); 57 diretamente compatíveis (118 ocorrências) e 17 parciais (67 ocorrências). Percentuais sobre 57 distintas. Conferência textual dos 74 representantes e revisão dirigida; não houve nova leitura manual integral das 2.460 questões, conferência manual de todas as duplicidades nem validação independente dos gabaritos.",
-  auditSummary: "TJGO 2021: 7 questões, 14 pontos. Lei 14.133/2021 e contratos somam 19 de 57 questões (33,33%). Prioridade de estudo considera também a prova-alvo e a legislação vigente: Lei 8.666/93 mantida como histórico, pois revogada em 30/12/2023. Licitação tem prioridade alta embora sem contagem autônoma; suas questões estão classificadas na legislação e nos contratos. Organizações sociais compartilham três questões com Administração Pública; não somar as disciplinas como total de questões únicas.",
-  themes: administrativeLawAuditRows.map(([title, questions, rawOccurrences, priority, refs, focus]) => ({
-    title, questions, rawOccurrences, priority, percent: 100 * questions / 57,
-    subtopics: [{
-      title: questions ? "Foco de estudo e questões de referência" : "Conteúdo previsto no edital",
-      description: questions
-        ? focus + " Referências representativas: " + refs + "."
-        : focus,
-    }],
-  })),
+  compactNote: "40 arquivos · 39 cadernos distintos · 126 ocorrências diretas · 69 distintas (67 válidas e 2 anuladas) · 118 páginas pertinentes.",
+  note: "Reauditoria: triagem textual de 2.460 questões, 341 ocorrências selecionadas, 118 páginas pertinentes (80 imagens representantes examinadas em folhas agrupadas e 38 reproduções idênticas verificadas digitalmente). Gabaritos definitivos consultados para 69 grupos representantes; 67 válidos e dois anulados (P8 Q42 e P37 Q38). A contagem histórica inclui anuladas, sem considerá-las válidas para treino. Páginas fora do recorte passaram por triagem textual; gabaritos de todos os cadernos repetidos não foram validados independentemente.",
+  auditSummary: "TJGO 2021: 7 questões (14 pontos), incluindo uma anulada. Foram realizados 45 testes por retirada de 39 cadernos e seis aplicações. A Lei 14.133 lidera isoladamente em 35 de 39 testes por caderno; há três empates e uma liderança de agentes públicos. Excluindo as duas anuladas, agentes públicos lidera (10/67), seguido de Lei 14.133 e contratos (9/67 cada). Prioridades consideram frequência, dispersão, prova-alvo e relevância qualitativa. Licitação sem contagem autônoma é estudada com Lei 14.133 e contratos; Lei 8.666 é registro histórico. Questões compartilhadas com Administração Pública não são questões adicionais no total global. Representatividade moderada.",
+  themes: administrativeLawAuditRows.map(([title, questions, rawOccurrences, priority, refs, focus]) => {
+    const detail = administrativeLawReviewMeta.find(item => item.title === title)!;
+    return {
+      title, questions, rawOccurrences, priority, percent: 100 * questions / 69,
+      subtopics: [
+        ...(detail.observed ? [{ title: "Subtópicos identificados", description: detail.observed }] : []),
+        { title: "Foco de estudo", description: focus },
+        { title: "Questões de referência", description: questions ? "Presente em " + detail.applications + " de 6 aplicações e " + detail.books + " cadernos. Referências (prova:questão): " + refs + ". Gabaritos representantes consultados: " + detail.gabaritos + "." : "Sem ocorrência principal identificada; conteúdo permanece no edital." },
+        { title: "Critério de prioridade", description: detail.rationale + " Questões do bloco próprio no TJGO 2021: " + detail.target + ". Questões também compatíveis com Administração Pública: " + detail.overlap + "." },
+        ...(detail.annulled ? [{ title: "Questões anuladas — incidência histórica", description: "P8 Q42 e P37 Q38, anuladas no gabarito definitivo. Não usar como questões válidas de treino. Sem anuladas: " + detail.valid + " questões de 67 (" + detail.validPercent.toFixed(2).replace(".", ",") + "%)." }] : []),
+      ],
+    };
+  }),
 };
 
 // Direito Constitucional: revisão dirigida dos grupos da consolidação original; títulos literais do Anexo IV.

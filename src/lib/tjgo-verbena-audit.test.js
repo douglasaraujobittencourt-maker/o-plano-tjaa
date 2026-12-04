@@ -40,3 +40,29 @@ test("Verbena Administração Pública: reauditoria e vínculos", () => {
   assert.deepEqual(administrationRows.find(r=>r[0].startsWith("17. Gestão")).slice(1,4),[15,15,"Média"]);
   assert.deepEqual(administrationRows.find(r=>r[0]==="Controles na administração pública.").slice(1,4),[8,9,"Alta"]);
 });
+
+const administrativeLawRows = JSON.parse(source.split("export const administrativeLawAuditRows: readonly (readonly [string, number, number, Priority, string, string])[] = ")[1].split(";\n\nconst administrativeLawReviewMeta")[0]);
+const administrativeLawMeta = JSON.parse(source.split("const administrativeLawReviewMeta = ")[1].split(";\n\nexport const administrativeLawAudit:")[0]);
+test("Verbena Direito Administrativo: reauditoria, anulações e vínculos", () => {
+  assert.equal(administrativeLawRows.length,16);
+  assert.equal(new Set(administrativeLawRows.map(r=>r[0])).size,16);
+  assert.equal(administrativeLawRows.reduce((s,r)=>s+r[1],0),69);
+  assert.equal(administrativeLawRows.reduce((s,r)=>s+r[2],0),126);
+  assert.equal(new Set(administrativeLawRows.flatMap(r=>r[4]?r[4].split(" | "):[])).size,69);
+  for(const [title,count,raw,priority,refs,focus] of administrativeLawRows) {
+    assert.ok(links.includes(JSON.stringify(title)));
+    assert.equal(refs?refs.split(" | ").length:0,count);
+    assert.ok(raw>=count && focus.length>0);
+    assert.ok(["Alta","Média","Baixa"].includes(priority));
+    const m=administrativeLawMeta.find(x=>x.title===title);
+    assert.equal(m.valid+m.annulled,count);
+    assert.equal(m.gabaritos,count);
+  }
+  assert.deepEqual(["Alta","Média","Baixa"].map(p=>administrativeLawRows.filter(r=>r[3]===p).length),[11,3,2]);
+  assert.equal(administrativeLawRows.filter(r=>r[3]==="Alta").reduce((s,r)=>s+r[1],0),64);
+  assert.equal(administrativeLawMeta.reduce((s,m)=>s+m.valid,0),67);
+  assert.equal(administrativeLawMeta.reduce((s,m)=>s+m.annulled,0),2);
+  assert.equal(administrativeLawMeta.reduce((s,m)=>s+m.target,0),7);
+  assert.equal(administrativeLawMeta.find(m=>m.title.startsWith("Lei nº 14.133")).annulled,2);
+  assert.ok(administrativeLawRows.find(r=>r[0].startsWith("Lei nº 14.133"))[5].includes("P8 Q42 e P37 Q38"));
+});

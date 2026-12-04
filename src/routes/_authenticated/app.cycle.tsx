@@ -310,14 +310,14 @@ function CyclePage() {
               
               if (s.study_status === "active") {
                 statusBadge = (
-                  <Badge className="text-[10px] px-2 py-0.5 bg-primary/20 text-primary-foreground border border-primary/30 animate-pulse shrink-0">
+                  <Badge className="text-[10px] px-2 py-0.5 bg-primary/20 text-primary border border-primary/30 animate-pulse shrink-0">
                     Em estudo
                   </Badge>
                 );
                 itemBg = "bg-primary/5 border-primary/20";
               } else if (s.study_status === "finalized") {
                 statusBadge = (
-                  <Badge className="text-[10px] px-2 py-0.5 bg-success/20 text-success-foreground border border-success/30 shrink-0">
+                  <Badge className="text-[10px] px-2 py-0.5 bg-success/20 text-emerald-700 dark:text-emerald-300 border border-success/30 shrink-0">
                     Concluída
                   </Badge>
                 );
@@ -325,18 +325,19 @@ function CyclePage() {
               }
 
               return (
-                <div key={s.id} className={`p-3 rounded-lg border text-sm flex items-center justify-between gap-4 ${itemBg}`}>
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex items-center gap-1 shrink-0">{subjectCategories(s,"bnb").map(category=><QueueDot key={category} category={category}/>)}</span>
-                    <span className="font-medium text-foreground leading-snug">{s.name}</span>
+                <div key={s.id} className={`p-3 rounded-lg border text-sm flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 ${itemBg}`}>
+                  <div className="flex min-w-0 flex-1 items-start gap-2.5 sm:items-center sm:gap-3">
+                    <span className="inline-flex items-center gap-1 shrink-0 mt-1 sm:mt-0">{subjectCategories(s,"bnb").map(category=><QueueDot key={category} category={category}/>)}</span>
+                    <span className="min-w-0 flex-1 break-words font-medium text-foreground leading-snug [overflow-wrap:anywhere]">{s.name}</span>
                   </div>
-                  <div className="flex items-center gap-3 shrink-0">
+                  <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-2 sm:flex sm:shrink-0 sm:gap-3">
                     {statusBadge}
                     <select
                       value={s.study_status}
                       disabled={s.study_status!=="active"||isWritingSubject(s)}
                       onChange={(e) => updateStatus(s.name, e.target.value)}
-                      className="bg-muted text-muted-foreground border border-border rounded px-2 py-1 text-xs focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer font-medium"
+                      aria-label={`Status de ${s.name}`}
+                      className="w-full min-w-0 bg-muted text-foreground border border-border rounded px-2 py-2 text-xs focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer font-medium disabled:opacity-70 sm:w-auto sm:py-1"
                     >
                       <option value="pending" className="bg-card">Aguardando</option>
                       <option value="active" className="bg-card">Em estudo</option>

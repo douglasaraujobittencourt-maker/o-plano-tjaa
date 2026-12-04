@@ -50,13 +50,13 @@ function SubjectCard({ subject, approximate, number }: { subject: DisplaySubject
   return (
     <Card className="min-w-0 overflow-hidden">
       <details className="group/subject">
-        <summary className="flex cursor-pointer list-none items-center gap-3 rounded-lg p-4 sm:p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
-          <span className="min-w-0 flex-1 break-words text-lg font-bold leading-snug">{number}. {subject.name}</span>
-          <span className="shrink-0 rounded-lg border bg-muted/40 px-3 py-2 text-right">
+        <summary className="grid grid-cols-[minmax(0,1fr)_auto] cursor-pointer list-none items-center gap-x-3 gap-y-3 sm:flex sm:gap-3 rounded-lg p-4 sm:p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+          <span className="col-start-1 row-start-1 min-w-0 text-base font-bold leading-snug [overflow-wrap:break-word] sm:flex-1 sm:text-lg">{number}. {subject.name}</span>
+          <span className="col-span-2 row-start-2 flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 gap-y-1 rounded-lg border bg-muted/40 px-3 py-2 text-left sm:block sm:shrink-0 sm:text-right">
             <span className="block text-lg font-bold tabular-nums">{noDirectSample ? "—" : `${prefix}${format(subject.total)}`}</span>
-            <span className="block text-xs text-muted-foreground">{noDirectSample ? "Sem amostra direta" : subject.audited ? "questões distintas compatíveis" : "questões na matéria"}</span>
+            <span className="min-w-0 text-xs text-muted-foreground sm:block">{noDirectSample ? "Sem amostra direta" : subject.audited ? "questões distintas compatíveis" : "questões na matéria"}</span>
           </span>
-          <ChevronDown className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-open/subject:rotate-180" aria-hidden="true" />
+          <ChevronDown className="col-start-2 row-start-1 h-5 w-5 shrink-0 text-muted-foreground transition-transform group-open/subject:rotate-180" aria-hidden="true" />
         </summary>
         <div className="space-y-4 border-t px-4 pb-4 pt-4 sm:px-5 sm:pb-5">
           <p className="text-xs text-muted-foreground">{subject.compactNote ?? subject.note}</p>

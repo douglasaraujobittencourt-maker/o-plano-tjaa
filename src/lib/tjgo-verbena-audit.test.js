@@ -116,3 +116,19 @@ test("Verbena Legislação Complementar: reauditoria, anulações e vínculos", 
   assert.ok(complementaryLawRows.find(r=>r[0].startsWith("Resolução 325"))[5].includes("692/2026"));
   assert.ok(complementaryLawRows.find(r=>r[0].startsWith("Lei Estadual"))[5].includes("revogada"));
 });
+
+
+const goiasHistoryRows = JSON.parse(source.split("export const goiasHistoryAuditRows: readonly (readonly [string, number, number, Priority, string, string])[] = ")[1].split(";\n\nexport const goiasHistoryAudit:")[0]);
+test("Verbena História e Geografia de Goiás: reauditoria e vínculos", () => {
+  assert.equal(goiasHistoryRows.length,9);
+  assert.equal(new Set(goiasHistoryRows.map(r=>r[0])).size,9);
+  assert.equal(goiasHistoryRows.reduce((s,r)=>s+r[1],0),9);
+  assert.equal(goiasHistoryRows.reduce((s,r)=>s+r[2],0),15);
+  assert.deepEqual(goiasHistoryRows.map(r=>r[1]),[3,2,2,1,1,0,0,0,0]);
+  assert.equal(new Set(goiasHistoryRows.flatMap(r=>r[4]?r[4].split(" | "):[])).size,9);
+  for(const [title,count,raw,priority,refs,focus] of goiasHistoryRows) {
+    assert.ok(links.includes(JSON.stringify(title)));
+    assert.equal(refs?refs.split(" | ").length:0,count);
+    assert.ok(raw>=count && focus.length>0);
+  }
+});

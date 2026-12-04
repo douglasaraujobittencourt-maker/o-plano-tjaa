@@ -1041,17 +1041,94 @@ export const fgvConstitutionalLawAudit: DisplaySubject = {
   })),
 };
 
+// Fonte: fgv_legislacao_complementar_mapa.csv e classificação individual revisada.
+// Sem denominador direto: os zeros internos são apenas contagens, não taxas observadas.
+// A interface não apresenta percentuais quando a matéria auditada tem total zero.
+type ComplementaryLawRow = readonly [title: string, priority: Priority, analogousRaw: number, analogousDistinct: number, evidenceKind: string, studyFocus: string, refs: string, observedElsewhere: string];
+export const fgvComplementaryLawRows: readonly ComplementaryLawRow[] = [
+  [
+    "Regimento Interno do Tribunal de Justiça do Estado de Goiás.",
+    "Alta",
+    42,
+    37,
+    "Normas de outros tribunais/estados (analogia)",
+    "Órgãos e competências, Tribunal Pleno, Órgão Especial, Presidência, Corregedoria, sessões, relator, revisor e distribuição; consultar o Regimento do TJGO.",
+    "P01 Q70 | P02 Q18 | P02 Q20 | P03 Q13 | P03 Q14 | P03 Q15 | P04 Q13 | P05 Q24 | P05 Q30 | P06 Q22 | P06 Q24 | P06 Q26 | P07 Q26 | P08 Q11 | P08 Q15 | P10 Q12 | P10 Q15 | P11 Q25 | P13 Q56 | P14 Q19 | P14 Q20 | P16 Q11 | P16 Q12 | P16 Q14 | P16 Q15 | P16 Q16 | P16 Q32 | P17 Q11 | P17 Q15 | P18 Q22 | P19 Q21 | P20 Q22 | P20 Q24 | P20 Q26 | P21 Q36 | P21 Q39 | P22 Q25",
+    "Sustentação oral e sessões de julgamento | Competência administrativa: posse de servidores | Competência para julgar greve de servidores | Comissões permanentes | Competência para IRDR e revisão de tese | Preparo e deserção | Atribuições do revisor | Hipóteses de atuação do revisor | Competência para controle concentrado estadual | Escolha de revisor | Competência para mandado de segurança | Representação disciplinar contra servidor | Comissões do tribunal | Julgamento não unânime | Competência para incidente de assunção de competência | Recurso de decisão administrativa da Presidência | Admissibilidade de recursos extraordinário e especial | Composição e competências do Órgão Especial | Incidente de assunção de competência | Correição parcial | Registro e destaque de processos | Comissões permanentes e temporárias | Competência correicional: excesso de prazo | Distribuição de processos urgentes | Pauta de julgamento | Competência para dirimir divergência administrativa | Vacância da Vice-Presidência | Composição do Órgão Especial | Competências eleitorais internas do tribunal | Sessões do Tribunal Pleno | Colegiados temáticos permanentes | Voto do presidente do Tribunal Pleno | Alteração regimental | Hipóteses de revisão em recursos | Divergência entre órgão delegante e delegado | Competências da Justiça Itinerante"
+  ],
+  [
+    "Constituição do Estado de Goiás.",
+    "Alta",
+    2,
+    2,
+    "Normas de outros tribunais/estados (analogia)",
+    "Organização dos poderes estaduais, competências do TJGO, processo legislativo estadual, orçamento e regras municipais; estudar a Constituição de Goiás.",
+    "P07 Q23 | P07 Q27",
+    "Iniciativa popular na Constituição do Amapá | Partilha do ICMS na Constituição do Amapá"
+  ],
+  [
+    "Código de Organização Judiciária de Goiás.",
+    "Alta",
+    23,
+    21,
+    "Normas de outros tribunais/estados (analogia)",
+    "Divisão territorial, comarcas, instalação e competências de unidades judiciárias, órgãos e atribuições; usar o código goiano vigente.",
+    "P02 Q17 | P02 Q19 | P03 Q17 | P05 Q25 | P05 Q26 | P05 Q27 | P06 Q28 | P06 Q30 | P07 Q22 | P07 Q25 | P07 Q29 | P08 Q17 | P08 Q18 | P10 Q17 | P10 Q20 | P16 Q69 | P17 Q12 | P18 Q24 | P19 Q24 | P22 Q24 | P22 Q30",
+    "Composição do primeiro grau | Atribuições do juiz de direito | Direção de ofícios judiciais | Conceito de unidade judiciária | Atribuições de coordenador de área | Divisão judiciária e mesorregião | Segunda instância da Justiça Militar Estadual | Lotação de parentes na mesma comarca | Juízes auxiliares e substitutos | Promoção por antiguidade para desembargador | Coordenação de central de conciliação | Volume processual e organização da comarca | Remanejamento de servidores entre varas | Correição de despacho judicial | Competência durante recesso forense | Competência das unidades judiciárias criminais | Divisão territorial judiciária | Instalação e alteração de unidades jurisdicionais | Instalação de comarca | Requisitos para criação de comarca | Órgão maior de inspeção e disciplina"
+  ],
+  [
+    "Resolução 325 de 29 de junho de 2020 do Conselho Nacional de Justiça (CNJ).",
+    "Média",
+    8,
+    6,
+    "Outras resoluções CNJ (excluídas)",
+    "Estratégia Nacional do Poder Judiciário: diretrizes, metas, macrodesafios e indicadores. Resolução CNJ 692/2026 substitui a 325/2020 a partir de 01/01/2027; manter o título histórico e estudar a nova norma se confirmada no próximo edital.",
+    "P11 Q31 | P11 Q43 | P13 Q79 | P16 Q30 | P17 Q30 | P20 Q42",
+    "Resolução CNJ 401/2021: acessibilidade | Resolução CNJ 615/2025: inteligência artificial | Políticas de inclusão por outras resoluções do CNJ | Políticas judiciárias de inclusão por outras resoluções do CNJ | Resolução CNJ 344/2020: polícia judicial"
+  ],
+  [
+    "Lei Estadual nº 9.129 de 22 de dezembro de 1981 (com atualizações da Lei nº 20.816/2020).",
+    "Baixa",
+    0,
+    0,
+    "Normas de outros tribunais/estados (analogia)",
+    "Redação histórica do edital de 2021; não atribuir incidência de códigos de outros estados nem estudar norma revogada como vigente.",
+    "",
+    ""
+  ]
+];
+
+export const fgvComplementaryLawAudit: DisplaySubject = {
+  name: "Legislação Complementar",
+  total: 0,
+  audited: true,
+  compactNote: "Sem amostra diretamente compatível · 22 cadernos · 60 questões análogas · 6 de outras resoluções do CNJ (excluídas). Prioridades qualitativas.",
+  note: "22 cadernos; busca textual nas 418 páginas e nas 1.560 questões; 53 páginas selecionadas examinadas visualmente em folhas agrupadas. 75 ocorrências de normas diversas; 9 repetidas; 66 distintas: 60 de afinidade temática e 6 de outras resoluções do CNJ, excluídas do cálculo. Nenhuma questão diretamente compatível identificada. Gabaritos oficiais não validados independentemente; demais páginas não reinspecionadas integralmente.",
+  auditSummary: "TJGO 2021: 10 questões de Legislação Complementar. A prioridade é qualitativa, considerando o edital e a afinidade temática observada, não incidência direta. As 60 questões análogas compreendem 37 de regimentos, 21 de organização judiciária e 2 de constituições de outros estados. A Lei 9.129/1981 é histórica: estudar o código vigente, Lei 21.268/2022 e alterações. Resolução CNJ 325/2020: substituição pela 692/2026 a partir de 01/01/2027, conforme a revisão legislativa do relatório. Confirmar o novo edital.",
+  themes: fgvComplementaryLawRows.map(([title, priority, analogousRaw, analogousDistinct, evidenceKind, studyFocus, refs, observedElsewhere]) => ({
+    title, priority, questions: 0, rawOccurrences: 0, percent: 0,
+    subtopics: [
+      { title: "Foco de estudo", description: studyFocus },
+      { title: "Evidência indireta — fora da incidência", description: evidenceKind + ". " + analogousRaw + " ocorrências; " + analogousDistinct + " questões distintas. Não são questões sobre a norma específica do edital." },
+      ...(observedElsewhere ? [{ title: evidenceKind.startsWith("Outras resoluções") ? "Outras resoluções do CNJ — excluídas" : "Subtópicos observados em normas análogas", description: observedElsewhere }] : []),
+      ...(refs ? [{ title: "Referências de normas diversas", description: refs }] : []),
+      { title: "Critério de prioridade", description: "Prioridade qualitativa, sem amostra direta. Não é uma frequência histórica da norma específica nem uma previsão de cobrança." },
+    ],
+  })),
+};
+
 // Adicionar novas matérias somente depois de auditadas, sem estimativas.
 export const fgvGoSubjects: readonly { matter: number; subject: DisplaySubject }[] = [
   { matter: 202, subject: fgvPortugueseAudit },
   { matter: 201, subject: fgvAdministrationAudit },
   { matter: 203, subject: fgvAdministrativeLawAudit },
   { matter: 204, subject: fgvConstitutionalLawAudit },
+  { matter: 205, subject: fgvComplementaryLawAudit },
 ];
 export const fgvGoMap: IncidenceMap = {
   exams: 22,
   approximate: false,
-  source: "FGV · 22 cadernos. Quatro matérias revisadas. Incidência por questões distintas; prioridades orientativas. Gabaritos: validação parcial em Português, não realizada nas demais matérias. Legislação Complementar e História e Geografia de Goiás aguardam auditoria.",
+  source: "FGV · 22 cadernos. Cinco matérias revisadas; Legislação Complementar sem amostra direta (prioridades qualitativas). História e Geografia de Goiás aguarda auditoria. Gabaritos: validação parcial em Português, não realizada nas demais.",
   subjects: fgvGoSubjects.map(({ subject }) => subject),
 };
 

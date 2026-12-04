@@ -19,7 +19,7 @@ export const Route = createFileRoute("/_authenticated/app/edital")({
 });
 
 type StudyPriority = ReturnType<typeof studyPriority>;
-type Topic = { key: string; title: string; priority?: StudyPriority; focus?: string; focusList?: string[]; observed?: boolean; completed: boolean };
+type Topic = { key: string; title: string; priority?: StudyPriority; focus?: string; focusList?: string[]; observed?: boolean; qualitative?: boolean; completed: boolean };
 type Discipline = { matter: number; name: string; topics: Topic[] };
 
 const priorityStyle: Record<StudyPriority, string> = {
@@ -34,6 +34,7 @@ function TopicRow({ topic }: { topic: Topic }) {
       <summary className="flex cursor-pointer list-none items-center gap-3 rounded-lg p-3 sm:p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
         <span className="min-w-0 flex-1 break-words text-sm font-medium leading-relaxed">
           {topic.title}
+          {topic.qualitative && <span className="mt-1 block text-xs text-muted-foreground">Prioridade qualitativa · sem amostra direta</span>}
           {topic.completed && <span className="mt-1 flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400"><CheckCircle2 className="size-4 shrink-0" aria-hidden="true" /> Concluído</span>}
         </span>
         {topic.priority ? (
@@ -46,7 +47,7 @@ function TopicRow({ topic }: { topic: Topic }) {
         {topic.focusList?.length ? <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed text-muted-foreground">{topic.focusList.map((line, idx) => <li key={idx}>{line}</li>)}</ul> : null}
         {topic.focus && <p className="text-sm leading-relaxed text-muted-foreground">{topic.focusList?.length ? "Foco de estudo: " : ""}{topic.focus}</p>}
         {!topic.focusList?.length && !topic.focus && <p className="text-sm text-muted-foreground">Ainda sem subtópicos auditados nesta banca.</p>}
-        {topic.observed === false && <p className="text-xs text-muted-foreground">Sem ocorrência principal na amostra.</p>}
+        {topic.observed === false && !topic.qualitative && <p className="text-xs text-muted-foreground">Sem ocorrência principal na amostra.</p>}
       </div>
     </details>
   );
@@ -91,6 +92,7 @@ function EditalPage() {
         focusList: fgvTheme?.subtopics.find(sub => sub.title === "Subtópicos identificados")?.description.split(" | "),
         completed: auditedTopicCompleted(auditedTopicIds(matter, title), completed),
         observed: selectedPriority === "Não observado" || fgvTheme?.questions === 0 ? false : undefined,
+        qualitative: auditBank === "fgv" && fgvGoSubjects.some(item => item.matter === matter && item.subject.audited && item.subject.total === 0),
       };
     }),
   }));

@@ -104,3 +104,25 @@ test("FGV Direito Constitucional: integridade, cobertura e aderência ampla sepa
   assert.equal(constitutionalLaw.find(r=>r[0]==="Constituição Federal.")[11],53);
   assert.ok(source.includes("{ matter: 204, subject: fgvConstitutionalLawAudit }"));
 });
+
+const complementaryLaw = JSON.parse(source.split("export const fgvComplementaryLawRows: readonly ComplementaryLawRow[] = ")[1].split(";\n\nexport const fgvComplementaryLawAudit")[0]);
+test("FGV Legislação Complementar: títulos oficiais, evidências indiretas e denominador zero", () => {
+  const canon = verbena.slice(verbena.indexOf("export const complementaryLawAuditRows"), verbena.indexOf("export const complementaryLawAudit:"));
+  assert.equal(complementaryLaw.length,5);
+  assert.equal(new Set(complementaryLaw.map(r=>r[0])).size,5);
+  assert.equal(complementaryLaw.reduce((s,r)=>s+r[2],0),75);
+  assert.equal(complementaryLaw.reduce((s,r)=>s+r[3],0),66);
+  assert.equal(complementaryLaw.filter(r=>!r[4].startsWith("Outras resoluções")).reduce((s,r)=>s+r[3],0),60);
+  assert.equal(complementaryLaw.filter(r=>r[4].startsWith("Outras resoluções")).reduce((s,r)=>s+r[3],0),6);
+  assert.equal(new Set(complementaryLaw.flatMap(r=>r[6]?r[6].split(" | "):[])).size,66);
+  for(const [title, priority, raw, count, , focus, refs] of complementaryLaw){
+    assert.ok(canon.includes(JSON.stringify(title)));
+    assert.ok(links.includes(JSON.stringify(title)));
+    assert.ok(raw>=count && focus.length>0);
+    assert.equal(refs?refs.split(" | ").length:0,count);
+    assert.ok(["Alta","Média","Baixa"].includes(priority));
+  }
+  assert.deepEqual(["Alta","Média","Baixa"].map(p=>complementaryLaw.filter(r=>r[1]===p).length),[3,1,1]);
+  assert.ok(source.includes("{ matter: 205, subject: fgvComplementaryLawAudit }"));
+  assert.ok(source.includes("title, priority, questions: 0, rawOccurrences: 0, percent: 0"));
+});

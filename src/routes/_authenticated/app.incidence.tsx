@@ -38,10 +38,11 @@ function rankSubjects(subjects: readonly DisplaySubject[], tribunal: Tribunal): 
   });
 }
 
-const showFocusList = (title: string) => title === "Subtópicos identificados";
+const showFocusList = (title: string) => title === "Subtópicos identificados" || title === "Subtópicos observados em normas análogas" || title === "Outras resoluções do CNJ — excluídas";
 
 function SubjectCard({ subject, approximate, number }: { subject: DisplaySubject; approximate: boolean; number: number }) {
   const prefix = approximate ? "≈ " : "";
+  const noDirectSample = subject.audited === true && subject.total === 0;
   // Empates conservam a ordem do levantamento; os subtópicos não mudam de tema.
   const themes = [...subject.themes].sort((a, b) => b.percent - a.percent);
   let accumulated = 0;
@@ -51,8 +52,8 @@ function SubjectCard({ subject, approximate, number }: { subject: DisplaySubject
         <summary className="flex cursor-pointer list-none items-center gap-3 rounded-lg p-4 sm:p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
           <span className="min-w-0 flex-1 break-words text-lg font-bold leading-snug">{number}. {subject.name}</span>
           <span className="shrink-0 rounded-lg border bg-muted/40 px-3 py-2 text-right">
-            <span className="block text-lg font-bold tabular-nums">{prefix}{format(subject.total)}</span>
-            <span className="block text-xs text-muted-foreground">{subject.audited ? "questões distintas compatíveis" : "questões na matéria"}</span>
+            <span className="block text-lg font-bold tabular-nums">{noDirectSample ? "—" : `${prefix}${format(subject.total)}`}</span>
+            <span className="block text-xs text-muted-foreground">{noDirectSample ? "Sem amostra direta" : subject.audited ? "questões distintas compatíveis" : "questões na matéria"}</span>
           </span>
           <ChevronDown className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-open/subject:rotate-180" aria-hidden="true" />
         </summary>
@@ -70,15 +71,15 @@ function SubjectCard({ subject, approximate, number }: { subject: DisplaySubject
                     <div className="min-w-0 flex-1 space-y-2">
                       <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
                         <span className="text-sm font-semibold break-words">{theme.title}</span>
-                        <span className="shrink-0 text-sm font-bold tabular-nums">{prefix}{formatPercent(theme.percent)}%</span>
+                        <span className="shrink-0 text-sm font-bold tabular-nums">{noDirectSample ? "—" : `${prefix}${formatPercent(theme.percent)}%`}</span>
                       </div>
-                      <div className="h-2 overflow-hidden rounded-full bg-muted" role="img" aria-label={`Incidência ${prefix}${formatPercent(theme.percent)}%`}>
+                      {!noDirectSample && <div className="h-2 overflow-hidden rounded-full bg-muted" role="img" aria-label={`Incidência ${prefix}${formatPercent(theme.percent)}%`}>
                         <div className="h-full rounded-full bg-primary" style={{ width: `${theme.percent}%` }} />
-                      </div>
+                      </div>}
                       <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 text-xs text-muted-foreground tabular-nums">
-                        {count !== null && <span>{`${theme.questions == null ? "≈ " : prefix}${format(count)} ${subject.audited ? "distintas" : "questões"}`}{theme.rawOccurrences != null ? ` · ${format(theme.rawOccurrences)} ocorrências brutas` : ""}</span>}
-                        <span>Acumulado: {prefix}{formatPercent(accumulated)}%</span>
-                        {theme.priority && <span className="basis-full font-medium">{theme.priority === "Não observado" ? "Prioridade baixa · sem ocorrência principal na seleção" : `Prioridade ${studyPriority(theme.priority).toLowerCase()}`}</span>}
+                        {!noDirectSample && count !== null && <span>{`${theme.questions == null ? "≈ " : prefix}${format(count)} ${subject.audited ? "distintas" : "questões"}`}{theme.rawOccurrences != null ? ` · ${format(theme.rawOccurrences)} ocorrências brutas` : ""}</span>}
+                        {noDirectSample ? <span>Sem amostra diretamente compatível</span> : <span>Acumulado: {prefix}{formatPercent(accumulated)}%</span>}
+                        {theme.priority && <span className="basis-full font-medium">{theme.priority === "Não observado" ? "Prioridade baixa · sem ocorrência principal na seleção" : `Prioridade ${studyPriority(theme.priority).toLowerCase()}${noDirectSample ? " · qualitativa" : ""}`}</span>}
                       </div>
                     </div>
                     <ChevronDown className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />

@@ -1223,6 +1223,11 @@ export const fgvGoiasHistoryAudit: DisplaySubject = {
   })),
 };
 
+// História de Goiás na FGV: não apresentar prioridade qualitativa como medida de incidência.
+export function isFgvHistoryWithoutDirectSample(subject?: DisplaySubject) {
+  return subject === fgvGoiasHistoryAudit && subject.audited === true && subject.total === 0;
+}
+
 // Adicionar novas matérias somente depois de auditadas, sem estimativas.
 export const fgvGoSubjects: readonly { matter: number; subject: DisplaySubject }[] = [
   { matter: 202, subject: fgvPortugueseAudit },

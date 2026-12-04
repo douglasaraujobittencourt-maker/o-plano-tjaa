@@ -5,7 +5,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { incidenceMaps, type Tribunal, type Banca } from "@/lib/incidence-data";
 import { tribunalGroups } from "@/lib/tribunal-catalog";
-import { fgvGoMap, fgvGoSubjects } from "@/lib/tjgo-fgv-audit";
+import { fgvGoMap, fgvGoSubjects, isFgvHistoryWithoutDirectSample } from "@/lib/tjgo-fgv-audit";
 import { useTjgoAuditBank } from "@/lib/tjgo-audit-bank";
 
 export const Route = createFileRoute("/_authenticated/app/incidence")({
@@ -43,6 +43,7 @@ const showFocusList = (title: string) => title === "Subtópicos identificados" |
 function SubjectCard({ subject, approximate, number }: { subject: DisplaySubject; approximate: boolean; number: number }) {
   const prefix = approximate ? "≈ " : "";
   const noDirectSample = subject.audited === true && subject.total === 0;
+  const uncomputed = isFgvHistoryWithoutDirectSample(subject);
   // Empates conservam a ordem do levantamento; os subtópicos não mudam de tema.
   const themes = [...subject.themes].sort((a, b) => b.percent - a.percent);
   let accumulated = 0;
@@ -78,8 +79,8 @@ function SubjectCard({ subject, approximate, number }: { subject: DisplaySubject
                       </div>}
                       <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 text-xs text-muted-foreground tabular-nums">
                         {!noDirectSample && count !== null && <span>{`${theme.questions == null ? "≈ " : prefix}${format(count)} ${subject.audited ? "distintas" : "questões"}`}{theme.rawOccurrences != null ? ` · ${format(theme.rawOccurrences)} ocorrências brutas` : ""}</span>}
-                        {noDirectSample ? <span>Sem amostra diretamente compatível</span> : <span>Acumulado: {prefix}{formatPercent(accumulated)}%</span>}
-                        {theme.priority && <span className="basis-full font-medium">{theme.priority === "Não observado" ? "Prioridade baixa · sem ocorrência principal na seleção" : `Prioridade ${studyPriority(theme.priority).toLowerCase()}${noDirectSample ? " · qualitativa" : ""}`}</span>}
+                        {uncomputed ? <span className="rounded-full bg-muted px-2.5 py-1 font-semibold text-muted-foreground">Sem amostra direta</span> : noDirectSample ? <span>Sem amostra diretamente compatível</span> : <span>Acumulado: {prefix}{formatPercent(accumulated)}%</span>}
+                        {!uncomputed && theme.priority && <span className="basis-full font-medium">{theme.priority === "Não observado" ? "Prioridade baixa · sem ocorrência principal na seleção" : `Prioridade ${studyPriority(theme.priority).toLowerCase()}${noDirectSample ? " · qualitativa" : ""}`}</span>}
                       </div>
                     </div>
                     <ChevronDown className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />

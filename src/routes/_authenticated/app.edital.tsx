@@ -4,7 +4,7 @@ import { BookOpenCheck, CheckCircle2, ChevronDown } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useTjgoAuditBank } from "@/lib/tjgo-audit-bank";
-import { fgvGoSubjects, findFgvTheme } from "@/lib/tjgo-fgv-audit";
+import { fgvGoSubjects, findFgvTheme, isFgvHistoryWithoutDirectSample } from "@/lib/tjgo-fgv-audit";
 import { BankExamSelector, useBankExam } from "@/components/bank-exam-provider";
 import { getEditalCatalog } from "@/lib/edital-catalog";
 import { filteredEditalGroups } from "@/lib/edital-view-filter";
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/_authenticated/app/edital")({
 });
 
 type StudyPriority = ReturnType<typeof studyPriority>;
-type Topic = { key: string; title: string; priority?: StudyPriority; focus?: string; focusList?: string[]; observed?: boolean; qualitative?: boolean; completed: boolean };
+type Topic = { key: string; title: string; priority?: StudyPriority; focus?: string; focusList?: string[]; observed?: boolean; qualitative?: boolean; uncomputed?: boolean; completed: boolean };
 type Discipline = { matter: number; name: string; topics: Topic[] };
 
 const priorityStyle: Record<StudyPriority, string> = {
@@ -34,10 +34,12 @@ function TopicRow({ topic }: { topic: Topic }) {
       <summary className="flex cursor-pointer list-none items-center gap-3 rounded-lg p-3 sm:p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
         <span className="min-w-0 flex-1 break-words text-sm font-medium leading-relaxed">
           {topic.title}
-          {topic.qualitative && <span className="mt-1 block text-xs text-muted-foreground">Prioridade qualitativa · sem amostra direta</span>}
+          {topic.qualitative && !topic.uncomputed && <span className="mt-1 block text-xs text-muted-foreground">Prioridade qualitativa · sem amostra direta</span>}
           {topic.completed && <span className="mt-1 flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400"><CheckCircle2 className="size-4 shrink-0" aria-hidden="true" /> Concluído</span>}
         </span>
-        {topic.priority ? (
+        {topic.uncomputed ? (
+          <span className="shrink-0 rounded-full bg-muted px-2.5 py-1 text-xs font-semibold text-muted-foreground">Sem amostra direta</span>
+        ) : topic.priority ? (
           <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${priorityStyle[topic.priority]}`}>Prioridade {topic.priority.toLowerCase()}</span>
         ) : <span className="shrink-0 text-xs text-muted-foreground">Sem auditoria</span>}
         <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform group-open/topic:rotate-180" aria-hidden="true" />
@@ -93,6 +95,7 @@ function EditalPage() {
         completed: auditedTopicCompleted(auditedTopicIds(matter, title), completed),
         observed: selectedPriority === "Não observado" || fgvTheme?.questions === 0 ? false : undefined,
         qualitative: auditBank === "fgv" && fgvGoSubjects.some(item => item.matter === matter && item.subject.audited && item.subject.total === 0),
+        uncomputed: auditBank === "fgv" && isFgvHistoryWithoutDirectSample(fgvGoSubjects.find(item => item.matter === matter)?.subject),
       };
     }),
   }));

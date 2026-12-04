@@ -153,3 +153,16 @@ test("FGV: seis matérias e 85 agrupamentos, com ausência de amostra explícita
   const registered = source.slice(source.indexOf("export const fgvGoSubjects:"),source.indexOf("export const fgvGoMap:"));
   assert.equal(new Set([...registered.matchAll(/matter: (\d+), subject:/g)].map(m=>m[1])).size,6);
 });
+
+
+test("FGV História e Geografia de Goiás: rótulo neutro nas duas abas, sem alterar as demais prioridades", () => {
+  const edital = readFileSync(new URL("../routes/_authenticated/app.edital.tsx", import.meta.url), "utf8");
+  const incidence = readFileSync(new URL("../routes/_authenticated/app.incidence.tsx", import.meta.url), "utf8");
+  assert.ok(source.includes("return subject === fgvGoiasHistoryAudit && subject.audited === true && subject.total === 0;"));
+  assert.ok(edital.includes('uncomputed: auditBank === "fgv" && isFgvHistoryWithoutDirectSample('));
+  assert.ok(edital.includes("{topic.uncomputed ? ("));
+  assert.ok(edital.includes("Sem amostra direta</span>"));
+  assert.ok(incidence.includes("const uncomputed = isFgvHistoryWithoutDirectSample(subject);"));
+  assert.ok(incidence.includes("{!uncomputed && theme.priority &&"));
+  assert.ok(incidence.includes("Sem amostra direta</span>"));
+});

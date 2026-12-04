@@ -38,7 +38,7 @@ function rankSubjects(subjects: readonly DisplaySubject[], tribunal: Tribunal): 
   });
 }
 
-const showFocusList = (title: string) => title === "Subtópicos identificados" || title === "Subtópicos observados em normas análogas" || title === "Outras resoluções do CNJ — excluídas";
+const showFocusList = (title: string) => title === "Subtópicos identificados" || title === "Subtópicos observados em normas análogas" || title === "Outras resoluções do CNJ — excluídas" || title === "Subtópicos observados em outras regiões";
 
 function SubjectCard({ subject, approximate, number }: { subject: DisplaySubject; approximate: boolean; number: number }) {
   const prefix = approximate ? "≈ " : "";

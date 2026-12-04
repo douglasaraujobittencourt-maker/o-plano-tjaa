@@ -127,7 +127,7 @@ function EditalPage() {
           <Button type="button" size="sm" variant={auditBank === "verbena" ? "default" : "outline"} aria-pressed={auditBank === "verbena"} onClick={() => setAuditBank("verbena")}>Instituto Verbena</Button>
           <Button type="button" size="sm" variant={auditBank === "fgv" ? "default" : "outline"} aria-pressed={auditBank === "fgv"} onClick={() => setAuditBank("fgv")}>FGV</Button>
         </div>
-        {auditBank === "fgv" && <p className="text-xs text-muted-foreground">{fgvGoSubjects.length} de {auditedGoSubjects.length} matérias auditadas na FGV. Os demais conteúdos continuam no edital, sem classificação desta banca.</p>}
+        {auditBank === "fgv" && <p className="text-xs text-muted-foreground">{fgvGoSubjects.length} de {auditedGoSubjects.length} matérias mapeadas na FGV · {fgvGoSubjects.filter(item => item.subject.total === 0).length} sem amostra direta (prioridades qualitativas).</p>}
       </div>}
       {progress.isError && <p role="alert" className="text-xs text-destructive">Não foi possível sincronizar as conclusões do Bora Estudar.</p>}
       {bank !== "bb" && catalog.isPending && <p className="text-sm text-muted-foreground">Carregando assuntos do TJDFT...</p>}

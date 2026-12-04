@@ -126,3 +126,30 @@ test("FGV Legislação Complementar: títulos oficiais, evidências indiretas e 
   assert.ok(source.includes("{ matter: 205, subject: fgvComplementaryLawAudit }"));
   assert.ok(source.includes("title, priority, questions: 0, rawOccurrences: 0, percent: 0"));
 });
+
+const goiasHistory = JSON.parse(source.split("export const fgvGoiasHistoryRows: readonly GoiasHistoryRow[] = ")[1].split(";\n\nexport const fgvGoiasHistoryAudit")[0]);
+test("FGV História e Geografia de Goiás: cobertura oficial e ausência de amostra direta", () => {
+  const canon = verbena.slice(verbena.indexOf("export const goiasHistoryAuditRows"), verbena.indexOf("export const goiasHistoryAudit:"));
+  assert.equal(goiasHistory.length,9);
+  assert.equal(new Set(goiasHistory.map(r=>r[0])).size,9);
+  assert.equal(goiasHistory.reduce((s,r)=>s+r[2],0),7);
+  assert.equal(new Set(goiasHistory.flatMap(r=>r[3]?r[3].split(" | "):[])).size,7);
+  for(const [title,priority,analogous,refs,focus,rationale,observedElsewhere] of goiasHistory){
+    assert.ok(canon.includes(JSON.stringify(title)));
+    assert.ok(links.includes(JSON.stringify(title)));
+    assert.ok(focus.length>0 && rationale.length>0);
+    assert.ok(["Alta","Média"].includes(priority));
+    assert.equal(refs?refs.split(" | ").length:0,analogous);
+    assert.equal(observedElsewhere?observedElsewhere.split(" | ").length:0,analogous);
+  }
+  assert.deepEqual(["Alta","Média","Baixa"].map(p=>goiasHistory.filter(r=>r[1]===p).length),[5,4,0]);
+  assert.ok(source.includes("{ matter: 206, subject: fgvGoiasHistoryAudit }"));
+  const block = source.slice(source.indexOf("export const fgvGoiasHistoryAudit:"),source.indexOf("// Adicionar novas matérias"));
+  assert.ok(block.includes("total: 0"));
+  assert.ok(block.includes("questions: 0, rawOccurrences: 0, percent: 0"));
+});
+test("FGV: seis matérias e 85 agrupamentos, com ausência de amostra explícita", () => {
+  assert.equal(rows.length+administration.length+administrativeLaw.length+constitutionalLaw.length+complementaryLaw.length+goiasHistory.length,85);
+  const registered = source.slice(source.indexOf("export const fgvGoSubjects:"),source.indexOf("export const fgvGoMap:"));
+  assert.equal(new Set([...registered.matchAll(/matter: (\d+), subject:/g)].map(m=>m[1])).size,6);
+});

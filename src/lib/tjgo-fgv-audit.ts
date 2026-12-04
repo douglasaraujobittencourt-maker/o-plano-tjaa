@@ -1117,6 +1117,112 @@ export const fgvComplementaryLawAudit: DisplaySubject = {
   })),
 };
 
+// Fonte: fgv_historia_geografia_goias_mapa.csv e classificação das sete questões análogas.
+// Sem denominador direto: o mapa exibe traços em vez de porcentagens.
+type GoiasHistoryRow = readonly [title: string, priority: Priority, analogous: number, refs: string, studyFocus: string, rationale: string, observedElsewhere: string];
+export const fgvGoiasHistoryRows: readonly GoiasHistoryRow[] = [
+  [
+    "Aspectos da História Social de Goiás: o povoamento branco, os grupos indígenas, a escravidão e cultura negra, os movimentos sociais no campo e a cultura popular.",
+    "Alta",
+    1,
+    "P01 Q26",
+    "Ocupação, bandeirantismo, povos indígenas, escravidão e movimentos sociais.",
+    "Alta (histórico TJGO/Verbena)",
+    "Ocupação histórica de Rondônia"
+  ],
+  [
+    "Aspectos da história econômica de Goiás: a mineração no século XVIII, a agropecuária nos séculos XIX e XX, a estrada de ferro e a modernização da economia goiana, as transformações econômicas com a construção de Goiânia e Brasília, industrialização, infraestrutura e planejamento; modernização da agricultura e urbanização do território goiano.",
+    "Alta",
+    1,
+    "P01 Q27",
+    "Mineração, agropecuária, ferrovia, Goiânia e Brasília, industrialização e urbanização.",
+    "Alta (histórico TJGO/Verbena)",
+    "Desenvolvimento econômico de Rondônia"
+  ],
+  [
+    "Aspectos da história política de Goiás: a independência em Goiás, o Coronelismo na República Velha, as oligarquias, a Revolução de 1930, a administração política de 1930 até os dias atuais.",
+    "Alta",
+    1,
+    "P01 Q29",
+    "Independência, coronelismo, oligarquias, Revolução de 1930 e administração política.",
+    "Alta (histórico TJGO/Verbena)",
+    "Formação político-administrativa de Rondônia"
+  ],
+  [
+    "Aspectos históricos e urbanísticos de Goiás e de Goiânia.",
+    "Alta",
+    0,
+    "",
+    "Transferência de capital, formação de Goiânia e urbanismo.",
+    "Alta (histórico TJGO/Verbena)",
+    ""
+  ],
+  [
+    "Aspectos da Cultura Goiana: a culinária regional, as festas religiosas, o folclore goiano, o patrimônio histórico-cultural e o turismo.",
+    "Alta",
+    0,
+    "",
+    "Cultura, festas, patrimônio, turismo e comunidades tradicionais.",
+    "Alta (histórico TJGO/Verbena)",
+    ""
+  ],
+  [
+    "População goiana: povoamento, movimentos migratórios, densidade e distribuição demográfica, população economicamente ativa.",
+    "Média",
+    1,
+    "P01 Q28",
+    "Povoamento, migrações, demografia e PEA.",
+    "Média (cobertura do edital, sem evidência FGV)",
+    "Migração e colonização agrária de Rondônia; ciclo econômico"
+  ],
+  [
+    "As regiões goianas e as desigualdades regionais.",
+    "Média",
+    0,
+    "",
+    "Regiões, economia regional e desigualdades.",
+    "Média (cobertura do edital, sem evidência FGV)",
+    ""
+  ],
+  [
+    "Aspectos físicos do território goiano: hidrografia, clima, relevo e vegetação.",
+    "Média",
+    3,
+    "P01 Q24 | P01 Q25 | P01 Q30",
+    "Hidrografia, clima, relevo e vegetação.",
+    "Média (cobertura do edital, sem evidência FGV)",
+    "Unidades geomorfológicas de Rondônia | Bioma Amazônia, Amazônia Legal e Pan-Amazônia | Proteção da floresta amazônica e desmatamento"
+  ],
+  [
+    "Atualidades econômicas, políticas e sociais do Estado de Goiás.",
+    "Média",
+    0,
+    "",
+    "Atualidades do estado com fontes atualizadas.",
+    "Média (cobertura do edital, sem evidência FGV)",
+    ""
+  ]
+];
+
+export const fgvGoiasHistoryAudit: DisplaySubject = {
+  name: "História e Geografia de Goiás",
+  total: 0,
+  audited: true,
+  compactNote: "Sem amostra diretamente compatível · 22 cadernos · 7 questões regionais análogas (Rondônia). Prioridades qualitativas.",
+  note: "22 cadernos; triagem textual das 1.560 questões e busca nas 418 páginas. Sete questões regionais distintas do TJRO 2021, páginas 6 e 7 examinadas visualmente. Nenhuma questão diretamente compatível com Goiás identificada. Sem nova leitura visual integral dos cadernos ou validação independente dos gabaritos.",
+  auditSummary: "TJGO 2021: cinco questões de História e Geografia de Goiás. As prioridades são orientações qualitativas baseadas no histórico TJGO/Verbena e na cobertura do edital. As sete questões de Rondônia ajudam a compreender o estilo de cobrança, não a estimar a frequência dos assuntos goianos. Não há percentual direto calculável.",
+  themes: fgvGoiasHistoryRows.map(([title, priority, analogous, refs, studyFocus, rationale, observedElsewhere]) => ({
+    title, priority, questions: 0, rawOccurrences: 0, percent: 0,
+    subtopics: [
+      { title: "Foco de estudo", description: studyFocus },
+      { title: "Evidência indireta — fora da incidência", description: analogous ? analogous + " questões regionais análogas do TJRO 2021; não são questões sobre Goiás." : "Nenhuma questão regional análoga identificada neste agrupamento." },
+      ...(observedElsewhere ? [{ title: "Subtópicos observados em outras regiões", description: observedElsewhere }] : []),
+      ...(refs ? [{ title: "Referências regionais", description: refs }] : []),
+      { title: "Critério de prioridade", description: rationale + ". Orientação de estudo, não incidência estatística da FGV." },
+    ],
+  })),
+};
+
 // Adicionar novas matérias somente depois de auditadas, sem estimativas.
 export const fgvGoSubjects: readonly { matter: number; subject: DisplaySubject }[] = [
   { matter: 202, subject: fgvPortugueseAudit },
@@ -1124,11 +1230,12 @@ export const fgvGoSubjects: readonly { matter: number; subject: DisplaySubject }
   { matter: 203, subject: fgvAdministrativeLawAudit },
   { matter: 204, subject: fgvConstitutionalLawAudit },
   { matter: 205, subject: fgvComplementaryLawAudit },
+  { matter: 206, subject: fgvGoiasHistoryAudit },
 ];
 export const fgvGoMap: IncidenceMap = {
   exams: 22,
   approximate: false,
-  source: "FGV · 22 cadernos. Cinco matérias revisadas; Legislação Complementar sem amostra direta (prioridades qualitativas). História e Geografia de Goiás aguarda auditoria. Gabaritos: validação parcial em Português, não realizada nas demais.",
+  source: "FGV · 22 cadernos. Seis matérias mapeadas: quatro com incidência direta; Legislação Complementar e História e Geografia de Goiás com prioridades qualitativas (sem amostra direta). Gabaritos: validação parcial em Português, não realizada nas demais.",
   subjects: fgvGoSubjects.map(({ subject }) => subject),
 };
 

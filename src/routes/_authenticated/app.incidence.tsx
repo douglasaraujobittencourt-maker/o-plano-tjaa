@@ -60,7 +60,7 @@ function SubjectCard({ subject, approximate, number }: { subject: DisplaySubject
         </summary>
         <div className="space-y-4 border-t px-4 pb-4 pt-4 sm:px-5 sm:pb-5">
           <p className="text-xs text-muted-foreground">{subject.compactNote ?? subject.note}</p>
-          {(subject === portugueseAudit || subject === administrationAudit || subject === administrativeLawAudit || subject === constitutionalLawAudit || subject === complementaryLawAudit || fgvGoSubjects.some(item => item.subject === subject)) && subject.auditSummary && <details className="text-xs text-muted-foreground"><summary className="cursor-pointer font-medium">Notas da auditoria</summary><p className="mt-2">{subject.auditSummary}</p><p className="mt-2">{subject.note}</p></details>}
+          {(subject === portugueseAudit || subject === administrationAudit || subject === administrativeLawAudit || subject === constitutionalLawAudit || subject === complementaryLawAudit || subject === goiasHistoryAudit || fgvGoSubjects.some(item => item.subject === subject)) && subject.auditSummary && <details className="text-xs text-muted-foreground"><summary className="cursor-pointer font-medium">Notas da auditoria</summary><p className="mt-2">{subject.auditSummary}</p><p className="mt-2">{subject.note}</p></details>}
           <div className="space-y-2">
             {themes.map((theme, index) => {
               accumulated += theme.percent;
@@ -158,7 +158,7 @@ function IncidencePage() {
               <h2 className="font-bold">TJ Goiás · {selected?.label}</h2>
               <span className="text-xs text-muted-foreground">Edital 2021 · Apoio Judiciário e Administrativo</span>
             </div>
-            <p className="text-sm text-muted-foreground">{showPortugueseAudit ? "Verbena · 40 arquivos (39 cadernos digitais distintos). Cinco matérias reauditadas; gabaritos dos grupos representantes consultados. Legislação Complementar tem amostra limitada a uma aplicação. História e Geografia de Goiás mantém a revisão dirigida de 03/12/2026. Prioridades orientativas." : map.source}</p>
+            <p className="text-sm text-muted-foreground">{showPortugueseAudit ? "Verbena · 40 arquivos (39 cadernos digitais distintos). Seis matérias reauditadas; gabaritos conferidos no recorte. Legislação Complementar e História e Geografia de Goiás têm representatividade limitada. Prioridades orientativas." : map.source}</p>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               <div className="rounded-lg bg-muted/50 p-3"><p className="text-xl font-bold tabular-nums">{map.exams}</p><p className="text-xs text-muted-foreground">{showPortugueseAudit ? "arquivos de prova (39 distintos)" : "provas analisadas"}</p></div>
               <div className="rounded-lg bg-muted/50 p-3"><p className="text-xl font-bold tabular-nums">{subjects.length}</p><p className="text-xs text-muted-foreground">matérias mapeadas</p></div>

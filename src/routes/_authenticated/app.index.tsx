@@ -866,8 +866,8 @@ function Dashboard() {
         </Card>
 
         {/* Gráfico Comparativo Planejadas vs Feitas */}
-        <Card className="p-5 card-elevated flex flex-col justify-between">
-          <h3 className="text-base font-bold flex items-center gap-2 mb-2">
+        <Card className="p-5 card-elevated min-w-0 self-start flex flex-col gap-4">
+          <h3 className="text-base font-bold flex items-center gap-2">
             <BarChart3 className="w-4 h-4 text-primary" />
             Planejado vs. Feito
           </h3>

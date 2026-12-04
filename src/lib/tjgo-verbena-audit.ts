@@ -4,134 +4,136 @@ import type { Subject, Theme } from "./incidence-data";
 export type Priority = "Alta" | "Média" | "Baixa" | "Não observado";
 export type DisplayTheme = Theme & { rawOccurrences?: number; priority?: Priority };
 export type DisplaySubject = Omit<Subject, "themes"> & { themes: DisplayTheme[]; audited?: boolean; auditSummary?: string; compactNote?: string };
+// Reauditoria de Português: verbena_portugues_reauditoria_mapa.csv.
+// Contagens brutas excluem a cópia digital P09; títulos e IDs permanecem estáveis.
 export const portugueseAuditRows: readonly (readonly [string, number, number, Priority, string, string])[] = [
   [
     "Leitura e análise de textos de diferentes gêneros textuais.",
     17,
-    88,
+    86,
     "Alta",
-    "P1 Q1/Q5; P6 Q1/Q2; P13 Q1/Q2/Q6/Q7; P16 Q1/Q6; P36 Q1/Q2/Q4/Q5/Q9/Q11/Q12",
-    "Compreensão global, tema central, finalidade, gênero textual, tese e interlocutor."
+    "P01Q01 | P01Q05 | P06Q01 | P06Q02 | P13Q01 | P13Q02 | P13Q06 | P13Q07 | P16Q01 | P16Q06 | P36Q01 | P36Q02 | P36Q04 | P36Q05 | P36Q09 | P36Q11 | P36Q12",
+    "Tema central de relato sobre gerações; Finalidade informativa e função social do texto; Função social de texto informativo-opinativo; Compreensão de informação sobre gerações; Identificação do gênero artigo; Compreensão da mudança de opinião da autora; Tema principal de texto sobre turismo espacial; Identificação do gênero notícia; Motivação de fato noticiado; Compreensão de relação causal explicitada na notícia; Compreensão da estratégia argumentativa inicial; Compreensão de tese e relação argumentativa; Identificação de interlocutor; Compreensão de informações explícitas; Relação entre texto informativo e campanha institucional; Função social da certidão de nascimento; Autenticidade do documento a partir de sua composição."
   ],
   [
     "Organização da frase: Processos de coordenação e de subordinação.",
     6,
-    36,
-    "Alta",
-    "P1 Q7; P6 Q7; P11 Q3; P13 Q8; P16 Q3/Q10",
-    "Orações coordenadas e subordinadas, relações semânticas e classificação das orações."
-  ],
-  [
-    "Organização do texto: Fatores de textualidade (coesão, coerência, intertextualidade, informatividade, intencionalidade, aceitabilidade, situacionalidade).",
-    5,
     35,
     "Alta",
-    "P1 Q3; P6 Q4; P11 Q5; P16 Q4/Q8",
-    "Coesão referencial, retomada por pronomes, elipse e intertextualidade. Estude também coerência e os demais fatores do edital."
+    "P01Q07 | P06Q07 | P11Q03 | P13Q08 | P16Q03 | P16Q10",
+    "Coordenação assindética: adição e sequencialidade; Oração subordinada substantiva apositiva; Relação semântica de concessão; Oração subordinada adjetiva restritiva; Oração subordinada adverbial causal."
   ],
   [
     "Pontuação.",
     5,
     33,
     "Alta",
-    "P1 Q8; P13 Q3/Q5; P16 Q9; P36 Q8",
-    "Emprego de aspas, vírgulas e pontuação associada à estrutura da oração."
+    "P01Q08 | P13Q03 | P13Q05 | P16Q09 | P36Q08",
+    "Função das aspas para neologismo; Aspas para marcar gíria; Vírgula e inversão da ordem direta; Vírgula: inversão da ordem direta por oração adverbial anteposta; Pontuação estilística e fragmentação de período."
+  ],
+  [
+    "Mecanismos de produção de sentidos nos textos: polissemia, ironia, comparação, ambiguidade, citação, inferência, pressuposto.",
+    5,
+    34,
+    "Alta",
+    "P01Q06 | P06Q05 | P11Q01 | P16Q04 | P36Q14",
+    "Modalização epistêmica e indícios de evidência; Inferência da leitura sobre uso de celular; Inferência sobre ritmo de participação política; Inferência da autoria de discurso direto (gabarito oficial B); Pressuposto a partir de campos de filiação."
+  ],
+  [
+    "Organização do texto: Fatores de textualidade (coesão, coerência, intertextualidade, informatividade, intencionalidade, aceitabilidade, situacionalidade).",
+    4,
+    33,
+    "Alta",
+    "P01Q03 | P06Q04 | P11Q05 | P16Q08",
+    "Coesão referencial anafórica pelo demonstrativo; Elipse na retomada do referente; Elipse de formas verbais em campanha; Coesão anafórica pelo demonstrativo."
   ],
   [
     "Linguagem verbal e não-verbal.",
     4,
-    34,
+    33,
     "Alta",
-    "P1 Q9; P6 Q9; P11 Q4; P36 Q15",
-    "Interpretação de charges, ilustrações, humor e linguagem mista."
-  ],
-  [
-    "Mecanismos de produção de sentidos nos textos: polissemia, ironia, comparação, ambiguidade, citação, inferência, pressuposto.",
-    4,
-    34,
-    "Alta",
-    "P1 Q6; P6 Q5; P11 Q1; P36 Q14",
-    "Inferência, modalização e produção de sentidos. Revise também polissemia, ironia, comparação, ambiguidade, citação e pressuposto."
+    "P01Q09 | P06Q09 | P11Q04 | P36Q15",
+    "Interpretação de charge e quebra de expectativa; Integração de imagem e texto em charge; Finalidade de campanha com linguagem verbal e visual; Interpretação de imagem: segurança dos dados."
   ],
   [
     "Sequências textuais: descritiva, narrativa, argumentativa, injuntiva, dialogal.",
     4,
     32,
     "Alta",
-    "P1 Q2; P13 Q4; P16 Q2; P36 Q7",
-    "Sequências narrativas e dialogais; inclua descritiva, argumentativa e injuntiva no estudo."
+    "P01Q02 | P13Q04 | P16Q02 | P36Q07",
+    "Identificação de sequência narrativa; Sequência dialogal; Sequência narrativa em notícia; Sequência dialogal e intenção comunicativa."
   ],
   [
     "Ortografia oficial. Fonemas. Acentuação gráfica.",
     3,
     4,
     "Média",
-    "P13 Q9; P16 Q5/Q7",
-    "Acentuação gráfica e identificação do acento grave indicativo de crase. Crase também exige conhecimento de regência."
+    "P13Q09 | P16Q05 | P16Q07",
+    "Acento grave indicativo de crase; Acentuação de palavra proparoxítona."
   ],
   [
     "Classes de palavras.",
     2,
-    31,
+    30,
     "Média",
-    "P1 Q10; P6 Q6",
-    "Interjeições, classificação morfológica e relação entre classe e função sintática."
+    "P01Q10 | P06Q06",
+    "Interjeições e seus valores expressivos; Adjetivo e função de predicativo do sujeito."
   ],
   [
     "Significados contextuais das expressões linguísticas.",
     2,
-    7,
+    6,
     "Média",
-    "P6 Q8; P36 Q3",
-    "Sinonímia e sentido contextual de palavras e expressões."
+    "P06Q08 | P36Q03",
+    "Equivalência semântica de locução adverbial; Valor contextual de expressão figurada."
   ],
   [
     "Formação das palavras. Composição, derivação.",
     2,
     3,
     "Média",
-    "P11 Q2; P36 Q6",
-    "Processos de formação de palavras."
+    "P11Q02 | P36Q06",
+    "Derivação nominal: paridade; Formação de palavra: elemento metria."
   ],
   [
     "Uso dos pronomes.",
     1,
     2,
     "Média",
-    "P13 Q10",
-    "Identificação e emprego de pronomes. Também registrado como habilidade secundária em P1 Q3, P6 Q4 e P16 Q8, sem dupla contagem."
+    "P13Q10",
+    "Identificação de pronome pessoal em coesão referencial."
   ],
   [
     "Tipos de argumento.",
     1,
-    5,
+    4,
     "Baixa",
-    "P6 Q3",
+    "P06Q03",
     "Argumentação por comparação."
   ],
   [
     "Variação linguística: estilística, sociocultural, geográfica, histórica.",
     1,
-    5,
+    4,
     "Baixa",
-    "P6 Q10",
-    "Variação linguística e registro informal; também habilidade secundária em P13 Q3."
+    "P06Q10",
+    "Registro informal."
   ],
   [
     "Características dos diferentes discursos (jornalístico, político, acadêmico, publicitário, literário, científico, etc.).",
     1,
     2,
     "Baixa",
-    "P36 Q10",
-    "Características discursivas; as questões específicas de Comunicação Social não integram esta base comum."
+    "P36Q10",
+    "Objetividade e acessibilidade da linguagem institucional."
   ],
   [
     "Funcionalidade e características dos gêneros textuais oficiais: ofício, memorando, e-mail, carta comercial, aviso, e-mail etc.",
     1,
     2,
     "Baixa",
-    "P36 Q13",
-    "Características dos gêneros oficiais. Estude ofício, memorando, e-mail, carta comercial e aviso."
+    "P36Q13",
+    "Concisão em gênero oficial."
   ],
   [
     "Concordância verbal e nominal.",
@@ -190,21 +192,212 @@ export const portugueseAuditRows: readonly (readonly [string, number, number, Pr
     "Modalidades oral e escrita, norma e uso."
   ]
 ];
+
+const portugueseReviewMeta = [
+  {
+    "title": "Leitura e análise de textos de diferentes gêneros textuais.",
+    "applications": 4,
+    "blocks": 5,
+    "rationale": "Incidência ≥4% e presença em pelo menos três aplicações distintas.",
+    "complementary": 4,
+    "complementaryRefs": "P27Q40 | P27Q58 | P27Q59 | P27Q60"
+  },
+  {
+    "title": "Organização da frase: Processos de coordenação e de subordinação.",
+    "applications": 4,
+    "blocks": 5,
+    "rationale": "Incidência ≥4% e presença em pelo menos três aplicações distintas.",
+    "complementary": 0,
+    "complementaryRefs": ""
+  },
+  {
+    "title": "Pontuação.",
+    "applications": 4,
+    "blocks": 4,
+    "rationale": "Incidência ≥4% e presença em pelo menos três aplicações distintas.",
+    "complementary": 0,
+    "complementaryRefs": ""
+  },
+  {
+    "title": "Mecanismos de produção de sentidos nos textos: polissemia, ironia, comparação, ambiguidade, citação, inferência, pressuposto.",
+    "applications": 4,
+    "blocks": 5,
+    "rationale": "Incidência ≥4% e presença em pelo menos três aplicações distintas.",
+    "complementary": 0,
+    "complementaryRefs": ""
+  },
+  {
+    "title": "Organização do texto: Fatores de textualidade (coesão, coerência, intertextualidade, informatividade, intencionalidade, aceitabilidade, situacionalidade).",
+    "applications": 3,
+    "blocks": 4,
+    "rationale": "Incidência ≥4% e presença em pelo menos três aplicações distintas.",
+    "complementary": 0,
+    "complementaryRefs": ""
+  },
+  {
+    "title": "Linguagem verbal e não-verbal.",
+    "applications": 3,
+    "blocks": 4,
+    "rationale": "Incidência ≥4% e presença em pelo menos três aplicações distintas.",
+    "complementary": 0,
+    "complementaryRefs": ""
+  },
+  {
+    "title": "Sequências textuais: descritiva, narrativa, argumentativa, injuntiva, dialogal.",
+    "applications": 4,
+    "blocks": 4,
+    "rationale": "Incidência ≥4% e presença em pelo menos três aplicações distintas.",
+    "complementary": 0,
+    "complementaryRefs": ""
+  },
+  {
+    "title": "Ortografia oficial. Fonemas. Acentuação gráfica.",
+    "applications": 2,
+    "blocks": 2,
+    "rationale": "Incidência ≥1,5% e presença em pelo menos duas aplicações distintas, sem atingir o critério de alta.",
+    "complementary": 0,
+    "complementaryRefs": ""
+  },
+  {
+    "title": "Classes de palavras.",
+    "applications": 1,
+    "blocks": 2,
+    "rationale": "Duas versões independentes do bloco de março, embora na mesma data de aplicação.",
+    "complementary": 0,
+    "complementaryRefs": ""
+  },
+  {
+    "title": "Significados contextuais das expressões linguísticas.",
+    "applications": 2,
+    "blocks": 2,
+    "rationale": "Incidência ≥1,5% e presença em pelo menos duas aplicações distintas, sem atingir o critério de alta.",
+    "complementary": 0,
+    "complementaryRefs": ""
+  },
+  {
+    "title": "Formação das palavras. Composição, derivação.",
+    "applications": 2,
+    "blocks": 2,
+    "rationale": "Incidência ≥1,5% e presença em pelo menos duas aplicações distintas, sem atingir o critério de alta.",
+    "complementary": 0,
+    "complementaryRefs": ""
+  },
+  {
+    "title": "Uso dos pronomes.",
+    "applications": 1,
+    "blocks": 1,
+    "rationale": "Uma questão direta e presença secundária em outros grupos de coesão.",
+    "complementary": 0,
+    "complementaryRefs": ""
+  },
+  {
+    "title": "Tipos de argumento.",
+    "applications": 1,
+    "blocks": 1,
+    "rationale": "Pouca ocorrência e dispersão limitada na amostra.",
+    "complementary": 0,
+    "complementaryRefs": ""
+  },
+  {
+    "title": "Variação linguística: estilística, sociocultural, geográfica, histórica.",
+    "applications": 1,
+    "blocks": 1,
+    "rationale": "Pouca ocorrência e dispersão limitada na amostra.",
+    "complementary": 0,
+    "complementaryRefs": ""
+  },
+  {
+    "title": "Características dos diferentes discursos (jornalístico, político, acadêmico, publicitário, literário, científico, etc.).",
+    "applications": 1,
+    "blocks": 1,
+    "rationale": "Pouca ocorrência e dispersão limitada na amostra.",
+    "complementary": 0,
+    "complementaryRefs": ""
+  },
+  {
+    "title": "Funcionalidade e características dos gêneros textuais oficiais: ofício, memorando, e-mail, carta comercial, aviso, e-mail etc.",
+    "applications": 1,
+    "blocks": 1,
+    "rationale": "Pouca ocorrência e dispersão limitada na amostra.",
+    "complementary": 0,
+    "complementaryRefs": ""
+  },
+  {
+    "title": "Concordância verbal e nominal.",
+    "applications": 0,
+    "blocks": 0,
+    "rationale": "Sem ocorrência principal observada; item permanece no edital.",
+    "complementary": 0,
+    "complementaryRefs": ""
+  },
+  {
+    "title": "Regência dos nomes e dos verbos.",
+    "applications": 0,
+    "blocks": 0,
+    "rationale": "Sem ocorrência principal observada; item permanece no edital.",
+    "complementary": 0,
+    "complementaryRefs": ""
+  },
+  {
+    "title": "Tempos e modos verbais.",
+    "applications": 0,
+    "blocks": 0,
+    "rationale": "Sem ocorrência principal observada; item permanece no edital.",
+    "complementary": 0,
+    "complementaryRefs": ""
+  },
+  {
+    "title": "Constituição e funcionalidade do Sujeito.",
+    "applications": 0,
+    "blocks": 0,
+    "rationale": "Sem ocorrência principal observada; item permanece no edital.",
+    "complementary": 0,
+    "complementaryRefs": ""
+  },
+  {
+    "title": "Verbos que constituem predicado e verbos que não constituem predicado.",
+    "applications": 0,
+    "blocks": 0,
+    "rationale": "Sem ocorrência principal observada; item permanece no edital.",
+    "complementary": 0,
+    "complementaryRefs": ""
+  },
+  {
+    "title": "Progressão temática.",
+    "applications": 0,
+    "blocks": 0,
+    "rationale": "Sem ocorrência principal observada; item permanece no edital.",
+    "complementary": 0,
+    "complementaryRefs": ""
+  },
+  {
+    "title": "5.1. Variação entre modalidades da língua (fala e escrita). Norma e uso.",
+    "applications": 0,
+    "blocks": 0,
+    "rationale": "Sem ocorrência principal observada; item permanece no edital.",
+    "complementary": 0,
+    "complementaryRefs": ""
+  }
+];
+
 export const portugueseAudit: DisplaySubject = {
   name: "Língua Portuguesa",
   total: 59,
   audited: true,
-  compactNote: "40 cadernos (38 com Português) · 380 ocorrências brutas · 353 compatíveis · 59 questões distintas compatíveis.",
-  note: "Auditoria de 03/12/2026: 40 cadernos (38 com Português), 380 ocorrências brutas, 60 questões representativas; 59 diretamente compatíveis (353 ocorrências) e 1 de afinidade (27 ocorrências). Incidência por questões distintas, sem dupla contagem. Gabaritos e cada duplicata não foram validados independentemente.",
-  themes: portugueseAuditRows.map(([title, questions, rawOccurrences, priority, refs, focus]) => ({
-    title, questions, rawOccurrences, priority, percent: 100 * questions / 59,
-    subtopics: [{
-      title: questions ? "Foco de estudo e questões de referência" : "Conteúdo previsto no edital",
-      description: questions
-        ? focus + " Referências representativas: " + refs + "."
-        : focus + " Nenhuma ocorrência principal identificada nesta seleção; isso não exclui a possibilidade de cobrança.",
-    }],
-  })),
+  compactNote: "40 arquivos · 39 cadernos distintos (37 com Português) · 370 ocorrências · 343 diretas · 59 distintas compatíveis.",
+  note: "Reauditoria: triagem textual de 678 páginas e 2.460 questões de 40 arquivos; P08/P09 são cópias digitais idênticas. Conferência visual de 92 páginas pertinentes, com 31 imagens distintas e 61 reproduções idênticas verificadas. Comparação dos enunciados e alternativas das 380 ocorrências originais de Português; após excluir a cópia, 370 ocorrências, 310 repetições, 60 grupos distintos (59 diretamente compatíveis e 1 parcial). Gabaritos finais consultados de dez cadernos, cobrindo os seis blocos representantes; não validados de todos os cadernos. Páginas fora do recorte temático não passaram todas por leitura visual integral.",
+  auditSummary: "Seis blocos de Português, cinco aplicações, dois tribunais. Leitura e análise de textos liderou os seis testes de exclusão de um bloco (22,73% a 31,48%). P16 Q04 reclassificada de fatores de textualidade para mecanismos de produção de sentidos (inferência). Quatro questões complementares de Comunicação Social ficam fora do denominador de 59 para evitar viés de cargo especializado. Prioridades orientativas: alta a partir de 4% e três aplicações; média a partir de 1,5% e duas aplicações, com ajustes qualitativos para classes de palavras e pronomes. Representatividade moderada.",
+  themes: portugueseAuditRows.map(([title, questions, rawOccurrences, priority, refs, focus]) => {
+    const detail = portugueseReviewMeta.find(item => item.title === title)!;
+    return {
+      title, questions, rawOccurrences, priority, percent: 100 * questions / 59,
+      subtopics: [
+        { title: questions ? "Foco de estudo e questões de referência" : "Conteúdo previsto no edital", description: questions ? focus + " Referências representativas: " + refs + "." : focus + " Nenhuma ocorrência principal identificada nesta seleção; isso não exclui a possibilidade de cobrança." },
+        { title: "Critério de prioridade", description: detail.rationale + " Presente em " + detail.applications + " de 5 aplicações distintas e " + detail.blocks + " de 6 blocos." },
+        ...(detail.complementary ? [{ title: "Questões complementares — fora da incidência", description: "Quatro questões de Comunicação Social sobre notícia, reportagem, crônica e charge jornalística. Referências: " + detail.complementaryRefs + ". Não integram os percentuais da base comum." }] : []),
+      ],
+    };
+  }),
 };
 
 // Consolidação de Administração Pública: mesma metodologia de Português,

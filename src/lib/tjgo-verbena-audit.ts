@@ -402,126 +402,144 @@ export const portugueseAudit: DisplaySubject = {
 
 // Consolidação de Administração Pública: mesma metodologia de Português,
 // com prioridade recomendada ajustada à prova-alvo de 2021.
+// Reauditoria de Administração Pública: verbena_administracao_reauditoria_mapa.csv.
+// Preserva os títulos e os identificadores de conclusão; questões compartilhadas entre disciplinas não são independentes.
 export const administrationAuditRows: readonly (readonly [string, number, number, Priority, string, string])[] = [
   [
     "17. Gestão por processos em organizações públicas.",
-    12,
-    12,
+    15,
+    15,
     "Média",
-    "P1 Q33–36/Q38–44; P30 Q56",
-    "Estrutura por processos, mapeamento, modelagem, fluxogramas, documentação, KPIs, monitoramento e melhoria. Onze das doze questões vieram de um único caderno; a concentração justifica a prioridade média."
+    "1:33 | 1:34 | 1:35 | 1:36 | 1:38 | 1:39 | 1:40 | 1:41 | 1:42 | 1:43 | 1:44 | 2:49 | 30:54 | 30:56 | 32:55",
+    "Mapeamento, modelagem, BPMN, fluxogramas, KPIs, melhoria e mudança de processos; Estrutura por processos e colaboração interfuncional; Informatização de processos no setor público; Previsibilidade e consistência das decisões com gestão por processos; Mineração de processos aplicada à análise e alinhamento de processos (gabarito A); Gráficos de controle estatístico de processo (CEP); Indicadores (KPIs) e avaliação do valor agregado dos processos; Fluxogramas interfuncionais; Fluxogramas funcional e físico: fluxo de informações e localização espacial; Análise crítica de tempos de processo pela linha do tempo; Cartas de controle: variação de processos; Resistência organizacional e engajamento na gestão de mudanças; BPMN: evento de mensagem e evento de sinal; Kaizen: melhoria contínua; Fluxogramas: representação de processos; Seis Sigma e melhoria contínua de processos."
   ],
   [
     "Ferramentas de planejamento no setor público: planos; programas de governo; processo orçamentário; Plano Plurianual – PPA; Lei de Diretrizes Orçamentárias – LDO; Lei Orçamentária Anual – LOA.",
-    9,
-    9,
+    12,
+    13,
     "Alta",
-    "P11 Q33; P12 Q1; P16 Q53/Q54; P24 Q54; P25 Q60; P26 Q55; P37 Q59; P40 Q41",
-    "PPA, LDO, LOA, esferas orçamentárias, etapas da receita e despesa, restos a pagar e distinção entre plano, programa e projeto."
+    "11:33 | 12:1 | 16:44 | 16:53 | 16:54 | 24:54 | 25:60 | 26:46 | 26:55 | 36:28 | 37:59 | 40:41",
+    "PPA, LDO, LOA, classificação e etapas de receitas e despesas, restos a pagar, plano/programa/projeto; PPA: diretrizes, objetivos e metas; LOA: dívida pública e dotações; Classificação de despesas orçamentárias correntes; Execução orçamentária: estágios da despesa e restos a pagar; Receita orçamentária: etapas; LDO: metas, prioridades e diretrizes fiscais; LOA: três esferas orçamentárias; Classificação da receita orçamentária corrente; LOA: orçamento fiscal; Prazos de tramitação da LDO na Constituição de Goiás; Distinção entre plano, programa e projeto de política pública."
   ],
   [
     "Transparência no setor público: Lei de acesso à informação (Lei nº 12.527, de 18 de novembro de 2011) e Lei da transparência (Lei nº 12.527, de 18 de novembro de 2011).",
     9,
-    35,
+    34,
     "Alta",
-    "P11 Q17; P13 Q28; P1 Q23; P28 Q57/Q58; P36 Q39; P37 Q56/Q57; P6 Q23",
-    "LAI: gratuidade, custos de reprodução, prazos, extravio de informação, classificação e sigilo, procedimentos e recursos, autenticidade e linguagem acessível."
+    "1:23 | 6:23 | 11:17 | 13:28 | 28:57 | 28:58 | 36:39 | 37:56 | 37:57",
+    "LAI: extravio, prazo, sigilo, custos, autenticidade, linguagem clara e direitos de acesso; LAI: extravio de informação; LAI: prazos de classificação e sigilo; Gratuidade da informação e ressarcimento de custos de reprodução; LAI: prazo de atendimento do pedido; LAI: direito de acesso e orientação; Acesso a informações sobre violações de direitos humanos; vedação de restrição; LAI: conceitos e atributos da informação; LAI: dever de garantir acesso."
+  ],
+  [
+    "Controles na administração pública.",
+    8,
+    9,
+    "Alta",
+    "8:32 | 8:37 | 13:22 | 14:38 | 16:41 | 26:44 | 26:56 | 38:29",
+    "Controle interno, externo, judicial, CNJ, TCU, autotutela e prestação de contas; Fiscalização administrativa, financeira e disciplinar pelo CNJ; Autotutela administrativa: anulação e revogação; Termo de ajustamento de gestão e controle interno; Controle judicial da legalidade dos atos discricionários; Controle externo do orçamento do Distrito Federal; Prestação de contas e tomada de contas no suprimento de fundos; Parecer prévio do TCU sobre as contas presidenciais; Finalidades do sistema de controle interno."
+  ],
+  [
+    "Estado, Governo e Administração Pública.",
+    7,
+    7,
+    "Alta",
+    "8:38 | 12:7 | 14:36 | 37:44 | 37:45 | 37:47 | 38:37",
+    "Estado, governo, administração direta e indireta; órgãos e autarquias; Autarquias e administração indireta; Conceito e características da autarquia; Administração Pública em sentido subjetivo; Conceitos de Estado, governo e administração; Administração pública como executora de serviços e atos; Organização da administração pública: atuação por órgãos; Criação legal dos órgãos públicos."
+  ],
+  [
+    "Planejamento estratégico no setor público e indicadores de desempenho.",
+    5,
+    6,
+    "Média",
+    "1:37 | 30:34 | 30:35 | 30:58 | 36:29",
+    "Valores, BSC, SWOT, diretrizes e indicadores; Planejamento estratégico orientado a resultados; Diretrizes estratégicas: valores; Balanced Scorecard: perspectivas e mensuração do desempenho; Matriz SWOT: forças, fraquezas, oportunidades e ameaças; Diretriz estratégica na Estratégia Nacional do Poder Judiciário (Resolução CNJ 325/2020)."
+  ],
+  [
+    "Princípios e fundamentos da administração pública.",
+    5,
+    14,
+    "Alta",
+    "1:28 | 16:29 | 37:36 | 37:46 | 38:23",
+    "Legalidade, impessoalidade, publicidade, eficiência e demais princípios; Legalidade administrativa; Eficiência na prestação de serviços públicos; Impessoalidade e publicidade institucional; Princípio da eficiência; Princípios expressos do artigo 37 da Constituição."
   ],
   [
     "Terceiro setor: organizações sociais e organizações da sociedade civil de interesse público.",
     4,
     4,
     "Alta",
-    "P11 Q35; P37 Q48/Q49/Q52",
-    "Organizações sociais e OSCIP: natureza jurídica, qualificação, contrato de gestão e termo de parceria."
+    "11:35 | 37:48 | 37:49 | 37:52",
+    "OS, OSCIP, qualificação, contrato de gestão, termo de parceria; Qualificação e requisitos estatutários de OS; Organizações sociais: natureza jurídica privada e qualificação; Organizações sociais: contrato de gestão; OSCIP: termo de parceria."
   ],
   [
-    "Planejamento estratégico no setor público e indicadores de desempenho.",
-    4,
-    4,
-    "Média",
-    "P1 Q37; P30 Q34/Q35/Q58",
-    "Planejamento orientado a resultados, valores organizacionais, Balanced Scorecard (BSC), matriz SWOT e indicadores."
+    "Governança: princípios da governança; fundamentos e governança pública.",
+    3,
+    3,
+    "Alta",
+    "11:20 | 11:34 | 37:58",
+    "Governança pública, gestão de riscos, controles internos e execução das decisões; Governança das contratações: gestão de riscos e controles internos; Gestão de riscos na política de governança pública; Governança: condições financeiras e administrativas de execução das decisões."
   ],
   [
     "O processo das políticas públicas.",
     3,
     3,
     "Alta",
-    "P25 Q58; P37 Q51/Q54",
-    "Ciclo de políticas públicas, formulação de alternativas, implementação e modelos top-down e bottom-up."
-  ],
-  [
-    "Estado, Governo e Administração Pública.",
-    3,
-    3,
-    "Alta",
-    "P37 Q44/Q45/Q47",
-    "Conceitos de Estado, governo e administração; sentido objetivo/material e organização administrativa."
+    "25:58 | 37:51 | 37:54",
+    "Ciclo, formulação e implementação; modelos top-down e bottom-up; Dimensão interacional do ciclo de políticas públicas (gabarito D); Ciclo de políticas públicas: formulação; Implementação de políticas públicas: modelos."
   ],
   [
     "Administração pública burocrática.",
     2,
     2,
     "Alta",
-    "P37 Q53/Q60",
-    "Modelo burocrático weberiano, dominação racional-legal, origem, características e controles."
-  ],
-  [
-    "Governança: princípios da governança; fundamentos e governança pública.",
-    2,
-    2,
-    "Alta",
-    "P37 Q58; P11 Q34",
-    "Capacidade financeira e administrativa para executar decisões e gestão de riscos na governança. A questão 58 de 2021 foi reclassificada de governabilidade para governança."
+    "37:53 | 37:60",
+    "Weber, racionalidade legal e características da burocracia; Modelo burocrático: dominação racional-legal; Modelo burocrático: origem e características."
   ],
   [
     "Parcerias público-privadas.",
     2,
     2,
     "Média",
-    "P11 Q32; P25 Q41",
-    "Modalidades de PPP, concessão administrativa e patrocinada."
-  ],
-  [
-    "Paradigmas da Administração Pública e reformas administrativas.",
-    1,
-    1,
-    "Alta",
-    "P37 Q50",
-    "Reforma do Estado, PDRAE, publicização e terceiro setor; estudar também a evolução dos paradigmas."
-  ],
-  [
-    "Nova gestão pública.",
-    1,
-    1,
-    "Alta",
-    "P37 Q55",
-    "Modelo gerencial, PDRAE, gestão por resultados e controle a posteriori."
-  ],
-  [
-    "Princípios e fundamentos da administração pública.",
-    1,
-    1,
-    "Alta",
-    "P37 Q46",
-    "Princípio da eficiência e demais princípios administrativos."
+    "11:32 | 25:41",
+    "Concessões administrativa e patrocinada; Modalidades de PPP: concessão administrativa; Modalidades de PPP."
   ],
   [
     "Accountability.",
     1,
     1,
     "Média",
-    "P25 Q59",
-    "Answerability, enforcement, prestação de contas e responsabilização."
+    "25:59",
+    "Answerability, enforcement e responsabilização; Accountability: answerability e enforcement."
   ],
   [
     "Estado do bem-estar social.",
     1,
     1,
     "Média",
-    "P37 Q43",
-    "Características do Estado de bem-estar social."
+    "37:43",
+    "Proteção social e universalidade; Características do Estado de bem-estar social."
+  ],
+  [
+    "Nova gestão pública.",
+    1,
+    1,
+    "Alta",
+    "37:55",
+    "Gestão por resultados e controle a posteriori; Administração gerencial: controle a posteriori dos resultados."
+  ],
+  [
+    "Paradigmas da Administração Pública e reformas administrativas.",
+    1,
+    1,
+    "Alta",
+    "37:50",
+    "PDRAE, publicização, evolução dos modelos; Reforma do Estado: publicização e terceiro setor."
+  ],
+  [
+    "Burocracia e disfunções burocráticas.",
+    0,
+    0,
+    "Média",
+    "",
+    "Formalismo, rigidez e disfunções do modelo burocrático."
   ],
   [
     "Governabilidade.",
@@ -529,23 +547,7 @@ export const administrationAuditRows: readonly (readonly [string, number, number
     0,
     "Média",
     "",
-    "Condições políticas para governar; distinção em relação à governança."
-  ],
-  [
-    "Burocracia e disfunções burocráticas.",
-    0,
-    0,
-    "Baixa",
-    "",
-    "Disfunções burocráticas, formalismo excessivo e relação com o modelo burocrático."
-  ],
-  [
-    "Controles na administração pública.",
-    0,
-    0,
-    "Baixa",
-    "",
-    "Controle interno, externo e social; estudar em conjunto com os modelos administrativos."
+    "Condições políticas de governar; distinção da governança."
   ],
   [
     "Inovação no setor público.",
@@ -553,25 +555,222 @@ export const administrationAuditRows: readonly (readonly [string, number, number
     0,
     "Baixa",
     "",
-    "Inovação de serviços, processos e gestão pública."
+    "Inovação em serviços e processos no setor público."
   ]
 ];
+
+const administrationReviewMeta = [
+  {
+    "title": "17. Gestão por processos em organizações públicas.",
+    "applications": 1,
+    "books": 4,
+    "target": 0,
+    "rationale": "Frequência concentrada em caderno especializado em negócios de TI; não elevar automaticamente a prioridade.",
+    "focus": "Mapeamento, modelagem, BPMN, fluxogramas, KPIs, melhoria e mudança de processos",
+    "observed": "Estrutura por processos e colaboração interfuncional | Informatização de processos no setor público | Previsibilidade e consistência das decisões com gestão por processos | Mineração de processos aplicada à análise e alinhamento de processos (gabarito A) | Gráficos de controle estatístico de processo (CEP) | Indicadores (KPIs) e avaliação do valor agregado dos processos | Fluxogramas interfuncionais | Fluxogramas funcional e físico: fluxo de informações e localização espacial | Análise crítica de tempos de processo pela linha do tempo | Cartas de controle: variação de processos | Resistência organizacional e engajamento na gestão de mudanças | BPMN: evento de mensagem e evento de sinal | Kaizen: melhoria contínua | Fluxogramas: representação de processos | Seis Sigma e melhoria contínua de processos",
+    "gabaritos": 15
+  },
+  {
+    "title": "Ferramentas de planejamento no setor público: planos; programas de governo; processo orçamentário; Plano Plurianual – PPA; Lei de Diretrizes Orçamentárias – LDO; Lei Orçamentária Anual – LOA.",
+    "applications": 5,
+    "books": 9,
+    "target": 1,
+    "rationale": "Frequência elevada e distribuição entre aplicações; considerar concentração em cargos especializados.",
+    "focus": "PPA, LDO, LOA, classificação e etapas de receitas e despesas, restos a pagar, plano/programa/projeto",
+    "observed": "PPA: diretrizes, objetivos e metas | LOA: dívida pública e dotações | Classificação de despesas orçamentárias correntes | Execução orçamentária: estágios da despesa e restos a pagar | Receita orçamentária: etapas | LDO: metas, prioridades e diretrizes fiscais | LOA: três esferas orçamentárias | Classificação da receita orçamentária corrente | LOA: orçamento fiscal | Prazos de tramitação da LDO na Constituição de Goiás | Distinção entre plano, programa e projeto de política pública",
+    "gabaritos": 12
+  },
+  {
+    "title": "Transparência no setor público: Lei de acesso à informação (Lei nº 12.527, de 18 de novembro de 2011) e Lei da transparência (Lei nº 12.527, de 18 de novembro de 2011).",
+    "applications": 4,
+    "books": 31,
+    "target": 2,
+    "rationale": "Cobrança na prova-alvo e recorrência em vários cadernos/aplicações.",
+    "focus": "LAI: extravio, prazo, sigilo, custos, autenticidade, linguagem clara e direitos de acesso",
+    "observed": "LAI: extravio de informação | LAI: prazos de classificação e sigilo | Gratuidade da informação e ressarcimento de custos de reprodução | LAI: prazo de atendimento do pedido | LAI: direito de acesso e orientação | Acesso a informações sobre violações de direitos humanos; vedação de restrição | LAI: conceitos e atributos da informação | LAI: dever de garantir acesso",
+    "gabaritos": 9
+  },
+  {
+    "title": "Controles na administração pública.",
+    "applications": 3,
+    "books": 6,
+    "target": 0,
+    "rationale": "Recorrência transversal e dispersão; reaproveitamento com Direito Administrativo e Constitucional.",
+    "focus": "Controle interno, externo, judicial, CNJ, TCU, autotutela e prestação de contas",
+    "observed": "Fiscalização administrativa, financeira e disciplinar pelo CNJ | Autotutela administrativa: anulação e revogação | Termo de ajustamento de gestão e controle interno | Controle judicial da legalidade dos atos discricionários | Controle externo do orçamento do Distrito Federal | Prestação de contas e tomada de contas no suprimento de fundos | Parecer prévio do TCU sobre as contas presidenciais | Finalidades do sistema de controle interno",
+    "gabaritos": 8
+  },
+  {
+    "title": "Estado, Governo e Administração Pública.",
+    "applications": 4,
+    "books": 5,
+    "target": 3,
+    "rationale": "Cobrança direta na prova-alvo e dispersão entre diferentes aplicações.",
+    "focus": "Estado, governo, administração direta e indireta; órgãos e autarquias",
+    "observed": "Autarquias e administração indireta | Conceito e características da autarquia | Administração Pública em sentido subjetivo | Conceitos de Estado, governo e administração | Administração pública como executora de serviços e atos | Organização da administração pública: atuação por órgãos | Criação legal dos órgãos públicos",
+    "gabaritos": 7
+  },
+  {
+    "title": "Planejamento estratégico no setor público e indicadores de desempenho.",
+    "applications": 2,
+    "books": 4,
+    "target": 0,
+    "rationale": "Ferramentas recorrentes, mas concentração em provas especializadas; sem questão autônoma no bloco da prova-alvo.",
+    "focus": "Valores, BSC, SWOT, diretrizes e indicadores",
+    "observed": "Planejamento estratégico orientado a resultados | Diretrizes estratégicas: valores | Balanced Scorecard: perspectivas e mensuração do desempenho | Matriz SWOT: forças, fraquezas, oportunidades e ameaças | Diretriz estratégica na Estratégia Nacional do Poder Judiciário (Resolução CNJ 325/2020)",
+    "gabaritos": 5
+  },
+  {
+    "title": "Princípios e fundamentos da administração pública.",
+    "applications": 3,
+    "books": 13,
+    "target": 1,
+    "rationale": "Cobrança na prova-alvo e recorrência transversal em aplicações diferentes.",
+    "focus": "Legalidade, impessoalidade, publicidade, eficiência e demais princípios",
+    "observed": "Legalidade administrativa | Eficiência na prestação de serviços públicos | Impessoalidade e publicidade institucional | Princípio da eficiência | Princípios expressos do artigo 37 da Constituição",
+    "gabaritos": 5
+  },
+  {
+    "title": "Terceiro setor: organizações sociais e organizações da sociedade civil de interesse público.",
+    "applications": 2,
+    "books": 2,
+    "target": 3,
+    "rationale": "Três questões do bloco da prova-alvo e outra de cargo jurídico.",
+    "focus": "OS, OSCIP, qualificação, contrato de gestão, termo de parceria",
+    "observed": "Qualificação e requisitos estatutários de OS | Organizações sociais: natureza jurídica privada e qualificação | Organizações sociais: contrato de gestão | OSCIP: termo de parceria",
+    "gabaritos": 4
+  },
+  {
+    "title": "Governança: princípios da governança; fundamentos e governança pública.",
+    "applications": 2,
+    "books": 2,
+    "target": 1,
+    "rationale": "Cobrança na prova-alvo e questões de gestão de riscos/contratações em outra aplicação.",
+    "focus": "Governança pública, gestão de riscos, controles internos e execução das decisões",
+    "observed": "Governança das contratações: gestão de riscos e controles internos | Gestão de riscos na política de governança pública | Governança: condições financeiras e administrativas de execução das decisões",
+    "gabaritos": 3
+  },
+  {
+    "title": "O processo das políticas públicas.",
+    "applications": 2,
+    "books": 2,
+    "target": 2,
+    "rationale": "Duas questões na prova-alvo, além de outro caderno.",
+    "focus": "Ciclo, formulação e implementação; modelos top-down e bottom-up",
+    "observed": "Dimensão interacional do ciclo de políticas públicas (gabarito D) | Ciclo de políticas públicas: formulação | Implementação de políticas públicas: modelos",
+    "gabaritos": 3
+  },
+  {
+    "title": "Administração pública burocrática.",
+    "applications": 1,
+    "books": 1,
+    "target": 2,
+    "rationale": "Duas questões da prova-alvo; base para compreender os demais modelos.",
+    "focus": "Weber, racionalidade legal e características da burocracia",
+    "observed": "Modelo burocrático: dominação racional-legal | Modelo burocrático: origem e características",
+    "gabaritos": 2
+  },
+  {
+    "title": "Parcerias público-privadas.",
+    "applications": 2,
+    "books": 2,
+    "target": 0,
+    "rationale": "Duas questões concentradas em cargos jurídicos; relevância legal.",
+    "focus": "Concessões administrativa e patrocinada",
+    "observed": "Modalidades de PPP: concessão administrativa | Modalidades de PPP",
+    "gabaritos": 2
+  },
+  {
+    "title": "Accountability.",
+    "applications": 1,
+    "books": 1,
+    "target": 0,
+    "rationale": "Amostra reduzida, mas conceito conexo a governança e controles.",
+    "focus": "Answerability, enforcement e responsabilização",
+    "observed": "Accountability: answerability e enforcement",
+    "gabaritos": 1
+  },
+  {
+    "title": "Estado do bem-estar social.",
+    "applications": 1,
+    "books": 1,
+    "target": 1,
+    "rationale": "Cobrança na prova-alvo, mas dispersão reduzida.",
+    "focus": "Proteção social e universalidade",
+    "observed": "Características do Estado de bem-estar social",
+    "gabaritos": 1
+  },
+  {
+    "title": "Nova gestão pública.",
+    "applications": 1,
+    "books": 1,
+    "target": 1,
+    "rationale": "Cobrança direta na prova-alvo; PDRAE e resultados.",
+    "focus": "Gestão por resultados e controle a posteriori",
+    "observed": "Administração gerencial: controle a posteriori dos resultados",
+    "gabaritos": 1
+  },
+  {
+    "title": "Paradigmas da Administração Pública e reformas administrativas.",
+    "applications": 1,
+    "books": 1,
+    "target": 1,
+    "rationale": "Cobrança direta no TJGO 2021; núcleo da evolução dos modelos.",
+    "focus": "PDRAE, publicização, evolução dos modelos",
+    "observed": "Reforma do Estado: publicização e terceiro setor",
+    "gabaritos": 1
+  },
+  {
+    "title": "Burocracia e disfunções burocráticas.",
+    "applications": 0,
+    "books": 0,
+    "target": 0,
+    "rationale": "Ajuste qualitativo pela relação com o modelo burocrático; sem frequência direta.",
+    "focus": "Formalismo, rigidez e disfunções do modelo burocrático",
+    "observed": "",
+    "gabaritos": 0
+  },
+  {
+    "title": "Governabilidade.",
+    "applications": 0,
+    "books": 0,
+    "target": 0,
+    "rationale": "Sem ocorrência direta; relevância para distinguir governança e governabilidade.",
+    "focus": "Condições políticas de governar; distinção da governança",
+    "observed": "",
+    "gabaritos": 0
+  },
+  {
+    "title": "Inovação no setor público.",
+    "applications": 0,
+    "books": 0,
+    "target": 0,
+    "rationale": "Sem ocorrência direta e evidência histórica reduzida; permanece no edital.",
+    "focus": "Inovação em serviços e processos no setor público",
+    "observed": "",
+    "gabaritos": 0
+  }
+];
+
 export const administrationAudit: DisplaySubject = {
   name: "Noções de Administração Pública",
-  total: 55,
+  total: 79,
   audited: true,
-  compactNote: "40 cadernos · 224 ocorrências brutas · 81 compatíveis · 55 questões distintas compatíveis.",
-  note: "Auditoria de 03/12/2026: 40 cadernos, 224 ocorrências brutas relacionadas à matéria, 157 grupos representativos; 55 diretamente compatíveis (81 ocorrências) e 102 parcialmente compatíveis (143 ocorrências). Percentuais sobre as 55 distintas. Auditoria dirigida dos grupos identificados; não houve nova leitura manual integral das 2.460 questões nem validação independente de todos os gabaritos.",
-  auditSummary: "A prova-alvo TJGO 2021 teve 18 questões (36 pontos). A prioridade de estudo considera também essa prova e a concentração de questões em cadernos especializados, não apenas o percentual bruto. Gestão por processos: 11 de 12 questões distintas vieram de um único caderno, por isso a prioridade é média. Nenhum assunto do edital foi excluído.",
-  themes: administrationAuditRows.map(([title, questions, rawOccurrences, priority, refs, focus]) => ({
-    title, questions, rawOccurrences, priority, percent: 100 * questions / 55,
-    subtopics: [{
-      title: questions ? "Foco de estudo e questões de referência" : "Conteúdo previsto no edital",
-      description: questions
-        ? focus + " Referências representativas: " + refs + "."
-        : focus + " Nenhuma ocorrência principal identificada nesta seleção; isso não exclui a possibilidade de cobrança.",
-    }],
-  })),
+  compactNote: "40 arquivos · 39 cadernos distintos · 116 ocorrências diretas · 79 distintas compatíveis · 204 páginas pertinentes conferidas.",
+  note: "Reauditoria: 2.460 questões na triagem geral; 374 ocorrências selecionadas para revisão; 204 páginas pertinentes abrangidas por 146 imagens representantes inspecionadas em folhas agrupadas e 58 reproduções idênticas verificadas digitalmente. Após excluir a cópia P09, 116 ocorrências diretas (120 nos 40 arquivos), 79 questões distintas diretamente compatíveis, distribuídas em seis aplicações. Gabaritos oficiais consultados para os 79 grupos representantes, com extração textual quando a visualização não estava disponível. Não houve validação independente de cada caderno duplicado. Páginas fora do recorte temático não passaram todas por nova leitura visual integral.",
+  auditSummary: "TJGO 2021: 18 questões (36 pontos), todas conferidas com o gabarito final. Prioridades orientativas consideram incidência, dispersão, concentração em cargos especializados e prova-alvo. Gestão por processos permanece média: 11 de 15 distintas vieram de um caderno de Negócios de TI; retirando-o, a incidência cai de 18,99% (15/79) para 5,97% (4/67), e orçamento assume a liderança. Foram realizados 41 testes de recálculo por exclusão de caderno ou aplicação. Controles passa de baixa para alta. Questões sobre princípios, organização e controle podem ser compartilhadas com Direito Administrativo e Constitucional; os totais das matérias não equivalem a questões globalmente únicas. Representatividade moderada.",
+  themes: administrationAuditRows.map(([title, questions, rawOccurrences, priority, refs]) => {
+    const detail = administrationReviewMeta.find(item => item.title === title)!;
+    return {
+      title, questions, rawOccurrences, priority, percent: 100 * questions / 79,
+      subtopics: [
+        ...(detail.observed ? [{ title: "Subtópicos identificados", description: detail.observed }] : []),
+        { title: "Foco de estudo", description: detail.focus + (questions ? "." : ". Nenhuma ocorrência principal identificada; o conteúdo permanece no edital.") },
+        { title: "Questões de referência", description: questions ? "Presente em " + detail.applications + " de 6 aplicações e " + detail.books + " cadernos. Referências (prova:questão): " + refs + ". Gabaritos representantes consultados: " + detail.gabaritos + "." : "Sem ocorrência direta identificada." },
+        { title: "Critério de prioridade", description: detail.rationale + " Questões do bloco próprio de Administração Pública no TJGO 2021: " + detail.target + "." },
+      ],
+    };
+  }),
 };
 
 // Direito Administrativo: auditoria dirigida com títulos literais do Anexo IV.

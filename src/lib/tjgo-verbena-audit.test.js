@@ -21,3 +21,22 @@ test("Verbena Português: reauditoria, totais e vínculos", () => {
   assert.equal(rows.find(r=>r[0].startsWith("Mecanismos de produção"))[1],5);
   assert.equal(rows.find(r=>r[0].startsWith("Organização do texto:"))[1],4);
 });
+
+const administrationRows = JSON.parse(source.split("export const administrationAuditRows: readonly (readonly [string, number, number, Priority, string, string])[] = ")[1].split(";\n\nconst administrationReviewMeta")[0]);
+test("Verbena Administração Pública: reauditoria e vínculos", () => {
+  assert.equal(administrationRows.length,19);
+  assert.equal(new Set(administrationRows.map(r=>r[0])).size,19);
+  assert.equal(administrationRows.reduce((s,r)=>s+r[1],0),79);
+  assert.equal(administrationRows.reduce((s,r)=>s+r[2],0),116);
+  assert.equal(new Set(administrationRows.flatMap(r=>r[4]?r[4].split(" | "):[])).size,79);
+  for(const [title,count,raw,priority,refs,focus] of administrationRows) {
+    assert.ok(links.includes(JSON.stringify(title)));
+    assert.equal(refs?refs.split(" | ").length:0,count);
+    assert.ok(raw>=count && focus.length>0);
+    assert.ok(["Alta","Média","Baixa"].includes(priority));
+  }
+  assert.deepEqual(["Alta","Média","Baixa"].map(p=>administrationRows.filter(r=>r[3]===p).length),[11,7,1]);
+  assert.equal(administrationRows.filter(r=>r[3]==="Alta").reduce((s,r)=>s+r[1],0),55);
+  assert.deepEqual(administrationRows.find(r=>r[0].startsWith("17. Gestão")).slice(1,4),[15,15,"Média"]);
+  assert.deepEqual(administrationRows.find(r=>r[0]==="Controles na administração pública.").slice(1,4),[8,9,"Alta"]);
+});

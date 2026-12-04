@@ -4,7 +4,7 @@ import { BookOpenCheck, CheckCircle2, ChevronDown } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useTjgoAuditBank } from "@/lib/tjgo-audit-bank";
-import { fgvGoSubjects } from "@/lib/tjgo-fgv-audit";
+import { fgvGoSubjects, findFgvTheme } from "@/lib/tjgo-fgv-audit";
 import { BankExamSelector, useBankExam } from "@/components/bank-exam-provider";
 import { getEditalCatalog } from "@/lib/edital-catalog";
 import { filteredEditalGroups } from "@/lib/edital-view-filter";
@@ -79,11 +79,11 @@ function EditalPage() {
     matter,
     name: subject.name,
     topics: rows.map(([title, , , priority, , focus]) => {
-      const fgvTheme = auditBank === "fgv" ? fgvGoSubjects.find(item => item.matter === matter)?.subject.themes.find(theme => theme.title === title) : undefined;
+      const fgvTheme = auditBank === "fgv" ? findFgvTheme(matter, title) : undefined;
       const selectedPriority = auditBank === "fgv" ? fgvTheme?.priority : priority;
       return {
         key: "tjgo:" + matter + ":" + title,
-        title,
+        title: fgvTheme?.title ?? title,
         priority: selectedPriority ? studyPriority(selectedPriority) : undefined,
         focus: auditBank === "verbena" ? focus : undefined,
         focusList: fgvTheme?.subtopics.find(sub => sub.title === "Subtópicos identificados")?.description.split(" | "),

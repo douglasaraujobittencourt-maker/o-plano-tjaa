@@ -50,3 +50,29 @@ test("FGV Administração Pública: integridade da revisão visual e cobertura d
   assert.equal(administration.filter(r=>r[3]==="Alta").reduce((s,r)=>s+r[1],0),121);
   assert.ok(source.includes("{ matter: 201, subject: fgvAdministrationAudit }"));
 });
+
+const administrativeLaw = JSON.parse(source.split("export const fgvAdministrativeLawRows: readonly AdministrativeLawRow[] = ")[1].split(";\n\nconst administrativeLawTotal")[0]);
+
+test("FGV Direito Administrativo: integridade da revisão visual e cobertura do edital", () => {
+  const canon = verbena.slice(verbena.indexOf("export const administrativeLawAuditRows"), verbena.indexOf("export const administrativeLawAudit:"));
+  assert.equal(administrativeLaw.length, 16);
+  assert.equal(new Set(administrativeLaw.map(r => r[0])).size, 16);
+  assert.equal(administrativeLaw.reduce((s,r)=>s+r[1],0), 116);
+  assert.equal(administrativeLaw.reduce((s,r)=>s+r[2],0), 119);
+  assert.equal(administrativeLaw.reduce((s,r)=>s+r[8],0), 118);
+  assert.equal(administrativeLaw.reduce((s,r)=>s+r[11],0), 41);
+  assert.equal(new Set(administrativeLaw.flatMap(r=>r[6] ? r[6].split(" | ") : [])).size, 116);
+  for (const [title, count, raw, priority, , focus, refs, contests, , studyFocus, rationale] of administrativeLaw) {
+    assert.ok(canon.includes(JSON.stringify(title)));
+    assert.ok(links.includes(JSON.stringify(title)));
+    assert.ok(raw >= count && studyFocus.length > 0 && rationale.length > 0);
+    assert.equal(refs ? refs.split(" | ").length : 0, count);
+    assert.equal(Boolean(focus), count > 0);
+    const pct = 100 * count / 116;
+    const base = pct >= 4 && contests >= 3 ? "Alta" : pct >= 1.5 && contests >= 2 ? "Média" : "Baixa";
+    assert.equal(priority, rationale.startsWith("Ajuste qualitativo:") ? "Média" : base);
+  }
+  assert.deepEqual(["Alta", "Média", "Baixa"].map(p=>administrativeLaw.filter(r=>r[3]===p).length), [7,8,1]);
+  assert.equal(administrativeLaw.filter(r=>r[3]==="Alta").reduce((s,r)=>s+r[1],0),102);
+  assert.ok(source.includes("{ matter: 203, subject: fgvAdministrativeLawAudit }"));
+});

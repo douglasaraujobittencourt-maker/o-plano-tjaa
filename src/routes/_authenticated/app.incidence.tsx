@@ -58,7 +58,7 @@ function SubjectCard({ subject, approximate, number }: { subject: DisplaySubject
         </summary>
         <div className="space-y-4 border-t px-4 pb-4 pt-4 sm:px-5 sm:pb-5">
           <p className="text-xs text-muted-foreground">{subject.compactNote ?? subject.note}</p>
-          {subject.name === "Noções de Administração Pública" && subject === fgvGoSubjects.find(item => item.matter === 201)?.subject && subject.auditSummary && <details className="text-xs text-muted-foreground"><summary className="cursor-pointer font-medium">Notas da auditoria</summary><p className="mt-2">{subject.auditSummary}</p><p className="mt-2">{subject.note}</p></details>}
+          {fgvGoSubjects.some(item => item.subject === subject) && subject.auditSummary && <details className="text-xs text-muted-foreground"><summary className="cursor-pointer font-medium">Notas da auditoria</summary><p className="mt-2">{subject.auditSummary}</p><p className="mt-2">{subject.note}</p></details>}
           <div className="space-y-2">
             {themes.map((theme, index) => {
               accumulated += theme.percent;

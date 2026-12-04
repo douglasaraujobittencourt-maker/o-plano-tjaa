@@ -545,15 +545,265 @@ export const fgvAdministrationAudit: DisplaySubject = {
   })),
 };
 
+// Fonte: fgv_direito_administrativo_mapa.csv e classificação individual revisada.
+// Preserva os 16 agrupamentos do edital oficial de 2021 e os vínculos existentes.
+type AdministrativeLawRow = readonly [title: string, distinct: number, raw: number, priority: Priority, books: number, focus: string, refs: string, contests: number, partial: number, studyFocus: string, rationale: string, overlapPublicAdministration: number];
+export const fgvAdministrativeLawRows: readonly AdministrativeLawRow[] = [
+  [
+    "Lei nº 14.133, de 01 de abril de 2021.",
+    21,
+    22,
+    "Alta",
+    19,
+    "Inexigibilidade para serviço técnico de treinamento | Transição legislativa e extinção da modalidade convite | Diálogo competitivo | Regime de transição da Lei 14.133 | Procedimento de manifestação de interesse na Lei 14.133 | Apuração conjunta de infrações na Lei de Licitações e Anticorrupção | Modalidade de licitação na Lei 14.133 | Critério de desempate na Lei 14.133 | Âmbito de aplicação da Lei 14.133 | Regras do edital de licitação e padronização | Procedimentos eletrônicos e presenciais de licitação | Dispensa para contratação de especialista para comissão de avaliação de critérios de técnica | Hipótese de inexigibilidade de licitação | Critérios de desempate na Lei 14.133 | Dispensa de licitação em serviços de engenharia | Agente de contratação e pregoeiro | Contratação direta e publicidade sob Lei 14.133 | Impedimentos e participação em consórcio na licitação | Modalidades pregão e concurso na Lei 14.133 | Contratação direta: distinção entre dispensa e inexigibilidade",
+    "P01 Q35 | P02 Q48 | P02 Q49 | P03 Q35 | P04 Q41 | P06 Q46 | P07 Q42 | P08 Q31 | P09 Q41 | P10 Q40 | P11 Q76 | P13 Q60 | P14 Q59 | P15 Q43 | P16 Q34 | P18 Q34 | P18 Q38 | P20 Q33 | P21 Q80 | P22 Q46 | P22 Q56",
+    12,
+    0,
+    "Lei 14.133/2021: princípios, fases, modalidades, contratação direta, hipóteses de dispensa e inexigibilidade, critérios de julgamento/desempate, edital, agentes de contratação e sanções; estudar redação vigente no novo edital.",
+    "Incidência >=4% e presença em >=3 concursos-ano.",
+    0
+  ],
+  [
+    "Agentes públicos: agentes políticos e servidores públicos.",
+    20,
+    22,
+    "Alta",
+    15,
+    "Reintegração e recondução de servidor estável | Reversão de servidor | Vedação de incorporação de vantagem de função de confiança | Reintegração do servidor | Investidura e posse de servidor | Reversão de servidor aposentado | Aproveitamento de servidor em disponibilidade | Recondução de servidor estável | Teto remuneratório de servidores estaduais | Espécies de agente público e estabilidade | Estabilidade e regime constitucional de servidor efetivo | Exercício de mandato eletivo de vereador por servidor efetivo e compatibilidade de horários | Acesso a cargos, funções de confiança, cargos em comissão e associação sindical | Disponibilidade de servidor estável após extinção do cargo | Recondução prevista no regime federal | Reversão segundo Lei 8.112 | Vitaliciedade de agentes políticos; distinção de estabilidade | Recondução de servidor após reintegração do ocupante anterior | Regime constitucional de agentes públicos e vedação de equiparação remuneratória | Cargo efetivo e cargo vitalício",
+    "P01 Q38 | P02 Q12 | P02 Q15 | P03 Q33 | P04 Q14 | P04 Q15 | P06 Q29 | P08 Q12 | P10 Q36 | P10 Q39 | P11 Q73 | P16 Q33 | P16 Q39 | P19 Q32 | P20 Q21 | P20 Q34 | P21 Q31 | P21 Q35 | P22 Q47 | P22 Q53",
+    11,
+    63,
+    "Espécies de agentes públicos, cargos e empregos, provimento e vacância, estabilidade/vitaliciedade, reintegração, recondução, reversão, direitos e deveres gerais; regras locais não extrapoladas.",
+    "Incidência >=4% e presença em >=3 concursos-ano.",
+    0
+  ],
+  [
+    "Da Administração Pública: direta e indireta.",
+    17,
+    17,
+    "Alta",
+    12,
+    "Entidades administrativas e desconcentração | Natureza e controle de fundações públicas | Órgãos administrativos e autarquias | Autorização legal para instituição de empresa pública | Administração direta e indireta; descentralização | Autarquia e personalidade de direito público | Características dos órgãos públicos | Sociedade de economia mista | Criação de entidades da administração indireta | Empresa sob controle acionário do Estado | Desconcentração administrativa | Criação de subsidiária de sociedade de economia mista | Classificação dos órgãos públicos: órgãos independentes | Descentralização e ausência de hierarquia nas entidades da administração indireta | Criação e extinção de órgãos públicos colegiados | Classificação de órgãos públicos quanto à posição estatal",
+    "P02 Q11 | P02 Q36 | P04 Q34 | P05 Q33 | P05 Q37 | P06 Q41 | P10 Q41 | P10 Q46 | P13 Q55 | P15 Q32 | P16 Q35 | P18 Q31 | P19 Q33 | P21 Q30 | P22 Q45 | P22 Q51 | P22 Q57",
+    11,
+    1,
+    "Administração direta e indireta, órgãos e entidades, desconcentração e descentralização, autarquias, fundações, empresas públicas e sociedades de economia mista.",
+    "Incidência >=4% e presença em >=3 concursos-ano.",
+    14
+  ],
+  [
+    "Controle da Administração Pública.",
+    15,
+    15,
+    "Alta",
+    11,
+    "Controle finalístico sobre entidade descentralizada | Limites do controle judicial do mérito | Controle de admissões pelo Tribunal de Contas | Controle externo e competência do Tribunal de Contas | Controle administrativo do Judiciário: revisão de PAD pelo CNJ | Controle interno da Administração Pública | Finalidades do controle interno constitucional | Controle administrativo do Judiciário: competência revisional disciplinar do CNJ | Portal da Transparência como instrumento de controle social | Controle social e fiscalização pela sociedade civil: accountability societal | Controle legislativo de ato regulamentar | Controle administrativo do Judiciário: revisão de arquivamento de PAD pelo CNJ | Controle externo de licitação pelo Tribunal de Contas | Controle interno e comunicação de irregularidade ao TCU | Controle judicial da discricionariedade, teoria dos motivos determinantes e desvio de finalidade",
+    "P02 Q42 | P04 Q37 | P04 Q38 | P09 Q33 | P10 Q38 | P10 Q45 | P11 Q56 | P16 Q48 | P17 Q79 | P17 Q80 | P18 Q42 | P18 Q45 | P19 Q38 | P20 Q27 | P21 Q29",
+    8,
+    4,
+    "Controle administrativo, interno, externo, judicial e legislativo; Tribunais de Contas, tutela/supervisão e limites do controle do mérito.",
+    "Incidência >=4% e presença em >=3 concursos-ano.",
+    12
+  ],
+  [
+    "Contratos administrativos: formalização e espécies.",
+    13,
+    13,
+    "Alta",
+    10,
+    "Características e cláusulas dos contratos | Responsabilidade trabalhista em contrato administrativo | Suspensão de contrato e direitos do contratado | Contrato para ampliação de autonomia gerencial, orçamentária e financeira de órgão público | Fato do príncipe e equilíbrio econômico-financeiro | Modalidades de parceria público-privada e elementos comuns | Cláusulas dos contratos de parceria público-privada | Meios alternativos de resolução de litígios em contratos administrativos | Meios alternativos de resolução de controvérsias contratuais | Convocação de licitantes remanescentes e celebração do contrato | Fiscalização e acompanhamento contratual | Ordem cronológica de pagamentos contratuais | Nulidade de contrato administrativo e análise de interesse público segundo Lei 14.133",
+    "P02 Q44 | P02 Q45 | P02 Q46 | P06 Q39 | P07 Q41 | P08 Q57 | P09 Q40 | P09 Q46 | P13 Q68 | P14 Q60 | P15 Q44 | P16 Q40 | P22 Q49",
+    8,
+    4,
+    "Formalização, espécies, cláusulas exorbitantes, alteração/extinção, equilíbrio econômico-financeiro, execução, fiscalização, nulidade e resolução de controvérsias.",
+    "Incidência >=4% e presença em >=3 concursos-ano.",
+    2
+  ],
+  [
+    "Princípios de Direito Administrativo.",
+    11,
+    11,
+    "Alta",
+    8,
+    "Impessoalidade e vedação de promoção pessoal | Princípios implícitos e consensualidade administrativa | Publicidade como requisito de eficácia do ato | Impessoalidade na publicidade institucional | Princípios expressos no art. 37 da CF | Eficiência na prestação de serviços públicos | Publicidade institucional e vedação à promoção pessoal | Publicidade institucional e impessoalidade | Princípio da eficiência na gestão de recursos | Princípios expressos e implícitos: consensualidade, juridicidade e segurança jurídica | Princípio da economicidade",
+    "P06 Q42 | P10 Q43 | P15 Q31 | P16 Q19 | P16 Q36 | P17 Q57 | P18 Q41 | P21 Q27 | P21 Q56 | P22 Q44 | P22 Q54",
+    7,
+    1,
+    "Princípios expressos e implícitos: legalidade, impessoalidade, moralidade, publicidade, eficiência, supremacia/indisponibilidade do interesse público, economicidade, segurança jurídica.",
+    "Incidência >=4% e presença em >=3 concursos-ano.",
+    11
+  ],
+  [
+    "Atos Administrativos: elementos e atributos.",
+    5,
+    5,
+    "Alta",
+    4,
+    "Imperatividade dos atos administrativos | Autoexecutoriedade dos atos administrativos | Autoexecutoriedade de ato administrativo em situação de urgência | Elementos discricionários do ato administrativo: motivo e objeto | Imperatividade e autoexecutoriedade na aplicação de multa",
+    "P02 Q43 | P05 Q36 | P18 Q32 | P22 Q43 | P22 Q48",
+    4,
+    0,
+    "Elementos (competência, finalidade, forma, motivo e objeto) e atributos (presunção, imperatividade, autoexecutoriedade, tipicidade).",
+    "Incidência >=4% e presença em >=3 concursos-ano.",
+    0
+  ],
+  [
+    "Anulação, revogação e convalidação dos atos administrativos Competência.",
+    4,
+    4,
+    "Média",
+    4,
+    "Extinção de ato administrativo | Anulação e revogação pelo Poder Judiciário | Motivação da invalidação de atos administrativos pela LINDB | Decadência do poder de autotutela, anulação de ato favorável e má-fé",
+    "P04 Q36 | P05 Q40 | P07 Q40 | P21 Q78",
+    4,
+    0,
+    "Anulação, revogação, convalidação e competência, limites da autotutela e vícios sanáveis/insanáveis.",
+    "Incidência >=1,5% e presença em >=2 concursos-ano.",
+    1
+  ],
+  [
+    "Classificações e espécies dos atos administrativos.",
+    3,
+    3,
+    "Média",
+    2,
+    "Espécies de atos administrativos | Espécies de atos normativos: decretos autônomo e executivo | Regimento interno como ato normativo",
+    "P16 Q37 | P22 Q50 | P22 Q55",
+    2,
+    0,
+    "Classificações dos atos administrativos, espécies normativas, ordinatórias, negociais, enunciativas e punitivas; atos vinculados/discricionários.",
+    "Incidência >=1,5% e presença em >=2 concursos-ano.",
+    0
+  ],
+  [
+    "Processos administrativos.",
+    3,
+    3,
+    "Média",
+    3,
+    "Motivação por remissão em processo administrativo | Decisão coordenada no processo administrativo | Forma, prazo e horário dos atos do processo administrativo",
+    "P01 Q31 | P03 Q34 | P13 Q65",
+    3,
+    15,
+    "Processo administrativo, motivação, contraditório, ampla defesa, formalidades, prazos, decisão e revisão; distinguir regras gerais e estatutos locais.",
+    "Incidência >=1,5% e presença em >=2 concursos-ano.",
+    0
+  ],
+  [
+    "Licitação.",
+    1,
+    1,
+    "Média",
+    1,
+    "Modalidade licitatória de alienação de bem imóvel: leilão",
+    "P21 Q79",
+    1,
+    0,
+    "Licitação: finalidade, princípios, modalidades, procedimento e distinção entre dispensa e inexigibilidade em nível geral.",
+    "Ajuste qualitativo: fundamento, relevância para o conteúdo oficial ou conexão com tema frequente; não representa alta frequência observada.",
+    0
+  ],
+  [
+    "Organizações sociais.",
+    1,
+    1,
+    "Média",
+    1,
+    "Requisitos estatutários de qualificação de organização social",
+    "P11 Q79",
+    1,
+    2,
+    "Organizações sociais: qualificação, requisitos, natureza jurídica e contrato de gestão; diferenciar OSC e OSCIP.",
+    "Ajuste qualitativo: fundamento, relevância para o conteúdo oficial ou conexão com tema frequente; não representa alta frequência observada.",
+    1
+  ],
+  [
+    "Prescrição administrativa.",
+    1,
+    1,
+    "Média",
+    1,
+    "Prescrição administrativa disciplinar: prazo associado à penalidade",
+    "P03 Q11",
+    1,
+    2,
+    "Prescrição administrativa: prazos e efeitos no âmbito administrativo; não confundir com prescrição de ação judicial de improbidade.",
+    "Ajuste qualitativo: fundamento, relevância para o conteúdo oficial ou conexão com tema frequente; não representa alta frequência observada.",
+    0
+  ],
+  [
+    "Recursos administrativos: critérios e prazos.",
+    1,
+    1,
+    "Média",
+    1,
+    "Recurso contra anulação de licitação: cabimento e prazo na Lei 14.133",
+    "P16 Q31",
+    1,
+    3,
+    "Cabimento, legitimidade, critérios e prazos de recursos administrativos, inclusive recurso licitatório quando objeto central.",
+    "Ajuste qualitativo: fundamento, relevância para o conteúdo oficial ou conexão com tema frequente; não representa alta frequência observada.",
+    0
+  ],
+  [
+    "Lei n. 8.666/93.",
+    0,
+    0,
+    "Baixa",
+    0,
+    "",
+    "",
+    0,
+    0,
+    "Lei 8.666/93 conforme o edital histórico de 2021; não presumir repetição no novo edital. Separar questões da lei antiga e transição da Lei 14.133.",
+    "Incidência direta baixa ou concentrada; conteúdo permanece no edital.",
+    0
+  ],
+  [
+    "Regime Jurídico-Administrativo.",
+    0,
+    0,
+    "Média",
+    0,
+    "",
+    "",
+    0,
+    23,
+    "Regime jurídico-administrativo: prerrogativas e sujeições, supremacia e indisponibilidade; poderes e responsabilidade civil como afinidades, não contabilizados automaticamente como incidência direta.",
+    "Ajuste qualitativo: fundamento, relevância para o conteúdo oficial ou conexão com tema frequente; não representa alta frequência observada.",
+    0
+  ]
+];
+
+const administrativeLawTotal = fgvAdministrativeLawRows.reduce((sum, row) => sum + row[1], 0);
+export const fgvAdministrativeLawAudit: DisplaySubject = {
+  name: "Noções de Direito Administrativo",
+  total: administrativeLawTotal,
+  audited: true,
+  compactNote: "22 cadernos · 251 ocorrências relacionadas · 119 diretamente compatíveis · 116 distintas compatíveis.",
+  note: "22 cadernos; 1.560 questões na triagem geral; 118 páginas selecionadas inspecionadas visualmente (110 de início e 8 de continuação/transição). 251 ocorrências relacionadas, 17 repetidas, 234 distintas: 116 diretamente compatíveis e 118 parciais. 119 ocorrências diretas e 132 parciais. Gabaritos oficiais não validados independentemente; páginas fora da triagem não foram todas reinspecionadas visualmente.",
+  auditSummary: "Lei 14.133/2021 e contratos administrativos: 34 questões distintas. Há 41 questões distintas diretamente compatíveis também com Administração Pública; não são questões adicionais na base global. A incidência direta exclui conteúdos apenas afins, como improbidade, poderes administrativos e responsabilidade civil, quando não correspondem a assunto expresso do edital. Prioridades orientativas consideram frequência, dispersão e relevância qualitativa.",
+  themes: fgvAdministrativeLawRows.map(([title, questions, rawOccurrences, priority, books, focus, refs, contests, partial, studyFocus, rationale, overlap]) => ({
+    title, questions, rawOccurrences, priority, percent: 100 * questions / administrativeLawTotal,
+    subtopics: [
+      ...(focus ? [{ title: "Subtópicos identificados", description: focus }] : []),
+      { title: "Foco de estudo", description: studyFocus },
+      { title: "Questões de referência", description: questions > 0 ? "Presente em " + contests + " de 13 concursos-ano; " + books + " cadernos com ocorrência direta. " + refs : "Nenhuma questão diretamente compatível identificada. O conteúdo permanece no edital histórico." },
+      { title: "Critério de prioridade", description: rationale + " Questões distintas parcialmente compatíveis (fora do percentual): " + partial + ". Questões distintas também compatíveis com Administração Pública: " + overlap + "." },
+    ],
+  })),
+};
+
 // Adicionar novas matérias somente depois de auditadas, sem estimativas.
 export const fgvGoSubjects: readonly { matter: number; subject: DisplaySubject }[] = [
   { matter: 202, subject: fgvPortugueseAudit },
   { matter: 201, subject: fgvAdministrationAudit },
+  { matter: 203, subject: fgvAdministrativeLawAudit },
 ];
 export const fgvGoMap: IncidenceMap = {
   exams: 22,
   approximate: false,
-  source: "FGV · 22 cadernos. Português e Administração Pública revisados. Incidência por questões distintas; prioridades orientativas. Gabaritos: validação parcial em Português, não realizada em Administração Pública. Demais matérias aguardam auditoria.",
+  source: "FGV · 22 cadernos. Português, Administração Pública e Direito Administrativo revisados. Incidência por questões distintas; prioridades orientativas. Gabaritos: validação parcial em Português, não realizada nas outras duas matérias. Demais matérias aguardam auditoria.",
   subjects: fgvGoSubjects.map(({ subject }) => subject),
 };
 

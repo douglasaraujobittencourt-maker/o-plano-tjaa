@@ -108,13 +108,9 @@ export function MotivationalPopup() {
             {current?.emoji}
           </div>
           <div className="min-w-0 flex-1 text-xs sm:text-sm font-medium leading-relaxed text-foreground">
-            <div className="space-y-1 lg:hidden">
+            <div className="space-y-1">
               {(current?.shortTitle ?? current?.title) && <p className="font-bold">{current?.shortTitle ?? current?.title}</p>}
               <p>{current?.shortText ?? current?.text}</p>
-            </div>
-            <div className="hidden space-y-1 lg:block">
-              {current?.title && <p className="font-bold">{current.title}</p>}
-              <p>{current?.text}</p>
             </div>
           </div>
         </div>

@@ -1671,14 +1671,14 @@ export const complementaryLawAudit: DisplaySubject = {
   }),
 };
 
-// História e Geografia de Goiás: títulos oficiais e revisão dirigida da base de 40 cadernos.
+// História e Geografia de Goiás: reauditoria de 04/12/2026; títulos e vínculos preservados.
 export const goiasHistoryAuditRows: readonly (readonly [string, number, number, Priority, string, string])[] = [
   [
     "Aspectos históricos e urbanísticos de Goiás e de Goiânia.",
     3,
     4,
     "Alta",
-    "P13/P14 Q19; P16 Q17/Q20",
+    "13:19 | 16:17 | 16:20",
     "Acidente radiológico com césio-137 em 1987 e consequências institucionais; arquitetura Art Déco; transferência de capitais e discurso de modernidade. São três questões distintas em três cadernos, duas delas em P16."
   ],
   [
@@ -1686,7 +1686,7 @@ export const goiasHistoryAuditRows: readonly (readonly [string, number, number, 
     2,
     3,
     "Alta",
-    "P16 Q16; P36/P37 Q16",
+    "16:16 | 36:16",
     "Bandeirantismo, identidade regional, violência da conquista, escravidão e abolicionismo. A questão sobre patrimônio Kalunga também se relaciona à história social, mas foi contabilizada em Cultura Goiana."
   ],
   [
@@ -1694,7 +1694,7 @@ export const goiasHistoryAuditRows: readonly (readonly [string, number, number, 
     2,
     4,
     "Alta",
-    "P36/P37 Q17/Q18",
+    "36:17 | 36:18",
     "Organização político-administrativa e judiciária provincial em 1835; campanha eleitoral de 1954 e relação entre população e política oficial. Estudar também independência, coronelismo, oligarquias e Revolução de 1930."
   ],
   [
@@ -1702,7 +1702,7 @@ export const goiasHistoryAuditRows: readonly (readonly [string, number, number, 
     1,
     2,
     "Alta",
-    "P36/P37 Q19",
+    "36:19",
     "Expansão sucroenergética e condições edafoclimáticas favoráveis; relações entre agropecuária e modernização econômica. Também envolve aspectos físicos, sem dupla contagem."
   ],
   [
@@ -1710,7 +1710,7 @@ export const goiasHistoryAuditRows: readonly (readonly [string, number, number, 
     1,
     2,
     "Alta",
-    "P36/P37 Q20",
+    "36:20",
     "Patrimônio Kalunga, turismo, etnodesenvolvimento e fortalecimento comunitário. Completar com folclore, culinária e festas."
   ],
   [
@@ -1746,19 +1746,21 @@ export const goiasHistoryAuditRows: readonly (readonly [string, number, number, 
     "Regionalização, diferenças econômicas e sociais e desigualdades territoriais de Goiás."
   ]
 ];
+
 export const goiasHistoryAudit: DisplaySubject = {
   name: "História e Geografia de Goiás",
   total: 9,
   audited: true,
-  compactNote: "40 cadernos (5 compatíveis) · 15 ocorrências brutas · 9 questões distintas compatíveis. Amostra pequena.",
-  note: "Auditoria de 03/12/2026: 40 cadernos considerados, 5 com questões diretamente compatíveis (P13, P14, P16, P36 e P37); 15 ocorrências brutas, 9 questões distintas e 6 ocorrências repetidas. Percentuais sobre as 9 distintas. Triagem temática dos 1.500 grupos da base consolidada e conferência textual das questões selecionadas nos cinco cadernos originais. Não houve nova leitura manual integral das 2.460 questões nem validação independente dos gabaritos.",
-  auditSummary: "TJGO 2021: 5 questões, 5 pontos (P37 Q16–20): história social 1, história política 2, história econômica 1, cultura 1. As cinco questões da prova-alvo foram repetidas em P36; P13/P14 também compartilham uma questão. Cinco temas tiveram ocorrência principal; os outros quatro continuam no edital. A amostra é pequena, com três blocos distintos de questões, portanto o ranking não é previsão estatística. A prioridade média de aspectos físicos e atualidades é qualitativa, e ausência de ocorrência principal não significa ausência de cobrança futura.",
+  compactNote: "40 arquivos · 39 cadernos distintos (5 compatíveis) · 15 ocorrências · 9 questões distintas · 0 anuladas. Amostra pequena; representatividade limitada.",
+  note: "Reauditoria de 04/12/2026: triagem textual da base de 2.460 questões e 678 páginas, revisão das páginas pertinentes à disciplina, classificação dos nove assuntos do edital e conferência de 15/15 ocorrências com seus gabaritos. Seis ocorrências repetidas removidas do denominador; nove questões distintas, nenhuma anulada. Percentuais sobre as nove distintas. Classificação e conferência de gabaritos completas no recorte; não equivalem à leitura visual integral de todas as páginas.",
+  auditSummary: "TJGO 2021: 5 questões, 5 pontos (P37 Q16–20): história social 1, política 2, econômica 1 e cultura 1. Na base consolidada: história e urbanismo 3 (33,33%), história social 2 (22,22%), política 2 (22,22%), econômica 1 (11,11%) e cultura 1 (11,11%). Quatro temas sem ocorrência principal permanecem no edital. 45 testes de estabilidade: urbanismo liderou 38 dos 39 testes de retirada de caderno, mas a liderança mudou sob retirada de aplicações. Representatividade limitada, utilidade boa com ressalvas; prioridades qualitativas e orientativas, sem justificar concentração excessiva ou previsão estatística. Ausência de ocorrência não significa ausência de cobrança futura.",
   themes: goiasHistoryAuditRows.map(([title, questions, rawOccurrences, priority, refs, focus]) => ({
     title, questions, rawOccurrences, priority, percent: 100 * questions / 9,
-    subtopics: [{
-      title: questions ? "Foco de estudo e questões de referência" : "Conteúdo previsto no edital",
-      description: refs ? focus + " Referências representativas: " + refs + "." : focus + " Nenhuma ocorrência principal identificada nesta seleção.",
-    }],
+    subtopics: [
+      { title: "Foco de estudo", description: focus },
+      { title: "Questões de referência", description: refs ? "Referências representantes (prova:questão): " + refs + ". Gabaritos conferidos: " + rawOccurrences + "/" + rawOccurrences + " ocorrências; nenhuma anulada." : "Nenhuma ocorrência principal identificada no recorte; conteúdo previsto no edital." },
+      { title: "Critério de prioridade", description: "Prioridade orientativa, não previsão estatística. Amostra de nove questões distintas; manter cobertura do edital." },
+    ],
   })),
 };
 

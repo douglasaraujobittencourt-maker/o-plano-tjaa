@@ -35,18 +35,18 @@ export function ProgressCarousel({ children }: { children: [ReactNode, ReactNode
         const table = target instanceof Element ? target.closest("[data-progress-table]") : null;
         return !table || table.scrollWidth <= table.clientWidth;
       } }}
-      className="min-w-0 max-sm:card-elevated max-sm:p-5 max-sm:pb-16 sm:px-11"
+      className="min-w-0 max-sm:card-elevated max-sm:p-5 sm:px-11"
       aria-label="Progresso de estudos"
     >
-      <CarouselContent className="items-stretch touch-pan-y max-sm:[&>div>section]:py-0 max-sm:[&>div>section_h2>svg]:size-5">
+      <CarouselContent className="items-stretch touch-pan-y max-sm:[&>div>section]:py-0 max-sm:[&>div>section>div:first-child]:pr-20 max-sm:[&>div>section_h2>svg]:size-5">
         {children.map((child, index) => (
           <CarouselItem key={index} aria-label={index === 0 ? "Progresso de Leitura de PDFs" : "Progresso de Videoaulas"} aria-hidden={selected !== index} inert={selected !== index}>
             {child}
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious className="left-0 top-8 translate-y-0 max-sm:top-auto max-sm:bottom-4 max-sm:left-auto max-sm:right-16" aria-label="Mostrar progresso de PDFs" title="Progresso de PDFs" />
-      <CarouselNext className="right-0 top-8 translate-y-0 max-sm:top-auto max-sm:bottom-4 max-sm:right-5" aria-label="Mostrar progresso de Videoaulas" title="Progresso de Videoaulas" />
+      <CarouselPrevious className="left-0 top-8 translate-y-0 max-sm:top-5 max-sm:left-auto max-sm:right-16" aria-label="Mostrar progresso de PDFs" title="Progresso de PDFs" />
+      <CarouselNext className="right-0 top-8 translate-y-0 max-sm:top-5 max-sm:right-5" aria-label="Mostrar progresso de Videoaulas" title="Progresso de Videoaulas" />
       <span className="sr-only" aria-live="polite">{selected === 0 ? "Progresso de Leitura de PDFs, 1 de 2" : "Progresso de Videoaulas, 2 de 2"}</span>
     </Carousel>
   );

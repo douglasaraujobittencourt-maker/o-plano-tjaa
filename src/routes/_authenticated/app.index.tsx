@@ -87,7 +87,6 @@ function Dashboard() {
   const dow = now.getDay();
   const daysSinceMonday = (dow + 6) % 7;
   const weekStart = addDaysStr(-daysSinceMonday);
-  const monthStart = localDateStr(new Date(now.getFullYear(), now.getMonth(), 1));
 
   const qc = useQueryClient();
 
@@ -97,7 +96,6 @@ function Dashboard() {
       qc.invalidateQueries({ queryKey: ["edital-catalog"] }),
       qc.invalidateQueries({ queryKey: ["all-sessions"] }),
       qc.invalidateQueries({ queryKey: ["week"] }),
-      qc.invalidateQueries({ queryKey: ["month"] }),
       qc.invalidateQueries({ queryKey: ["sessions"] }),
       qc.invalidateQueries({ queryKey: ["profile"] }),
       qc.invalidateQueries({ queryKey: ["reviews-due"] }),
@@ -124,7 +122,6 @@ function Dashboard() {
   const { data: subjects = [] } = useQuery({ queryKey: ["subjects"], queryFn: getSubjects, refetchInterval: 5000 });
   const { data: dueReviews = [] } = useQuery({ queryKey: ["reviews-due", today], queryFn: () => getDueReviews(today) });
   const { data: weekSessions = [] } = useQuery({ queryKey: ["week", weekStart, today], queryFn: () => getSessionsBetween(weekStart, today) });
-  const { data: monthSessions = [] } = useQuery({ queryKey: ["month", monthStart, today], queryFn: () => getSessionsBetween(monthStart, today) });
   const { data: allSessions = [] } = useQuery({ queryKey: ["all-sessions"], queryFn: getAllSessions });
 
   const doneReview = useMutation({
@@ -167,7 +164,6 @@ function Dashboard() {
 
   const weekMinutes = sumStudyMinutes(weekSessions);
   const weekHours = +(weekMinutes / 60).toFixed(1);
-  const monthHours = +(sumStudyMinutes(monthSessions) / 60).toFixed(1);
 
   const goalH = profile?.weekly_goal_hours ?? 28;
   const daysLeft = daysUntil(profile?.exam_date);
@@ -483,16 +479,6 @@ function Dashboard() {
           <div className="mt-3">
             <div className="text-3xl font-extrabold tracking-tight text-secondary dark:text-foreground">{weekHours}h</div>
             <Progress value={Math.min(100, (weekHours / goalH) * 100)} className="h-2 mt-2" />
-          </div>
-        </Card>
-
-        <Card className="p-5 card-elevated border-l-4 border-l-secondary flex flex-col justify-between">
-          <span className="text-xs font-semibold text-muted-foreground flex items-center gap-1.5">
-            <Clock className="w-4 h-4 shrink-0 text-secondary dark:text-primary" /> Horas Estudadas no Mês
-          </span>
-          <div className="mt-3">
-            <div className="text-3xl font-extrabold text-secondary dark:text-foreground">{monthHours}h</div>
-            <p className="text-[11px] text-muted-foreground mt-1">Mês atual</p>
           </div>
         </Card>
 

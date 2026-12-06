@@ -48,7 +48,6 @@ export function EditableCycleCard({subjects}:{subjects:Subject[]}){
   <p className="text-xs text-muted-foreground">Sessões flexíveis, sem dia fixo. Retome de onde parou. Revisões e questões dentro de cada bloco.</p>
   {query.isPending?<p className="text-sm text-muted-foreground">Carregando ciclo…</p>:query.isError?<p role="alert" className="text-sm text-destructive">Não foi possível carregar a programação. <Button size="sm" variant="link" onClick={()=>void query.refetch()}>Tentar novamente</Button></p>:<>
    {sessions.map((session,i)=><div key={i} className="flex flex-wrap items-center gap-2 text-sm border-b pb-2"><strong>Sessão {i+1}</strong>{session.map((block,j)=><span key={j} className="inline-flex items-center gap-1.5">{names.get(block.subjectId)&&<ProgressTribunalDots subject={names.get(block.subjectId)!} bank="bnb"/>}{names.get(block.subjectId)?.name??"Matéria"} · {block.minutes} min</span>)}<span className="ml-auto text-xs text-muted-foreground">{session.reduce((n,b)=>n+b.minutes,0)} min</span></div>)}
-   <p className="text-sm">{summary(totals)}</p>
    <p className="text-xs text-muted-foreground">Total planejado: {formatCycleHours(weeklyTotal)}. Ao concluir uma matéria objetiva, a próxima da fila assume sua posição e carga.</p>
    <section aria-label="Horas semanais planejadas por matéria" className="mt-2 w-full max-w-xl rounded-lg border border-white/10 bg-[#0B1320] p-2.5 text-sm text-[#e8e8e8]">
     <div className="space-y-1.5">

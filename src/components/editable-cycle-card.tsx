@@ -50,7 +50,7 @@ export function EditableCycleCard({subjects}:{subjects:Subject[]}){
    {sessions.map((session,i)=><div key={i} className="flex flex-wrap items-center gap-2 text-sm border-b pb-2"><strong>Sessão {i+1}</strong>{session.map((block,j)=><span key={j} className="inline-flex items-center gap-1.5">{names.get(block.subjectId)&&<ProgressTribunalDots subject={names.get(block.subjectId)!} bank="bnb"/>}{names.get(block.subjectId)?.name??"Matéria"} · {block.minutes} min</span>)}<span className="ml-auto text-xs text-muted-foreground">{session.reduce((n,b)=>n+b.minutes,0)} min</span></div>)}
    <p className="text-sm">{summary(totals)}</p>
    <p className="text-xs text-muted-foreground">Total planejado: {formatCycleHours(weeklyTotal)}. Ao concluir uma matéria objetiva, a próxima da fila assume sua posição e carga.</p>
-   <section aria-label="Horas semanais planejadas por matéria" style={{fontSize:"inherit"}} className="mt-2 w-full max-w-xl rounded-lg border border-white/10 bg-[#0B1320] p-2.5 text-[#e8e8e8]">
+   <section aria-label="Horas semanais planejadas por matéria" className="mt-2 w-full max-w-xl rounded-lg border border-white/10 bg-[#0B1320] p-2.5 text-sm text-[#e8e8e8]">
     <div className="space-y-1.5">
      {weeklyRows.length===0&&<p className="opacity-80">Nenhum bloco programado.</p>}
      {weeklyRows.map(([id,minutes])=><div key={id} className="space-y-0.5">

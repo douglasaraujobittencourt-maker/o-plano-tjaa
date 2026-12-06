@@ -9,13 +9,13 @@ import { Repeat, Layers, CheckCircle2, ArrowRightCircle, Plus, Minus, PenTool, P
 import { toast } from "sonner";
 import { localDateStr, addDaysStr } from "@/lib/dates";
 
-import {isWritingSubject,subjectCategories,PROGRESS_TRIBUNAL_LEGEND,type ProgressCategory} from "@/lib/tribunal-subject-source";
-import {getSubjects,getCycle} from "@/lib/planner-api";
+import {isWritingSubject,subjectCategories,categoryChoices,PROGRESS_TRIBUNAL_LEGEND,type ProgressCategory} from "@/lib/tribunal-subject-source";
+import {getSubjects,getCycle,createSubject,createSubjectError} from "@/lib/planner-api";
 
 import {EditableCycleCard} from "@/components/editable-cycle-card";
 import { completeTribunalSubject, announcePlannerProgress } from "@/lib/planner-api";
 import { useState } from "react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
@@ -52,6 +52,17 @@ function QueueLegend(){
 function CyclePage() {
   
   const qc = useQueryClient();
+  const [name, setName] = useState("");
+  const [color, setColor] = useState("#0284C7");
+  const [plannedHours, setPlannedHours] = useState("4");
+  const [pages, setPages] = useState("0");
+  const [pagesRead, setPagesRead] = useState("0");
+  const [videoTotalH, setVideoTotalH] = useState("0");
+  const [videoWatchedH, setVideoWatchedH] = useState("0");
+  const [isAddingSubject, setIsAddingSubject] = useState(false);
+  const [creatingSubject,setCreatingSubject]=useState(false);
+  const [newCategory,setNewCategory]=useState("both-specific");
+
 
   // Fetch active cycle slots first to help map statuses if columns are missing
   const { data: cycle = [], refetch: refetchCycle } = useQuery({
@@ -133,6 +144,37 @@ function CyclePage() {
     toast.error("O ciclo mantém quatro matérias objetivas. Conclua uma matéria ativa para liberar a próxima.");
   };
 
+  const handleCreateSubject = async () => {
+    if(creatingSubject)return;
+    if(subjects.some(s=>s.name.trim().toLocaleLowerCase("pt-BR")===name.trim().toLocaleLowerCase("pt-BR"))){toast.error("Esta matéria já está cadastrada.");return;}
+    if (!name.trim()) {
+      toast.error("Insira o nome da matéria");
+      return;
+    }
+    setCreatingSubject(true);
+    try {
+      const planned = Math.max(0, Number(plannedHours) || 0);
+      const selected=categoryChoices.find(c=>c.value===newCategory);
+      if(!selected)throw new Error("Selecione uma categoria.");
+      await createSubject({
+        categories:selected.categories,
+        name: name.trim(),
+        color,
+        planned_hours_per_week: planned,
+        pages: Number(pages) || 0,
+        pages_read: Number(pagesRead) || 0,
+        video_minutes_total: Math.round((Number(videoTotalH.replace(",", ".")) || 0) * 60),
+        video_minutes_watched: Math.round((Number(videoWatchedH.replace(",", ".")) || 0) * 60),
+      });
+      await qc.invalidateQueries();
+      toast.success("Nova matéria criada!");
+      setIsAddingSubject(false);
+      setName("");
+    } catch (e: any) {
+      toast.error(createSubjectError(e));
+    }finally{setCreatingSubject(false);}
+  };
+
   return (
     <div className="px-4 py-4 pb-24 sm:p-6 md:pb-8 max-w-7xl mx-auto space-y-6">
       {/* Page Header */}
@@ -145,7 +187,23 @@ function CyclePage() {
             TJGO prioritário · TJDFT em seguida · sessões personalizadas e discursiva semanal.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            variant="outline"
+            onClick={() => {
+              setName("");
+              setColor("#0284C7");
+              setPlannedHours("8");
+              setPages("100");
+              setPagesRead("0");
+              setVideoTotalH("0");
+              setVideoWatchedH("0");
+              setIsAddingSubject(true);
+            }}
+            className="flex items-center justify-center gap-2 w-full sm:w-auto"
+          >
+            <Plus className="w-4 h-4 text-primary" /> Nova Matéria
+          </Button>
           <Badge className="bg-primary/20 text-primary-foreground border border-primary/30 px-3 py-1 text-xs">
             {activeSubjects.length} Matérias Ativas
           </Badge>
@@ -154,6 +212,66 @@ function CyclePage() {
           </Badge>
         </div>
       </div>
+
+      {/* Modal Nova Matéria */}
+      <Dialog open={isAddingSubject} onOpenChange={open=>{if(!creatingSubject)setIsAddingSubject(open);}}>
+        <DialogContent className="max-h-[85dvh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Adicionar Nova Matéria</DialogTitle>
+            <DialogDescription>
+              Cadastre uma nova matéria para o seu planner.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-4 py-2">
+            <div>
+              <Label htmlFor="newName">Nome da Matéria</Label>
+              <Input id="newName" placeholder="Ex: Direito Administrativo" value={name} onChange={(e) => setName(e.target.value)} className="mt-1" />
+              <Label htmlFor="newCategory">Categoria do tribunal</Label><select id="newCategory" className="w-full mt-1 rounded-md border bg-background p-2 text-sm" value={newCategory} onChange={e=>setNewCategory(e.target.value)}>{categoryChoices.map(c=><option key={c.value} value={c.value}>{c.label}</option>)}</select>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <Label htmlFor="newHours">Horas Planejadas / Semana (h)</Label>
+                <Input id="newHours" type="number" min={0} value={plannedHours} onChange={(e) => setPlannedHours(e.target.value)} className="mt-1" />
+              </div>
+              <div>
+                <Label htmlFor="newColor">Cor Visual</Label>
+                <div className="flex items-center gap-2 mt-1">
+                  <input id="newColor" type="color" value={color} onChange={(e) => setColor(e.target.value)} className="w-10 h-10 rounded cursor-pointer border" />
+                  <span className="text-xs font-mono">{color}</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 border-t pt-3">
+              <div>
+                <Label htmlFor="newPages">Páginas Totais (PDF)</Label>
+                <Input id="newPages" type="number" min={0} value={pages} onChange={(e) => setPages(e.target.value)} className="mt-1" />
+              </div>
+              <div>
+                <Label htmlFor="newPagesRead">Páginas Lidas</Label>
+                <Input id="newPagesRead" type="number" min={0} value={pagesRead} onChange={(e) => setPagesRead(e.target.value)} className="mt-1" />
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-4 border-t pt-3">
+              <div>
+                <Label htmlFor="newVideoTotal">Carga Total Videoaulas (h)</Label>
+                <Input id="newVideoTotal" type="number" min={0} step="0.5" value={videoTotalH} onChange={(e) => setVideoTotalH(e.target.value)} className="mt-1" />
+              </div>
+              <div>
+                <Label htmlFor="newVideoWatched">Horas Assistidas</Label>
+                <Input id="newVideoWatched" type="number" min={0} step="0.5" value={videoWatchedH} onChange={(e) => setVideoWatchedH(e.target.value)} className="mt-1" />
+              </div>
+            </div>
+          </div>
+
+          <DialogFooter>
+            <Button variant="outline" disabled={creatingSubject} onClick={() => setIsAddingSubject(false)}>Cancelar</Button>
+            <Button disabled={creatingSubject} onClick={handleCreateSubject}>{creatingSubject?"Criando…":"Criar Matéria"}</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       <EditableCycleCard subjects={subjects}/>
       {/* Redação Banner */}

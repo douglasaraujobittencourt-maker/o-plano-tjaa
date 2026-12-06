@@ -178,10 +178,10 @@ function CyclePage() {
   return (
     <div className="px-4 py-4 pb-24 sm:p-6 md:pb-8 max-w-7xl mx-auto space-y-6">
       {/* Page Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-bold flex items-center gap-2">
-            <Repeat className="w-6 h-6 text-primary" /> Panorama Geral do Ciclo de Estudos
+      <div className="flex min-w-0 flex-col gap-4">
+        <div className="min-w-0 md:min-h-[70px] md:pr-28 lg:pr-64">
+          <h1 className="text-2xl sm:text-3xl font-bold flex items-start gap-2">
+            <Repeat className="w-6 h-6 shrink-0 mt-1 text-primary" /> Panorama Geral do Ciclo de Estudos
           </h1>
           <p className="text-muted-foreground text-sm">
             TJGO prioritário · TJDFT em seguida · sessões personalizadas e discursiva semanal.

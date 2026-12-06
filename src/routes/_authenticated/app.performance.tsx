@@ -113,9 +113,6 @@ function PerformancePage() {
   const totalC = subjectStats.reduce((a, s) => a + s.qCorrect, 0);
   const overallAccuracy = totalQ > 0 ? Math.round((totalC / totalQ) * 100) : 0;
 
-  // Horas do mês corrente: calendário atual, independente do filtro de período
-  const monthStart = localDateStr(new Date(now.getFullYear(), now.getMonth(), 1));
-  const monthHours = +(sumStudyMinutes(allSessions.filter((s: any) => s.session_date && s.session_date >= monthStart)) / 60).toFixed(1);
 
   // Radar per subject accuracy
   const radar = subjects.map((s) => {
@@ -144,8 +141,8 @@ function PerformancePage() {
 
   return (
     <div className="px-4 py-4 pb-24 sm:p-6 md:pb-8 max-w-6xl mx-auto space-y-6">
-      {/* Header com seletor de período */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      {/* Header com seletor de período (desloca para baixo do avatar no desktop) */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 md:mt-16">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold flex items-center gap-2.5">
             <TrendingUp className="w-7 h-7 text-primary" /> Desempenho
@@ -451,18 +448,6 @@ function PerformancePage() {
         </Card>
       </div>
 
-      {/* Horas do mês ao lado das Horas Acumuladas por Ano */}
-      <div className="grid gap-6 items-start md:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
-        <Card className="p-5 card-elevated border-l-4 border-l-secondary dark:border-l-primary flex flex-col justify-between gap-3">
-          <div className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
-            <Clock className="w-4 h-4 text-secondary dark:text-primary" /> Horas Estudadas no Mês
-          </div>
-          <div>
-            <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-secondary dark:text-foreground">{monthHours}h</div>
-            <p className="text-[11px] text-muted-foreground mt-0.5">Mês atual</p>
-          </div>
-        </Card>
-
       <Card className="p-5 card-elevated space-y-4">
         <h2 className="text-lg font-bold flex items-center gap-2">
           <Clock className="w-5 h-5 text-primary" />
@@ -498,7 +483,6 @@ function PerformancePage() {
           </table>
         </div>
       </Card>
-      </div>
     </div>
   );
 }

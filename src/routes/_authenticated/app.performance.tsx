@@ -181,7 +181,7 @@ function PerformancePage() {
       </div>
 
       {/* Cards de Resumo Geral */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <Card className="p-4 card-elevated border-l-4 border-l-primary flex flex-col justify-between">
           <div className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
             <Clock className="w-4 h-4 text-primary" /> Horas Estudadas
@@ -191,16 +191,6 @@ function PerformancePage() {
             <p className="text-[11px] text-muted-foreground mt-0.5">
               {timeRange === "all" ? "Tempo total acumulado" : "Nos últimos 30 dias"}
             </p>
-          </div>
-        </Card>
-
-        <Card className="p-4 card-elevated border-l-4 border-l-secondary dark:border-l-primary flex flex-col justify-between">
-          <div className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
-            <Clock className="w-4 h-4 text-secondary dark:text-primary" /> Horas Estudadas no Mês
-          </div>
-          <div className="mt-2">
-            <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-secondary dark:text-foreground">{monthHours}h</div>
-            <p className="text-[11px] text-muted-foreground mt-0.5">Mês atual</p>
           </div>
         </Card>
 
@@ -461,7 +451,18 @@ function PerformancePage() {
         </Card>
       </div>
 
-      {/* Horas Acumuladas por Ano */}
+      {/* Horas do mês ao lado das Horas Acumuladas por Ano */}
+      <div className="grid gap-6 items-start md:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
+        <Card className="p-5 card-elevated border-l-4 border-l-secondary dark:border-l-primary flex flex-col justify-between gap-3">
+          <div className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
+            <Clock className="w-4 h-4 text-secondary dark:text-primary" /> Horas Estudadas no Mês
+          </div>
+          <div>
+            <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-secondary dark:text-foreground">{monthHours}h</div>
+            <p className="text-[11px] text-muted-foreground mt-0.5">Mês atual</p>
+          </div>
+        </Card>
+
       <Card className="p-5 card-elevated space-y-4">
         <h2 className="text-lg font-bold flex items-center gap-2">
           <Clock className="w-5 h-5 text-primary" />
@@ -497,6 +498,7 @@ function PerformancePage() {
           </table>
         </div>
       </Card>
+      </div>
     </div>
   );
 }
